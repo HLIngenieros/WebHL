@@ -202,6 +202,14 @@ const paginas = defineCollection({
       cimiento: z.string(), cubierta: z.string(),
     }).optional(),
     reglas: z.array(z.object({ titulo: z.string(), texto: z.string() })).optional(),
+    // Con quién lo hacemos (flujograma v8, fichas 5.4-5.6): testimonio de un cliente por industria (lo escribe el cliente;
+    // sin `cita` se muestra el espacio «por recibir» y bloquea el lanzamiento), empresas del grupo y categorías de compra.
+    testimonios: z.array(z.object({
+      industria: z.enum(['cemento', 'mineria', 'otros']), empresa: z.string(),
+      cita: z.string().optional(), nombre: z.string().optional(), cargo: z.string().optional(),
+    })).optional(),
+    empresas: z.array(z.object({ nombre: z.string(), razon: z.string(), rol: z.string(), texto: z.string(), logo: image(), matriz: z.boolean().default(false) })).optional(),
+    categorias: z.array(z.string()).optional(),
     // Modelo ready-to-build (flujograma v8, ficha 4.2): las 4 etapas con su indicador.
     etapas: z.array(z.object({ nombre: z.string(), texto: z.string(), indicador: z.string() })).optional(),
     piensa: z.object({ texto: z.string(), pasos: z.array(z.object({ titulo: z.string(), texto: z.string() })) }).optional(),

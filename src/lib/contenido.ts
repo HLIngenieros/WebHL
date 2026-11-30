@@ -39,7 +39,7 @@ interface Certificacion { norma: Texto; vence?: Date; pdf?: string; confirmar?: 
 interface Hito extends ConIdiomas { anio?: number; foto?: unknown }
 interface Testimonio { autorizado: boolean; cargo: Texto; cita: Texto }
 interface Sitio { paises?: string[]; asociadas?: { nombre?: string; aprobada?: boolean }[]; clientes?: { nombre?: string }[]; video?: object; textos?: 'provisional' | 'aprobados'; confirmar?: string[] }
-interface Pagina { pagina: string; lang: Lang; revisionJuridica?: boolean; confirmar?: string[] }
+interface Pagina { pagina: string; lang: Lang; revisionJuridica?: boolean; confirmar?: string[]; testimonios?: { empresa: string; cita?: string }[] }
 interface Noticia { lang: Lang; muestra?: boolean }
 
 export interface Datos {
@@ -206,6 +206,7 @@ export function auditar(datos: Datos, opciones: { modo: 'desarrollo' | 'lanzamie
     if (data.lang === 'es' && !paginas.some((x) => x.data.pagina === data.pagina && x.data.lang === 'en')) add('paginas', id, 'en', 'traduccion');
     if (['datos', 'terminos', 'acreedores'].includes(data.pagina) && !data.revisionJuridica) add('paginas', id, 'revisión jurídica', 'confirmar');
     dudas('paginas', id, data.confirmar);
+    if (data.lang === 'es') for (const x of data.testimonios ?? []) if (!x.cita) add('paginas', id, 'testimonio', 'insumo', true, `testimonio de ${x.empresa} (ficha 5.4): cita de 30 palabras, nombre y cargo, con autorización`);
   }
   for (const { id, data } of datos.noticias ?? []) {
     if (data.lang === 'es' && data.muestra) add('noticias', id, 'muestra', 'insumo', true, 'entrada de muestra: reemplazar por una noticia real (adjudicación, iniciativa o evento)');

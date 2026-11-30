@@ -93,6 +93,8 @@ const es = {
   grupoB: 'Construcción y montaje',
   grupoC: 'Fabricación y mantenimiento',
   nProyectos: '{n} proyectos',
+  nClientes: '{n} clientes',
+  unCliente: '1 cliente',
   unProyecto: '1 proyecto',
   verTodos: 'Ver los {n} proyectos',
   sectoresInicio1: 'Industria',
@@ -313,6 +315,8 @@ const en: Record<keyof typeof es, string> = {
   grupoB: 'Construction and installation',
   grupoC: 'Fabrication and maintenance',
   nProyectos: '{n} projects',
+  nClientes: '{n} clients',
+  unCliente: '1 client',
   unProyecto: '1 project',
   verTodos: 'See all {n} projects',
   sectoresInicio1: 'Industries',
@@ -446,7 +450,7 @@ const UI: Record<Lang, Record<ClaveUI, string>> = { es, en };
 export const t = (lang: Lang, clave: ClaveUI): string => UI[lang][clave];
 
 // Claves con número que tienen forma singular propia.
-const SINGULARES: Partial<Record<ClaveUI, ClaveUI>> = { nProyectos: 'unProyecto', verN: 'unVer' };
+const SINGULARES: Partial<Record<ClaveUI, ClaveUI>> = { nProyectos: 'unProyecto', nClientes: 'unCliente', verN: 'unVer' };
 
 /** Texto con número: `tn('es', 'nProyectos', 3)` → "3 proyectos" (y "1 proyecto"). */
 export const tn = (lang: Lang, clave: ClaveUI, n: number): string =>
