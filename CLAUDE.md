@@ -342,7 +342,14 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     URL (`?vacante&cargo&sede`). **Acreedores con acceso limitado:** fuera del pie y sin pestañas; solo un texto discreto al
     final de Documentos públicos. 423 pruebas, Lighthouse móvil 100 en Nosotros y Gestión integral. Después: "Visión" es H2
     con barra, como Misión, y el título de valores es "Valores corporativos" (EN "Corporate values").
-  - **Siguiente paso:** F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
+  - **Etapa 18 (en curso, 30-nov): Plan V · Nueva estructura** ([docs/plan-v.md](docs/plan-v.md)). Origen: `flujograma.pptx`
+    (raíz, v8 del 30-nov, aprobado; no versionado). **Manda sobre el acta y el plan R en lo que contradiga; la identidad visual
+    v2.0 no cambia.** Menú: Inicio · Quiénes somos · Qué hacemos (Proyectos + Servicios: industrias, tipos de proyecto,
+    capacidades) · Cómo lo hacemos (Gestión integral + modelo ready-to-build) · Con quién lo hacemos (`/red`, nueva) ·
+    Contáctanos; barra superior nueva. Decisiones V-1 a V-8: rutas estables (etiquetas solo en `ui.ts`), textos de la opción A
+    como provisionales hasta la hoja de decisión, sin páginas de servicio (301 a `/proyectos/#capacidades`), vuelven
+    testimonios, empresas del grupo y Acreedores en el pie, sale Visión, D2 en revisión. Lanzamiento previsto 1-mar-2027.
+  - **Siguiente paso:** V0 del Plan V. F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
     en el hosting al desplegar en F6 (decisión 13-nov; vigilar el orden entre `mod_rewrite` y `mod_alias`: `http://www…` a
     una URL vieja debe llegar a `https://hlingenieros.com/<destino>` en un salto, o máximo dos). El proveedor de producción (`anthropic` con clave,
