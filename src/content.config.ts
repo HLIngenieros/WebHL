@@ -81,7 +81,8 @@ const sectores = defineCollection({
     slug,
     foto: image().optional(),
     confirmar,
-    ...idiomas(z.object({ nombre: z.string(), resumen: z.string().optional() })),
+    // `resumen`: texto completo (3.2-3.4); `corto`: el de la tarjeta compacta de Qué hacemos.
+    ...idiomas(z.object({ nombre: z.string(), resumen: z.string().optional(), corto: z.string().optional() })),
   }),
 });
 
@@ -154,7 +155,13 @@ const sitio = defineCollection({
     textos: z.enum(['provisional', 'aprobados']).default('provisional'),
     redes: z.array(z.object({ red: z.string(), url: z.url() })),
     asociadas: z.array(z.object({ nombre: z.string(), logo: image().optional(), area: texto.optional(), descripcion: texto.optional(), aprobada: z.boolean() })).optional(),
-    clientes: z.array(z.object({ nombre: z.string().optional(), logo: image() })).default([]),
+    // Industria de cada cliente (plan V3): el Inicio y Con quién lo hacemos los agrupan; sin ella van en "otros".
+    clientes: z.array(z.object({ nombre: z.string().optional(), logo: image(), industria: z.enum(['cemento', 'mineria', 'otros']).default('otros') })).default([]),
+    // Cifras del Inicio (flujograma 1.5): `destacada` va en azul corporativo.
+    cifras: z.array(z.object({
+      clave: z.enum(['cemento', 'mineria', 'otros', 'horas']), valor: z.number(), destacada: z.boolean().default(false),
+      etiqueta: texto, texto,
+    })).default([]),
     // D7 (20-oct): buzones por función y canales a los que deriva el agente. `confirmado: false` = pendiente.
     contacto: z.object({
       buzones: z.object({ cotizacion: z.email(), proveedor: z.email(), empleo: z.email(), etico: z.email() }),
@@ -170,7 +177,7 @@ const sitio = defineCollection({
 const paginas = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/paginas', generateId: porArchivo }),
   schema: ({ image }) => z.object({
-    pagina: z.enum(['nosotros', 'proyectos', 'hse', 'red', 'datos', 'terminos', 'acreedores']),
+    pagina: z.enum(['inicio', 'nosotros', 'proyectos', 'hse', 'red', 'datos', 'terminos', 'acreedores']),
     lang: z.enum(['es', 'en']),
     titulo: z.string(),
     descripcion: z.string(),

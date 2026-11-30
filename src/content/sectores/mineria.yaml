@@ -5,7 +5,9 @@ slug: { es: mineria, en: mining }
 foto: ../../assets/proyectos/puerto-bolivar/4.jpg
 es:
   nombre: Minería
+  corto: "Plantas de proceso, molienda, manejo de materiales y obras portuarias donde cada día de retraso cuesta producción."
   resumen: "Plantas de proceso, molienda, manejo de materiales y obras portuarias donde cada día de retraso cuesta producción. Integramos obra civil, montaje mecánico, eléctrico e instrumentación para entregar plantas listas para operar, como Buriticá (dos molinos de 550 t y 2.400 instrumentos) o las Marine Works de Cerrejón."
 en:
   nombre: Mining
+  corto: "Process plants, grinding, material handling and port works where every day of delay costs production."
   resumen: "Process plants, grinding, material handling and port works where every day of delay costs production. We integrate civil works and mechanical, electrical and instrumentation installation to deliver plants ready to operate, such as Buriticá (two 550 t mills and 2,400 instruments) or Cerrejón's Marine Works."

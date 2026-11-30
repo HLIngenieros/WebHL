@@ -1,41 +1,30 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { cifrasInicio, partirLema } from '../src/lib/inicio';
+import { cifrasInicio, frases } from '../src/lib/inicio';
 import { auditar } from '../src/lib/contenido';
 
-// ── Datos del Home (especificación v2.0 §5) ──
+// ── Datos del Inicio (flujograma v8, plan V3) ──
 
-test.describe('cifras del Home', () => {
-  const base = {
-    fundacion: 1968, paises: ['CO', 'PA', 'CR', 'DO', 'GT', 'BO', 'EC'],
-    proyecto: { nombre: 'Planta Columbus', hh: 9470000 }, seguridad: { valor: 64, signo: '−' },
-  };
+test.describe('cifras del Inicio (ficha 1.5)', () => {
+  const xs = [
+    { clave: 'cemento' as const, valor: 7, etiqueta: { es: 'Proyectos en cemento', en: 'Cement projects' }, texto: { es: 'T', en: 'T' } },
+    { clave: 'horas' as const, valor: 14859207, destacada: true, etiqueta: { es: 'Horas hombre ejecutadas', en: 'Man-hours worked' }, texto: { es: 'T', en: 'T' } },
+  ];
 
-  test('años, países, horas hombre y seguridad, en ese orden', () => {
-    const cifras = cifrasInicio(base, 'es', new Date(2026, 10, 12));
-    expect(cifras.map((c) => c.clave)).toEqual(['trayectoria', 'presencia', 'horas', 'seguridad']);
-    expect(cifras.map((c) => c.valor)).toEqual([58, 7, 9470000, 64]);
-    expect(cifras[3].signo).toBe('−');
-  });
-
-  test('la edad se calcula con el año', () => {
-    expect(cifrasInicio(base, 'es', new Date(2027, 0, 1))[0].valor).toBe(59);
-  });
-
-  test('números y textos en el idioma', () => {
-    const es = cifrasInicio(base, 'es', new Date(2026, 10, 12));
-    const en = cifrasInicio(base, 'en', new Date(2026, 10, 12));
-    expect([es[2].texto, en[2].texto]).toEqual(['9.470.000', '9,470,000']);
-    expect([es[0].unidad, en[0].unidad]).toEqual(['años', 'years']);
-    expect(es[2].descripcion).toContain('Planta Columbus');
+  test('en el orden del sitio, con el número y la etiqueta del idioma', () => {
+    const es = cifrasInicio(xs, 'es');
+    const en = cifrasInicio(xs, 'en');
+    expect(es.map((c) => c.clave)).toEqual(['cemento', 'horas']);
+    expect([es[1].texto, en[1].texto]).toEqual(['14.859.207', '14,859,207']);
+    expect([es[0].unidad, en[0].unidad]).toEqual(['Proyectos en cemento', 'Cement projects']);
+    expect(es.map((c) => c.destacada)).toEqual([false, true]);
   });
 });
 
-test('el lema se parte en dos líneas grandes y un cierre subrayado (guía §2.3)', () => {
-  expect(partirLema('Construimos la industria con gente que cumple, desde 1968.'))
-    .toEqual({ l1: 'Construimos', l2: 'la industria', l3: 'con gente que cumple,', cierre: 'desde 1968.' });
-  expect(partirLema('Building industry with people who deliver, since 1968.'))
-    .toEqual({ l1: 'Building', l2: 'industry', l3: 'with people who deliver,', cierre: 'since 1968.' });
+test('el título del Inicio se parte en sus frases, una por línea', () => {
+  expect(frases('Integramos proyectos. Construimos confianza. Transformamos industrias.'))
+    .toEqual(['Integramos proyectos.', 'Construimos confianza.', 'Transformamos industrias.']);
+  expect(frases('Sin punto final')).toEqual(['Sin punto final']);
 });
 
 test('un país de la lista del sitio sin nombre detiene la compilación', () => {
@@ -50,28 +39,35 @@ test('sin video del Home queda un pendiente que bloquea el lanzamiento', () => {
 
 // ── Hero: lema sobre el póster o el video, con pausa ──
 
-const LEMA = 'Construimos la industria con gente que cumple, desde 1968.';
+const TITULO = 'Integramos proyectos. Construimos confianza. Transformamos industrias.';
+const SUB = 'Desde 1968 integramos procura y construcción en proyectos de misión crítica para minería y cemento: arranques limpios que impulsan la región.';
 const texto = (s: string | null) => (s ?? '').replace(/\s+/g, ' ').trim();
 const salirDelHero = (page: import('@playwright/test').Page) =>
   page.evaluate(() => { const h = document.querySelector('.hero')!; window.scrollTo(0, h.getBoundingClientRect().height + 200); });
 
 test.describe('hero del Home', () => {
-  test('un solo h1 con el lema, y el lema como descripción', async ({ page }) => {
+  test('un solo h1 con el slogan (1.1) en tres frases, y el subtítulo (1.2) como descripción', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('h1')).toHaveCount(1);
-    expect(texto(await page.locator('h1').textContent())).toBe(LEMA);
-    await expect(page.locator('meta[name=description]')).toHaveAttribute('content', LEMA);
+    expect(texto(await page.locator('h1').textContent())).toBe(TITULO);
+    await expect(page.locator('h1 .l')).toHaveCount(3);
+    await expect(page.locator('.hero .sub')).toHaveText(SUB);
+    await expect(page.locator('meta[name=description]')).toHaveAttribute('content', SUB);
     await expect(page).toHaveTitle('Grupo HL');
   });
 
-  test('en inglés, el lema en inglés', async ({ page }) => {
+  test('en inglés, el slogan en inglés', async ({ page }) => {
     await page.goto('/en/');
-    expect(texto(await page.locator('h1').textContent())).toBe('Building industry with people who deliver, since 1968.');
+    expect(texto(await page.locator('h1').textContent())).toBe('We integrate projects. We build trust. We transform industries.');
+    await expect(page.locator('.hero a.principal')).toHaveAttribute('href', '/en/projects/');
   });
 
-  test('solo el título y la pausa: sin enlaces ni gráficas encima', async ({ page }) => {
+  test('dos botones (1.3): Qué hacemos y Cotizar; sin gráficas encima', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.hero a, .hero canvas')).toHaveCount(0);
+    await expect(page.locator('.hero a')).toHaveCount(2);
+    await expect(page.locator('.hero a.principal')).toHaveAttribute('href', '/proyectos/');
+    await expect(page.locator('.hero a.linea')).toHaveAttribute('href', '/contacto/');
+    await expect(page.locator('.hero canvas')).toHaveCount(0);
     await expect(page.locator('.hero img.hero-poster')).toHaveAttribute('fetchpriority', 'high');
   });
 
@@ -138,13 +134,16 @@ test.describe('barra inmersa', () => {
 
 // ── Cifras y clientes ──
 
-test.describe('HL en cifras', () => {
+test.describe('cifras del Inicio', () => {
   test.describe('sin JavaScript', () => {
     test.use({ javaScriptEnabled: false });
-    test('las 4 cifras están escritas en su valor final', async ({ page }) => {
+    test('las 4 cifras (cemento, minería, otros, horas) están escritas en su valor final', async ({ page }) => {
       await page.goto('/');
+      const claves = await page.locator('.ci-cifra').evaluateAll((xs) => xs.map((x) => x.getAttribute('data-clave')));
+      expect(claves).toEqual(['cemento', 'mineria', 'otros', 'horas']);
       const valores = await page.locator('.ci-valor').allTextContents();
-      expect(valores.map(texto)).toEqual([String(new Date().getFullYear() - 1968), '7', '9.470.000', '−64 %']);
+      expect(valores.map(texto)).toEqual(['7', '4', '11', '14.859.207']);
+      await expect(page.locator('.ci-cifra.clave')).toHaveAttribute('data-clave', 'horas');
     });
   });
 
@@ -152,22 +151,47 @@ test.describe('HL en cifras', () => {
     await page.goto('/');
     await page.locator('.ci').scrollIntoViewIfNeeded();
     await expect(page.locator('.ci-cifra').first()).toHaveClass(/visible/);
-    await expect(page.locator('.ci-cifra').nth(2).locator('[data-n]')).toHaveText('9.470.000');
+    await expect(page.locator('.ci-cifra').nth(3).locator('[data-n]')).toHaveText('14.859.207');
   });
 
   test('en inglés, con su formato', async ({ page }) => {
     await page.goto('/en/');
     await page.locator('.ci').scrollIntoViewIfNeeded();
-    await expect(page.locator('.ci-cifra').nth(2).locator('[data-n]')).toHaveText('9,470,000');
-    await expect(page.locator('.ci-valor').nth(3)).toHaveText('−64%');
+    await expect(page.locator('.ci-cifra').nth(3).locator('[data-n]')).toHaveText('14,859,207');
   });
 });
 
-test.describe('el Home solo lleva lo del acta', () => {
-  test('hero, cifras y clientes; nada más', async ({ page }) => {
+test.describe('tipos de proyecto en el Inicio (1A)', () => {
+  test('tres paneles que llevan a Qué hacemos filtrado, con su número de proyectos', async ({ page }) => {
+    await page.goto('/');
+    const paneles = page.locator('.tipos-inicio a.panel');
+    await expect(paneles).toHaveCount(3);
+    await expect(paneles.nth(0)).toHaveAttribute('href', '/proyectos/?tipo=construcciones-nuevas#explorador');
+    await expect(paneles.locator('.n')).toHaveText(['13 proyectos', '6 proyectos', '3 proyectos']);
+    await expect(paneles.nth(2).locator('.prov')).toHaveCount(1);
+  });
+
+  test('a 1366 px el panel señalado se abre y los demás se cierran', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto('/');
+    const paneles = page.locator('.tipos-inicio a.panel');
+    await paneles.nth(2).scrollIntoViewIfNeeded();
+    await paneles.nth(2).hover();
+    await expect.poll(async () => (await paneles.nth(2).boundingBox())!.width / (await paneles.nth(0).boundingBox())!.width).toBeGreaterThan(1.5);
+  });
+});
+
+test.describe('el Inicio lleva lo del flujograma', () => {
+  test('hero, cifras, tipos de proyecto y clientes (lámina 13); nada más', async ({ page }) => {
     await page.goto('/');
     expect(await page.locator('main > section').evaluateAll((xs) => xs.map((x) => x.className.split(' ')[0])))
-      .toEqual(['hero', 'ci', 'clientes']);
+      .toEqual(['hero', 'ci', 'tipos-inicio', 'clientes']);
+  });
+
+  test('clientes agrupados por industria: cemento, minería y otros sectores', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.clientes .cinta ul:not([aria-hidden]) .grupo')).toHaveText(['Cemento', 'Minería', 'Otros sectores']);
+    await expect(page.locator('.clientes a.enlace')).toHaveAttribute('href', '/red/');
   });
 
   test('clientes: cada logo con su nombre y una sola copia accesible', async ({ page }) => {

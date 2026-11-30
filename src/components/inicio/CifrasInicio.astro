@@ -1,32 +1,31 @@
 ---
-// HL en cifras (guía v2.0 §9, maqueta R0): cuatro cifras con su cota, que se mide al entrar en pantalla, y un
-// contador. El valor final va escrito en el HTML; el contador solo anima hasta él (sin JS o con movimiento
-// reducido, se ve quieto). La de seguridad lleva el signo en naranja. Íconos de trazo (guía §7: 24 px, 1,8 px,
-// sin relleno, currentColor): calendario, globo, reloj y escudo.
+// Cifras del Inicio (flujograma v8, ficha 1.5): proyectos en cemento, minería y otros sectores y horas hombre, cada
+// una con su cota, que se mide al entrar en pantalla, y un contador. El valor final va escrito en el HTML; el contador
+// solo anima hasta él (sin JS o con movimiento reducido, se ve quieto). La destacada va en azul corporativo. Íconos de
+// trazo (guía §7: 24 px, 1,8 px, sin relleno, currentColor): silo, vagoneta, rayo y reloj.
 import type { CifraInicio } from '../../lib/inicio';
 import type { Lang } from '../../i18n/rutas';
-import { t } from '../../i18n/ui';
 
-interface Props { lang: Lang; cifras: CifraInicio[] }
-const { lang, cifras } = Astro.props;
+interface Props { lang: Lang; titulo: string; cifras: CifraInicio[] }
+const { lang, titulo, cifras } = Astro.props;
 const ICONOS: Record<CifraInicio['clave'], string> = {
-  trayectoria: 'M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 10h16M8.5 3v4M15.5 3v4M8 14h2.5M13.5 14H16M8 17h2.5',
-  presencia: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9c2.6-2.6 3.8-5.6 3.8-9S14.6 5.6 12 3z',
+  cemento: 'M4 21h16M6 21V8h5v13M6 12h5M6 16h5M14 21V11c0-2.7 5-2.7 5 0v10',
+  mineria: 'M3 9h18l-2.2 8H5.2zM8 9l2-4h4l2 4M7.5 20a1.5 1.5 0 1 0 0 .01M16.5 20a1.5 1.5 0 1 0 0 .01',
+  otros: 'M13 2 4 14h7l-1 8 9-12h-7z',
   horas: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3.5 2',
-  seguridad: 'M12 3l7.5 3v5.5c0 4.4-3.1 8-7.5 9.5c-4.4-1.5-7.5-5.1-7.5-9.5V6zM8.5 12l2.5 2.5l4.5-4.5',
 };
 ---
 <section class="ci" aria-labelledby="ci-titulo">
   <div class="wrap">
-    <h2 class="h2-barra" id="ci-titulo">{t(lang, 'enCifras1')} {t(lang, 'enCifras2')}</h2>
+    <h2 class="h2-barra" id="ci-titulo">{titulo}</h2>
     <ul class="ci-lista" data-lang={lang}>
       {cifras.map((c, i) => (
-        <li class:list={['ci-cifra', { clave: c.signo }]} style={`--i:${i}`}>
+        <li class:list={['ci-cifra', { clave: c.destacada }]} data-clave={c.clave} style={`--i:${i}`}>
           <span class="ci-cab" aria-hidden="true">
             <span class="ci-icono"><svg viewBox="0 0 24 24"><path d={ICONOS[c.clave]} /></svg></span>
             <span class="ci-cota"></span>
           </span>
-          <span class="ci-valor">{c.signo && <b>{c.signo}</b>}<span data-n={c.valor}>{c.texto}</span>{c.clave === 'seguridad' && (lang === 'es' ? ' %' : '%')}</span>
+          <span class="ci-valor"><span data-n={c.valor}>{c.texto}</span></span>
           <span class="ci-unidad">{c.unidad}</span>
           <p>{c.descripcion}</p>
         </li>
@@ -68,7 +67,7 @@ const ICONOS: Record<CifraInicio['clave'], string> = {
 
 <style>
   .ci { padding-block: var(--s7); background: var(--paper); }
-  h2 { margin: 0; }
+  h2 { margin: 0; max-width: 24ch; }
   .ci-lista { list-style: none; margin: var(--s6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
   /* Tarjeta blanca con borde sobre la banda niebla; se eleva al pasar el cursor. La de seguridad, en azul corporativo. */
   .ci-cifra {
@@ -97,7 +96,6 @@ const ICONOS: Record<CifraInicio['clave'], string> = {
     font-size: min(var(--fs-stat), 17cqi); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap;
   }
   .clave .ci-valor { color: var(--hl-blanco); }
-  .clave .ci-valor b { color: var(--hl-naranja); font-weight: inherit; }
   .ci-unidad { font: var(--fw-display) 1.0625rem var(--f-titulo); }
   p { margin: var(--s2) 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
   .clave p { color: var(--azul-100); }

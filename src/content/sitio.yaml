@@ -28,24 +28,45 @@
     - { nombre: HL Rental, logo: ../assets/grupo/hl-rental.png, aprobada: false }
   redes:
     - { red: LinkedIn, url: 'https://www.linkedin.com/company/hl-ingenieros-sa' }
-  # Logos de la portada actual. Sin First Quantum / Cobre Panamá: es cliente de un caso discreto (D6).
+  # Cifras del Inicio (flujograma 1.5, opción A). Los [N] del flujograma los completa Gerencia con el registro de
+  # proyectos: mientras tanto los valores son provisionales (fichas publicadas y sus horas hombre) y `confirmar` bloquea.
+  cifras:
+    - clave: cemento
+      valor: 7
+      etiqueta: { es: Proyectos en cemento, en: Cement projects }
+      texto: { es: "Plantas nuevas, ampliaciones de línea y repotenciación de hornos y molinos.", en: "New plants, line expansions and kiln and mill upgrades." }
+    - clave: mineria
+      valor: 4
+      etiqueta: { es: Proyectos en minería, en: Mining projects }
+      texto: { es: "Plantas de proceso, molienda, manejo de materiales y obras portuarias.", en: "Process plants, grinding, material handling and port works." }
+    - clave: otros
+      valor: 11
+      etiqueta: { es: Proyectos en otros sectores, en: Projects in other sectors }
+      texto: { es: "Energía, agua, petróleo y gas e industria, con el mismo rigor técnico.", en: "Energy, water, oil and gas and industry, with the same technical rigor." }
+    - clave: horas
+      valor: 14859207
+      destacada: true
+      etiqueta: { es: Horas hombre ejecutadas, en: Man-hours worked }
+      texto: { es: "Solo en la Planta Columbus de Cementos Argos sumamos 9.470.000.", en: "At Cementos Argos' Columbus Plant alone we logged 9,470,000." }
+  # Logos de la portada actual, agrupados por industria (plan V3) y con el nombre actual del cliente (D6). Sin First
+  # Quantum / Cobre Panamá: es cliente de un caso discreto (D6).
   clientes:
     - { nombre: Emgesa, logo: ../assets/clientes/emgesa.png }
-    - { nombre: Drummond, logo: ../assets/clientes/drummond.png }
-    - { nombre: Argos, logo: ../assets/clientes/argos.png }
-    - { nombre: Continental Gold, logo: ../assets/clientes/continental-gold.png }
-    - { nombre: Cemex, logo: ../assets/clientes/cemex.png }
+    - { nombre: Drummond, logo: ../assets/clientes/drummond.png, industria: mineria }
+    - { nombre: Cementos Argos, logo: ../assets/clientes/argos.png, industria: cemento }
+    - { nombre: Zijin-Continental Gold, logo: ../assets/clientes/continental-gold.png, industria: mineria }
+    - { nombre: Cemex, logo: ../assets/clientes/cemex.png, industria: cemento }
     - { nombre: Ladrillera Santafé, logo: ../assets/clientes/ladrillera-santafe.png }
     - { nombre: Unilever, logo: ../assets/clientes/unilever.png }
-    - { nombre: OHL Industrial, logo: ../assets/clientes/ohl-industrial.png }
+    - { nombre: OHLA, logo: ../assets/clientes/ohl-industrial.png }
     - { nombre: Vopak, logo: ../assets/clientes/vopak.png }
     - { nombre: Peldar, logo: ../assets/clientes/peldar.png }
     - { nombre: Colsubsidio, logo: ../assets/clientes/colsubsidio.png }
     - { nombre: Diana Pet Food, logo: ../assets/clientes/diana-pet-food.png }
-    - { nombre: Cerrejón, logo: ../assets/clientes/cerrejon.png }
+    - { nombre: Cerrejón, logo: ../assets/clientes/cerrejon.png, industria: mineria }
     - { nombre: Bolsa y Mercados de Valores de la República Dominicana, logo: ../assets/clientes/bolsa-valores-rd.png }
     - { nombre: Hyundai Heavy Industries, logo: ../assets/clientes/hyundai.png }
-    - { nombre: Grupo Prodeco, logo: ../assets/clientes/prodeco.png }
+    - { nombre: Grupo Prodeco, logo: ../assets/clientes/prodeco.png, industria: mineria }
     - { nombre: Oxy, logo: ../assets/clientes/oxy.png }
     - { nombre: Chevron, logo: ../assets/clientes/chevron.png }
   # D7: buzones por función (sin correos personales). El PHP los lee de /api/config.json al compilar.
@@ -57,6 +78,8 @@
       etico: buzonetico@hlingenieros.com
     confirmado: false
   confirmar:
+    - "Cifras del Inicio (1.5): proyectos en cemento, minería y otros sectores y horas hombre totales; hoy son provisionales (fichas publicadas). Gerencia completa con el registro de proyectos."
+    - "Logos de clientes que pide el flujograma (1.9) y faltan, con autorización: Cementos Diamante, thyssenkrupp Polysius y Aguas de Aburrá."
     - "D7: confirmar que existen los buzones cotizaciones@, proveedores@, talento@ y buzonetico@ (o indicar los reales)."
     - "Vacantes (congelado por decisión de Juan David, 21-oct; sigue con Power Automate): crear la lista \"Vacantes\" en SharePoint y el flujo de Power Automate que publica /api/vacantes.json en el hosting (requiere acceso FTP/SFTP)."
     - "Remitente no-reply@hlingenieros.com autorizado en SPF/DKIM y prueba de envío (mail) en el hosting."

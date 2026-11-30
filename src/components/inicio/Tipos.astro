@@ -1,0 +1,108 @@
+---
+// Tipos de proyecto en el Inicio (flujograma v8, fichas 1.6-1.8; maqueta 1A aprobada el 30-nov): banda azul noche con
+// tres fotos reales en duotono. La que se señala (cursor o foco) se abre a color, mide su cota y muestra su texto; sin
+// ninguna señalada, la primera queda abierta. En móvil las tres van abiertas, una debajo de otra. Cada una lleva a Qué
+// hacemos filtrado por su tipo.
+import type { ImageMetadata } from 'astro';
+import Foto from '../ui/Foto.astro';
+import { cargar } from '../../lib/datos';
+import { bloque } from '../../lib/contenido';
+import { escribirFiltros } from '../../lib/explorador';
+import { ruta, type Lang } from '../../i18n/rutas';
+import { tn } from '../../i18n/ui';
+
+interface Props { lang: Lang; titulo?: string; linea?: string; lead?: string }
+const { lang, titulo, linea, lead } = Astro.props;
+const { datos } = await cargar();
+const T = { es: { ver: 'Ver', provisional: 'Foto provisional' }, en: { ver: 'See', provisional: 'Provisional photo' } }[lang];
+const tipos = [...datos.tipos].sort((a, b) => a.data.orden - b.data.orden).map((x) => {
+  const tx = bloque(x.data, lang);
+  const n = datos.proyectos.filter((p) => p.data.tipo?.id === x.id).length;
+  return {
+    nombre: tx.nombre, corto: tx.corto, foto: x.data.foto as ImageMetadata | undefined, n,
+    href: `${ruta('proyectos', lang)}${escribirFiltros({ tipo: x.data.slug[lang] })}#explorador`,
+    provisional: x.data.confirmar?.some((c) => c.startsWith('Foto provisional')) ?? false,
+  };
+});
+const flecha = 'M5 12h14M13 6l6 6-6 6';
+---
+<section class="tipos-inicio" aria-labelledby="ti-titulo">
+  <div class="wrap">
+    <div class="ti-cab">
+      <h2 id="ti-titulo" class="h2-barra tit">{titulo} <span>{linea}</span></h2>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    <div class="trip">
+      {tipos.map((x) => (
+        <a class="panel" href={x.href}>
+          {x.foto && <Foto src={x.foto} alt="" sizes="(min-width: 960px) 640px, 100vw" />}
+          {x.provisional && <span class="prov">{T.provisional}</span>}
+          <span class="txt">
+            <span class="n voz-datos">{tn(lang, 'nProyectos', x.n)}</span>
+            <h3>{x.nombre}</h3>
+            <span class="cota" aria-hidden="true"></span>
+            <span class="det"><span>
+              <span class="corto">{x.corto}</span>
+              <span class="ir">{T.ver} {x.nombre.toLowerCase()} <svg viewBox="0 0 24 24" aria-hidden="true"><path d={flecha} /></svg></span>
+            </span></span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Banda azul noche con retícula de plano (guía §5) */
+  .tipos-inicio {
+    padding-block: var(--s7); color: var(--hl-blanco); background-color: var(--azul-900);
+    background-image: linear-gradient(color-mix(in srgb, var(--hl-trazo) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--hl-trazo) 7%, transparent) 1px, transparent 1px);
+    background-size: var(--grid-cell) var(--grid-cell);
+  }
+  .ti-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s3) var(--s5); margin-bottom: var(--s5); }
+  .tit { font-size: var(--fs-h2); line-height: var(--lh-title); }
+  .tit span { display: block; font-weight: var(--fw-fina); color: var(--hl-trazo); }
+  .lead { margin: 0; max-width: 44ch; color: var(--noche-tenue); }
+
+  .trip { display: flex; flex-direction: column; gap: var(--s2); }
+  .panel { position: relative; display: block; min-height: 340px; overflow: hidden; border-radius: var(--r-card); color: var(--hl-blanco); text-decoration: none; }
+  .panel :global(picture) { position: absolute; inset: 0; display: block; }
+  .panel :global(img) { width: 100%; max-width: none; height: 100%; object-fit: cover; }
+  .panel::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 35%, rgb(4 15 38 / .92)); }
+  .panel:focus-visible { outline: 2px solid var(--hl-naranja); outline-offset: 3px; }
+  .prov {
+    position: absolute; z-index: 2; top: var(--s2); right: var(--s2); padding: 2px 8px; border-radius: 3px;
+    background: var(--signal-soft); border: var(--border) solid var(--signal); color: var(--hl-tinta);
+    font: var(--fw-data) var(--fs-data) var(--f-mono); letter-spacing: var(--ls-data); text-transform: uppercase;
+  }
+  .txt { position: absolute; z-index: 2; left: var(--s4); right: var(--s4); bottom: var(--s4); display: grid; gap: var(--s2); }
+  .n { color: var(--hl-naranja); }
+  h3 { font: var(--fw-title) clamp(22px, 2vw, 28px) / 1.15 var(--f-titulo); }
+  .cota { position: relative; height: 9px; border-inline: 1.5px solid var(--hl-naranja); }
+  .cota::after { content: ''; position: absolute; left: 0; right: 0; top: 3.5px; height: 1.5px; background: var(--hl-naranja); transform-origin: left; }
+  .det { display: grid; grid-template-rows: 1fr; }
+  .det > span { overflow: hidden; display: grid; gap: var(--s2); }
+  .corto { max-width: 44ch; color: var(--azul-50); font-size: var(--fs-sm); line-height: 1.55; }
+  .ir { display: inline-flex; align-items: center; gap: var(--s1); font: var(--fw-boton) var(--fs-boton) var(--f-titulo); }
+  .ir svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: var(--stroke-icono); stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-rapido) var(--ease-izaje); }
+  .panel:hover .ir svg { transform: translateX(5px); }
+
+  /* Desde 960 px: tríptico que se abre. El panel señalado crece, pasa a color y mide su cota. */
+  @media (min-width: 960px) {
+    .trip { flex-direction: row; height: 520px; }
+    .panel { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow .7s var(--ease-izaje); }
+    .panel :global(img) { filter: grayscale(1) contrast(1.05); transform: scale(1.06); transition: filter .7s ease, transform 1.4s var(--ease-izaje); }
+    .panel::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--azul-900); mix-blend-mode: multiply; opacity: .78; transition: opacity .7s ease; }
+    .det { grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease-izaje); }
+    .cota::after { transform: scaleX(0); transition: transform 1s var(--ease-plano) .15s; }
+    .trip:not(:hover):not(:focus-within) .panel:first-child, .panel:is(:hover, :focus-visible) { flex-grow: 2.1; }
+    .trip:not(:hover):not(:focus-within) .panel:first-child :global(img), .panel:is(:hover, :focus-visible) :global(img) { filter: none; transform: none; }
+    .trip:not(:hover):not(:focus-within) .panel:first-child::before, .panel:is(:hover, :focus-visible)::before { opacity: 0; }
+    .trip:not(:hover):not(:focus-within) .panel:first-child .det, .panel:is(:hover, :focus-visible) .det { grid-template-rows: 1fr; }
+    .trip:not(:hover):not(:focus-within) .panel:first-child .cota::after, .panel:is(:hover, :focus-visible) .cota::after { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel, .panel :global(img), .panel::before, .det, .cota::after, .ir svg { transition: none !important; }
+  }
+</style>

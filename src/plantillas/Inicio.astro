@@ -1,36 +1,31 @@
 ---
-// Home (acta GHL-WEB-001 §1, especificación v2.0 §5, maqueta R0): video de fondo con el lema, cifras
-// relevantes y clientes. Nada más.
+// Inicio (flujograma v8, lámina 13; plan V3): hero con el slogan, el subtítulo y dos botones; cifras de escala; los
+// tres tipos de proyecto (tríptico 1A); para quién lo hacemos (clientes por industria). Textos en paginas/inicio.*.md.
 import Base from '../layouts/Base.astro';
 import Hero from '../components/inicio/Hero.astro';
 import CifrasInicio from '../components/inicio/CifrasInicio.astro';
+import Tipos from '../components/inicio/Tipos.astro';
 import Clientes from '../components/inicio/Clientes.astro';
 import { cifrasInicio } from '../lib/inicio';
 import { cargar } from '../lib/datos';
-import { bloque, txt } from '../lib/contenido';
-import type { Lang } from '../i18n/rutas';
+import { ruta, type Lang } from '../i18n/rutas';
 
 interface Props { lang: Lang; alterno: string }
 const { lang, alterno } = Astro.props;
 const { datos } = await cargar();
 const sitio = datos.sitio[0].data;
-const lema = txt(sitio.lema, lang)!;
-// Horas hombre: el proyecto visible con más horas (hoy, Columbus).
-const mayor = datos.proyectos
-  .filter((p) => p.data.visibilidad !== 'discreta' && p.data.hh)
-  .sort((a, b) => b.data.hh! - a.data.hh!)[0];
-// Seguridad: el primer indicador con signo de la página HSE (−64 % de frecuencia de accidentes).
-const hse = datos.paginas.find((p) => p.data.pagina === 'hse' && p.data.lang === lang) ?? datos.paginas.find((p) => p.data.pagina === 'hse')!;
-const seguridad = hse.data.indicadores!.find((x) => x.signo)!;
-const cifras = cifrasInicio({
-  fundacion: sitio.fundacion,
-  paises: sitio.paises,
-  proyecto: { nombre: bloque(mayor.data, lang).titulo, hh: mayor.data.hh! },
-  seguridad: { valor: seguridad.valor, signo: seguridad.signo },
-}, lang);
+const pagina = (datos.paginas.find((p) => p.data.pagina === 'inicio' && p.data.lang === lang)
+  ?? datos.paginas.find((p) => p.data.pagina === 'inicio' && p.data.lang === 'es'))!.data;
+const B = pagina.bloques ?? {};
+const cifras = cifrasInicio(sitio.cifras, lang);
 ---
-<Base titulo="Grupo HL" descripcion={lema} lang={lang} alterno={alterno} barra="inmersa">
-  <Hero lang={lang} lema={lema} video={sitio.video} />
-  <CifrasInicio lang={lang} cifras={cifras} />
-  <Clientes lang={lang} />
+<Base titulo="Grupo HL" descripcion={pagina.descripcion} lang={lang} alterno={alterno} barra="inmersa">
+  <Hero lang={lang} titulo={pagina.titulo} subtitulo={pagina.descripcion} video={sitio.video}
+    botones={[
+      { texto: B.botonQue?.titulo ?? '', href: ruta('proyectos', lang) },
+      { texto: B.botonCotizar?.titulo ?? '', href: ruta('contacto', lang) },
+    ]} />
+  <CifrasInicio lang={lang} titulo={B.cifras?.titulo ?? ''} cifras={cifras} />
+  <Tipos lang={lang} titulo={B.tipos?.titulo} linea={B.tipos?.linea} lead={B.tipos?.lead} />
+  <Clientes lang={lang} titulo={B.clientes?.titulo} lead={B.clientes?.lead} enlace={B.clientes?.linea} />
 </Base>

@@ -1,16 +1,18 @@
 ---
-// Hero del Home (guía v2.0 §8 y §9, maqueta R0): solo el lema sobre el video, con la capa --velo-video y botón
-// de pausa. El póster es el LCP; el video (sitio.video) se agrega después del evento load, solo en escritorio,
+// Hero del Inicio (guía v2.0 §8 y §9; flujograma v8, fichas 1.1-1.3): el slogan en tres frases, el subtítulo con la
+// misión y dos botones (Qué hacemos · Cotizar) sobre el video, con la capa --velo-video y botón de pausa. El póster es el LCP; el video (sitio.video) se agrega después del evento load, solo en escritorio,
 // sin movimiento reducido ni ahorro de datos. Sin video, el póster hace un acercamiento lento.
 import { Picture } from 'astro:assets';
 import poster from '../../assets/proyectos/planta-columbus/1.jpg';
-import { partirLema } from '../../lib/inicio';
+import { frases } from '../../lib/inicio';
 import type { Lang } from '../../i18n/rutas';
 import { t } from '../../i18n/ui';
 
-interface Props { lang: Lang; lema: string; video?: { mp4: string; webm?: string } }
-const { lang, lema, video } = Astro.props;
-const { l1, l2, l3, cierre } = partirLema(lema);
+type Boton = { texto: string; href: string };
+interface Props { lang: Lang; titulo: string; subtitulo: string; botones: [Boton, Boton]; video?: { mp4: string; webm?: string } }
+const { lang, titulo, subtitulo, botones, video } = Astro.props;
+const lineas = frases(titulo);
+const flecha = 'M5 12h14M13 6l6 6-6 6';
 ---
 <section class="hero" aria-labelledby="lema" data-video={video ? JSON.stringify(video) : undefined}>
   <Picture
@@ -21,10 +23,13 @@ const { l1, l2, l3, cierre } = partirLema(lema);
   <span class="hero-umbral" aria-hidden="true"></span>
   <div class="hero-txt">
     <h1 id="lema" class="lema">
-      <span class="l"><span>{l1}</span></span>{' '}
-      <span class="l"><span>{l2}</span></span>{' '}
-      <span class="l l3"><span>{l3}{cierre && <> <em>{cierre}</em></>}</span></span>
+      {lineas.map((l, i) => <><span class:list={['l', { fin: i === lineas.length - 1 }]} style={`--i:${i}`}><span>{l}</span></span>{' '}</>)}
     </h1>
+    <p class="sub">{subtitulo}</p>
+    <div class="acciones">
+      <a class="btn principal" href={botones[0].href}>{botones[0].texto}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={flecha} /></svg></a>
+      <a class="btn linea" href={botones[1].href}>{botones[1].texto}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={flecha} /></svg></a>
+    </div>
   </div>
   <button class="hero-pausa" type="button" aria-pressed="false" data-pausar={t(lang, 'pausarVideo')} data-reproducir={t(lang, 'reproducirVideo')} aria-label={t(lang, 'pausarVideo')}>
     <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pausa" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="i-play" d="M5 3l8 5-8 5z" /></svg>
@@ -90,15 +95,28 @@ const { l1, l2, l3, cierre } = partirLema(lema);
     width: 100%; max-width: var(--wrap); margin-inline: auto; box-sizing: border-box;
     padding: calc(var(--top-h) + var(--bar-h) + var(--s6)) var(--gutter) var(--s7);
   }
-  .lema { margin: 0; max-width: 18ch; font: var(--fw-negra) var(--fs-lema) / 1.02 var(--f-titulo); letter-spacing: -.02em; }
-  .lema .l { display: block; overflow: hidden; padding-bottom: .06em; }
-  .lema .l > span { display: block; }
-  .l3 { margin-top: var(--s3); max-width: 32ch; font-size: var(--fs-lema-datos); font-weight: var(--fw-fina); line-height: 1.3; letter-spacing: 0; color: var(--azul-50); }
-  .l3 em { font-style: normal; color: var(--hl-blanco); text-decoration: underline 3px var(--hl-naranja); text-underline-offset: .3em; }
-  /* Izaje del H1: cada línea sube a su sitio (solo transform; legible desde el primer pintado). */
-  :global(html.js) .lema .l > span { animation: lema-iza .9s var(--ease-izaje) both; }
-  :global(html.js) .lema .l:nth-child(2) > span { animation-delay: .12s; }
-  :global(html.js) .lema .l3 > span { animation-delay: .24s; }
+  .lema { margin: 0; font: var(--fw-negra) var(--fs-lema) / 1.04 var(--f-titulo); letter-spacing: -.02em; }
+  .lema .l { display: block; overflow: hidden; padding-bottom: .08em; }
+  .lema .l > span { display: inline-block; }
+  /* La última frase lleva el subrayado naranja (como el cierre del lema anterior). */
+  .lema .fin > span { text-decoration: underline .06em var(--hl-naranja); text-underline-offset: .16em; text-decoration-skip-ink: none; }
+  .sub { margin: var(--s4) 0 0; max-width: 46ch; color: var(--azul-50); font: var(--fw-fina) var(--fs-lema-datos) / 1.4 var(--f-titulo); }
+  .acciones { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+  /* Sobre azul noche: principal en naranja con tinta; secundario con borde blanco (guía §7). */
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--s1); min-height: 48px; padding: 0 var(--s4); border-radius: var(--radius);
+    font: var(--fw-boton) var(--fs-boton) var(--f-titulo); text-decoration: none; transition: background-color var(--t-rapido) ease, color var(--t-rapido) ease;
+  }
+  .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: var(--stroke-icono); stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-rapido) var(--ease-izaje); }
+  .btn:hover svg { transform: translateX(5px); }
+  .btn:focus-visible { outline: 2px solid var(--hl-naranja); outline-offset: 3px; }
+  .principal { background: var(--hl-naranja); color: var(--hl-tinta); }
+  .principal:hover { background: var(--hl-blanco); }
+  .linea { color: var(--hl-blanco); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hl-blanco) 70%, transparent); }
+  .linea:hover { background: color-mix(in srgb, var(--hl-blanco) 12%, transparent); }
+  /* Izaje del H1: cada frase sube a su sitio; luego el subtítulo y los botones aparecen (solo transform y opacidad). */
+  :global(html.js) .lema .l > span { animation: lema-iza .9s var(--ease-izaje) both; animation-delay: calc(var(--i) * .12s); }
+  :global(html.js) :is(.sub, .acciones) { animation: aparece var(--t-izaje) var(--ease-izaje) .45s both; }
   @keyframes lema-iza { from { transform: translateY(105%); } }
 
   .hero-pausa {
@@ -115,6 +133,7 @@ const { l1, l2, l3, cierre } = partirLema(lema);
   @media (max-width: 759.98px) { .hero { min-height: max(520px, calc(100svh - var(--bar-h))); } }
   @media (prefers-reduced-motion: reduce) {
     .hero :global(.hero-poster) { animation: none; }
-    :global(html.js) .lema .l > span { animation: none; }
+    :global(html.js) .lema .l > span, :global(html.js) :is(.sub, .acciones) { animation: none; }
+    .btn svg { transition: none; }
   }
 </style>

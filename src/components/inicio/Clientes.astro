@@ -1,37 +1,51 @@
 ---
-// Clientes (guía v2.0, maqueta R0): los logos de sitio.clientes en dos cintas que corren en sentidos contrarios,
-// en gris y a color al pasar. Se detienen con hover, foco, movimiento reducido o fuera de pantalla.
-// La segunda copia de cada cinta solo cierra el bucle: no se lee ni se enfoca.
+// Para quién lo hacemos (flujograma v8, ficha 1.9): los logos de sitio.clientes agrupados por industria (cemento,
+// minería y otros sectores, cada grupo con su rótulo) en una cinta continua, en gris y a color al pasar. Se detiene con
+// hover, foco, movimiento reducido o fuera de pantalla. La segunda copia solo cierra el bucle: no se lee ni se enfoca.
 import { Image } from 'astro:assets';
 import { cargar } from '../../lib/datos';
-import type { Lang } from '../../i18n/rutas';
-import { t } from '../../i18n/ui';
+import { bloque } from '../../lib/contenido';
+import { ruta, type Lang } from '../../i18n/rutas';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; titulo?: string; lead?: string; enlace?: string }
+const { lang, titulo, lead, enlace } = Astro.props;
 const { datos } = await cargar();
 const clientes = datos.sitio[0].data.clientes;
-const mitad = Math.ceil(clientes.length / 2);
-const cintas = [clientes.slice(0, mitad), clientes.slice(mitad)];
+const grupos = [...datos.sectores].sort((a, b) => a.data.orden - b.data.orden)
+  .map((s) => ({ id: s.id, nombre: bloque(s.data, lang).nombre, logos: clientes.filter((c) => c.industria === s.id) }))
+  // Cemento primero (ficha 1.9: «Minería y cemento confían en nosotros»), luego minería y otros sectores.
+  .sort((a, b) => (a.id === 'cemento' ? -1 : b.id === 'cemento' ? 1 : 0))
+  .filter((g) => g.logos.length);
+const flecha = 'M5 12h14M13 6l6 6-6 6';
 ---
 {clientes.length > 0 && (
   <section class="clientes" aria-labelledby="clientes-titulo">
-    <div class="wrap">
-      <h2 class="h2-barra" id="clientes-titulo">{t(lang, 'nuestrosClientes')}</h2>
-    </div>
-    {cintas.map((cinta, k) => (
-      <div class="riel">
-        <div class:list={['cinta', { inversa: k === 1 }]}>
-          <ul>{cinta.map((c) => <li><Image src={c.logo} alt={c.nombre ?? ''} height={40} class="logo" /></li>)}</ul>
-          <ul aria-hidden="true">{cinta.map((c) => <li><Image src={c.logo} alt="" height={40} class="logo" /></li>)}</ul>
-        </div>
+    <div class="wrap cl-cab">
+      <div>
+        <h2 class="h2-barra" id="clientes-titulo">{titulo}</h2>
+        {lead && <p class="lead">{lead}</p>}
       </div>
-    ))}
+      {enlace && <a class="enlace" href={ruta('red', lang)}>{enlace}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={flecha} /></svg></a>}
+    </div>
+    <div class="riel">
+      <div class="cinta">
+        {[false, true].map((copia) => (
+          <ul aria-hidden={copia ? 'true' : undefined}>
+            {grupos.map((g) => (
+              <>
+                <li class="grupo voz-datos">{g.nombre}</li>
+                {g.logos.map((c) => <li><Image src={c.logo} alt={copia ? '' : c.nombre ?? ''} height={40} class="logo" data-industria={g.id} /></li>)}
+              </>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   </section>
 )}
 
 <script>
-  // Fuera de pantalla las cintas se detienen (guía §9: todo bucle).
+  // Fuera de pantalla la cinta se detiene (guía §9: todo bucle).
   function vigilar() {
     const caja = document.querySelector<HTMLElement>('.clientes');
     if (!caja || caja.dataset.vigilada) return;
@@ -44,26 +58,32 @@ const cintas = [clientes.slice(0, mitad), clientes.slice(mitad)];
 
 <style>
   .clientes { padding-block: var(--s7); background: var(--bg); overflow: hidden; }
-  h2 { margin: 0 0 var(--s5); }
+  .cl-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s3) var(--s5); margin-bottom: var(--s5); }
+  h2 { margin: 0; }
+  .lead { margin: var(--s3) 0 0; max-width: 56ch; color: var(--muted); }
+  .enlace { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; color: var(--accent); font: var(--fw-boton) var(--fs-boton) var(--f-titulo); text-decoration: none; }
+  .enlace svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: var(--stroke-icono); stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-rapido) var(--ease-izaje); }
+  .enlace:hover svg { transform: translateX(5px); }
   .riel {
     border-block: var(--border) solid var(--line); overflow: hidden;
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
-  .riel + .riel { border-top: 0; }
-  .cinta { display: flex; width: max-content; animation: cinta 46s linear infinite; }
-  .cinta.inversa { animation-direction: reverse; }
+  .cinta { display: flex; width: max-content; animation: cinta 52s linear infinite; }
   .clientes:is(:hover, :focus-within, .quieta) .cinta { animation-play-state: paused; }
   @keyframes cinta { to { transform: translateX(-50%); } }
   ul { display: flex; align-items: center; gap: var(--s6); margin: 0; padding: var(--s3) var(--s6) var(--s3) 0; list-style: none; }
-  /* Placa blanca: los logos se leen igual en los dos temas (como las asociadas de Nosotros). */
-  .logo { display: block; height: 40px; width: auto; padding: var(--s2); box-sizing: content-box; background: var(--hl-blanco); filter: grayscale(1); opacity: .7; transition: filter var(--t-rapido) ease, opacity var(--t-rapido) ease; }
-  li:hover .logo { filter: none; opacity: 1; }
+  /* Rótulo de cada grupo: dato en azul con una cota corta delante. */
+  .grupo { display: flex; align-items: center; gap: var(--s2); color: var(--accent); white-space: nowrap; }
+  .grupo::before { content: ''; width: 24px; height: 9px; border-inline: 1.5px solid var(--hl-naranja); background: linear-gradient(var(--hl-naranja), var(--hl-naranja)) center / 100% 1.5px no-repeat; }
+  /* Placa blanca: los logos se leen igual en los dos temas. */
+  .logo { display: block; height: 40px; width: auto; padding: var(--s2); box-sizing: content-box; background: var(--hl-blanco); filter: grayscale(1) contrast(1.15); transition: filter var(--t-rapido) ease; }
+  li:hover .logo { filter: none; }
   @media (prefers-reduced-motion: reduce) {
-    .cinta { animation: none; }
+    .cinta { animation: none; width: auto; }
     .cinta ul[aria-hidden] { display: none; }
-    /* Quietas: los logos se reparten en filas, sin desplazamiento lateral. */
+    /* Quieta: los logos se reparten en filas, sin desplazamiento lateral. */
     .riel { mask-image: none; }
-    .cinta { width: auto; }
     .cinta ul { flex-wrap: wrap; justify-content: center; padding-inline: var(--gutter); gap: var(--s4); }
+    .enlace svg { transition: none; }
   }
 </style>
