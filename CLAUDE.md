@@ -356,7 +356,7 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     a `servicios`, sin páginas) y `tipos` (nueva · ampliación · repotenciación, con proyecto de ejemplo); cada ficha lleva `tipo`
     y `capacidades` (propuesta del 30-nov, por validar con Operaciones) y `resultado`; explorador con filtros `?industria=&tipo=
     &capacidad=&pais=`; "Otros sectores".
-  - **Siguiente paso:** decisión de Juan David sobre la maqueta `design/maquetas/plan-v.html` (recomendadas 1A, 2B, 3B, 4A); luego V2. F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
+  - **Siguiente paso:** aprobación de los bloques 2 y 3 rehechos en `design/maquetas/plan-v.html` (1A y 4A ya aprobadas, 30-nov); luego V2. Ojo: en Qué hacemos el tipo de proyecto pasa a tener la prevalencia (placas grandes) y Minería y Cemento quedan primero solo dentro de Industria. F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
     en el hosting al desplegar en F6 (decisión 13-nov; vigilar el orden entre `mod_rewrite` y `mod_alias`: `http://www…` a
     una URL vieja debe llegar a `https://hlingenieros.com/<destino>` en un salto, o máximo dos). El proveedor de producción (`anthropic` con clave,
