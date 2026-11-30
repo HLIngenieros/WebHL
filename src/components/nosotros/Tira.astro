@@ -10,8 +10,9 @@ import type { Hito } from '../../lib/nosotros';
 import type { Lang } from '../../i18n/rutas';
 import { t } from '../../i18n/ui';
 
-interface Props { lang: Lang; hitos: Hito[] }
-const { lang, hitos } = Astro.props;
+/** `etiquetadaPor`: id de un H2 visible antes de la tira (Quiénes somos, ficha 2.3); sin él, lleva un H2 oculto. */
+interface Props { lang: Lang; hitos: Hito[]; etiquetadaPor?: string }
+const { lang, hitos, etiquetadaPor } = Astro.props;
 const A0 = hitos[0].anio, A1 = hitos[hitos.length - 1].anio;
 const pos = (a: number) => ((a - A0) / (A1 - A0)) * 100;
 const decadas = Array.from({ length: Math.floor((A1 - 1970) / 10) + 1 }, (_, i) => 1970 + i * 10);
@@ -24,8 +25,8 @@ const cuadros = await Promise.all(hitos.map(async (h) => (h.foto ? {
 const codigo = (i: number, h: Hito) => `HL ▸ ${String(i + 1).padStart(2, '0')}A · ${h.hoy ? t(lang, 'hoy').toUpperCase() : h.decada.replace(/^\D*/, '')}`;
 const datos = JSON.stringify(hitos.map((h, i) => ({ anio: h.anio, decada: h.decada, titulo: h.titulo, texto: h.texto, pie: h.pie ?? '', gde: cuadros[i]?.gde ?? '' })));
 ---
-<section class="tira" data-tira aria-labelledby="tira-titulo">
-  <h2 id="tira-titulo" class="sr-only">{t(lang, 'lineaTiempo')}</h2>
+<section class="tira" data-tira aria-labelledby={etiquetadaPor ?? 'tira-titulo'}>
+  {!etiquetadaPor && <h2 id="tira-titulo" class="sr-only">{t(lang, 'lineaTiempo')}</h2>}
   <ol class="tira-lista wrap">
     {hitos.map((h, i) => (
       <li>

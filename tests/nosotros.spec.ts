@@ -51,7 +51,7 @@ test.describe('avisos de contenido', () => {
   test('testimonios y asociadas no generan pendientes (no se publican, R-7)', () => {
     const datos = {
       testimonios: [{ id: 't1', data: { autorizado: false, cargo: { es: 'C', en: 'C' }, cita: { es: 'Q', en: 'Q' } } }],
-      sitio: [{ id: 'hl', data: { paises: ['CO'], video: { mp4: '/v.mp4' }, asociadas: [{ nombre: 'ECOHL', aprobada: false }], clientes: [], cifras: [] } }],
+      sitio: [{ id: 'hl', data: { paises: ['CO'], video: { mp4: '/v.mp4' }, textos: 'aprobados', asociadas: [{ nombre: 'ECOHL', aprobada: false }], clientes: [], cifras: [] } }],
     };
     const ps = auditar(datos as never, { modo: 'lanzamiento' });
     expect(ps.filter((p) => p.coleccion === 'testimonios' || p.campo === 'asociadas')).toEqual([]);
@@ -67,29 +67,38 @@ test.describe('avisos de contenido', () => {
 // ── Página Nosotros (guía §12.2) ──
 
 test.describe('página Nosotros', () => {
-  test('un solo h1, misión y visión de nosotros.es.md', async ({ page }) => {
+  test('un solo h1 (2.1), propuesta de valor (2.2) y misión del tablero (2.7); sin visión (V-5)', async ({ page }) => {
     await page.goto('/nosotros/');
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toHaveText('Construimos la industria con gente que cumple, desde 1968.');
-    await expect(page.locator('.mision')).toContainText('Gestionar proyectos de construcción generando valor y confianza.');
-    await expect(page.locator('.vision')).toContainText('con la entrega anticipada de sus proyectos');
+    await expect(page.locator('h1')).toHaveText('Desarrollador regional de proyectos ready-to-build');
+    await expect(page.locator('.lead-1')).toContainText('No vendemos horas hombre: entregamos arranques limpios.');
+    await expect(page.locator('.mision')).toContainText('Somos un desarrollador regional de proyectos ready-to-build de misión crítica');
+    await expect(page.locator('#mv-titulo')).toHaveText('Lo que nos mueve');
+    await expect(page.locator('.vision, .indicador-valor')).toHaveCount(0);
   });
 
-  test('cuatro indicadores con su valor escrito', async ({ page }) => {
+  test('la línea del tiempo lleva su título visible (2.3) y la tira lo usa como nombre', async ({ page }) => {
     await page.goto('/nosotros/');
-    expect((await page.locator('.indicador-valor').allTextContents()).map((v) => v.trim())).toEqual(['1', '3', '−64', '−72']);
+    await expect(page.locator('#historia-titulo')).toHaveText('De 1968 a la región');
+    await expect(page.locator('[data-tira]')).toHaveAttribute('aria-labelledby', 'historia-titulo');
+    await expect(page.locator('.tira-lista h3').last()).toHaveText('Integrador especializado');
   });
 
-  test('cinco valores, cada uno con su pictograma y su frase', async ({ page }) => {
+  test('seis valores (2.8), cada uno con su pictograma y su frase', async ({ page }) => {
     await page.goto('/nosotros/');
     const valores = page.locator('.valor');
-    await expect(valores).toHaveCount(5);
-    await expect(page.locator('.valor svg[aria-hidden="true"]')).toHaveCount(5);
-    await expect(valores.nth(0)).toContainText('Transparencia');
-    await expect(valores.nth(0)).toContainText('En todos nuestros negocios.');
-    // Frases con comas: no se cortan (YAML en línea).
-    await expect(valores.nth(1)).toContainText('Con clientes, proveedores y subcontratistas.');
-    await expect(valores.nth(2)).toContainText('De cronogramas, especificaciones y presupuestos.');
+    await expect(valores).toHaveCount(6);
+    await expect(page.locator('.valor svg[aria-hidden="true"]')).toHaveCount(6);
+    await expect(valores.locator('.valor-nombre')).toHaveText(['Excelencia', 'Compromiso', 'Transparencia', 'Desarrollo', 'Innovación', 'Confianza']);
+    // Frases con comas y dos puntos: no se cortan (YAML en línea).
+    await expect(valores.nth(1)).toContainText('Cumplimos plazo, costo y alcance, porque de ello depende la operación del cliente.');
+    await expect(valores.nth(2)).toContainText('No ocultamos los desafíos: gestionamos los riesgos a la vista');
+  });
+
+  test('presencia regional (2.9) con enlace al mapa de Qué hacemos', async ({ page }) => {
+    await page.goto('/nosotros/');
+    await expect(page.locator('#presencia-titulo')).toHaveText('Presencia en la región');
+    await expect(page.locator('.presencia-enlace')).toHaveAttribute('href', '/proyectos/#explorador');
   });
 
   test('sin testimonios, empresas asociadas ni cierre (acta R-7)', async ({ page }) => {
@@ -183,11 +192,11 @@ test.describe('tira de negativos', () => {
     await page.goto('/nosotros/');
     await expect(page.locator('[data-tira]')).toHaveClass(/activa/);
     await irA(page, 0.55);
-    await expect(page.locator('.escena-titulo')).toHaveText(/El desarrollo|Alianzas para crecer/);
+    await expect(page.locator('.escena-titulo')).toHaveText(/Una línea de cemento completa|Alianzas para crecer/);
     await expect.poll(async () => Number(await page.locator('.escena-anio-texto').textContent())).toBeGreaterThanOrEqual(1990);
     expect(Number(await page.locator('.escena-anio-texto').textContent())).toBeLessThanOrEqual(2000);
     await irA(page, 1);
-    await expect(page.locator('.escena-titulo')).toHaveText('Hoy');
+    await expect(page.locator('.escena-titulo')).toHaveText('Integrador especializado');
     await expect(page.locator('.escena-anio-texto')).toHaveText(String(ANIO));
   });
 

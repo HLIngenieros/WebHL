@@ -14,13 +14,13 @@ export type Hito = { id: string; anio: number; decada: string; titulo: string; t
 const FUNDACION = 1968;
 
 /** Los hitos en orden y, al final, "Hoy" con el año en curso (no se guarda: se arma al compilar). */
-export function hitos(historia: Entrada<HistoriaData>[], lang: Lang, hoy = new Date(), presente: { foto?: ImageMetadata; texto?: string } = {}): Hito[] {
+export function hitos(historia: Entrada<HistoriaData>[], lang: Lang, hoy = new Date(), presente: { foto?: ImageMetadata; titulo?: string; texto?: string } = {}): Hito[] {
   const xs = [...historia].sort((a, b) => a.data.orden - b.data.orden).map(({ id, data }) => {
     const b = bloque(data, lang);
     return { id, anio: data.anio, decada: txt(data.decada, lang)!, titulo: b.titulo, texto: b.texto, foto: data.foto, pie: txt(data.pie, lang), hoy: false };
   });
   return [...xs, {
-    id: 'hoy', anio: hoy.getFullYear(), decada: t(lang, 'presente'), titulo: t(lang, 'hoy'),
+    id: 'hoy', anio: hoy.getFullYear(), decada: t(lang, 'hoy'), titulo: presente.titulo ?? t(lang, 'hoy'),
     texto: presente.texto ?? t(lang, 'hoyTexto'), foto: presente.foto, hoy: true,
   }];
 }

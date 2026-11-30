@@ -1,17 +1,17 @@
 ---
-// Quiénes somos (acta GHL-WEB-001 §2, especificación v2.0 §5): slogan, línea del tiempo, misión, visión y
-// valores, y presencia por países sin direcciones. Sin testimonios ni empresas asociadas (R-7): sus datos
-// siguen en el repo.
+// Quiénes somos (flujograma v8, lámina 20; plan V4): propuesta (H1 2.1 + propuesta de valor 2.2), línea del tiempo
+// «De 1968 a la región» con el hito «Hoy» (2.3-2.6), misión y 6 valores bajo «Lo que nos mueve» (2.7-2.8) y presencia
+// regional sin direcciones (2.9). Sin Visión (V-5): sus datos siguen en el repo.
 import Base from '../layouts/Base.astro';
 import MisionVision from '../components/nosotros/MisionVision.astro';
 import Valores from '../components/nosotros/Valores.astro';
 import Presencia from '../components/nosotros/Presencia.astro';
 import Tira from '../components/nosotros/Tira.astro';
 import { cargar } from '../lib/datos';
-import { bloque, txt } from '../lib/contenido';
+import { bloque } from '../lib/contenido';
 import Foto from '../components/ui/Foto.astro';
 import { hitos, type HistoriaData } from '../lib/nosotros';
-import { type Lang } from '../i18n/rutas';
+import { ruta, type Lang } from '../i18n/rutas';
 import { PAISES, t } from '../i18n/ui';
 import type { ImageMetadata } from 'astro';
 
@@ -21,12 +21,12 @@ const { datos } = await cargar();
 const pagina = (datos.paginas.find((p) => p.data.pagina === 'nosotros' && p.data.lang === lang)
   ?? datos.paginas.find((p) => p.data.pagina === 'nosotros' && p.data.lang === 'es'))!.data;
 const sitio = datos.sitio[0].data;
-const lema = txt(sitio.lema, lang)!;
+const B = pagina.bloques ?? {};
 
 // Foto actual provisional de "Hoy": Planta Columbus (no discreta, D6).
 const columbus = datos.proyectos.find((x) => x.id === 'planta-columbus' && x.data.visibilidad !== 'discreta');
 const lineaTiempo = hitos(datos.historia as unknown as { id: string; data: HistoriaData }[], lang, new Date(),
-  { foto: columbus?.data.fotos[1]?.archivo as ImageMetadata | undefined });
+  { foto: columbus?.data.fotos[1]?.archivo as ImageMetadata | undefined, titulo: B.hoy?.titulo, texto: B.hoy?.lead });
 const paises = sitio.paises.map((c) => ({ codigo: c, nombre: PAISES[c][lang] }));
 // Recibimiento "Puente" (maqueta ajustes-13nov, 1A): obras actuales que se funden solas; no repiten las fotos de la
 // tira (archivo histórico) ni la de Misión (equipo). Solo proyectos no discretos (D6).
@@ -40,7 +40,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
   <section class="cabecera" aria-labelledby="nosotros-h1">
     <div class="wrap cabecera-g">
       <div class="izq">
-        <h1 id="nosotros-h1" class="aparece">{lema}</h1>
+        <h1 id="nosotros-h1"><span class="l"><span>{B.cabecera?.titulo}</span></span> <span class="l"><span>{B.cabecera?.linea}</span></span></h1>
         {/* El primer párrafo no lleva animación de entrada (Aparece parte de opacidad 0 y retrasaría el LCP). */}
         {pagina.quienes?.map((q, i) => <p class:list={i === 0 ? 'lead-1' : 'aparece lead-2'} style={`--i:${i + 1}`}>{q}</p>)}
       </div>
@@ -59,14 +59,18 @@ const dos = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <Tira lang={lang} hitos={lineaTiempo} />
+  {B.historia && <div class="tira-cab"><div class="wrap"><h2 id="historia-titulo" class="h2-barra tit">{B.historia.titulo}</h2></div></div>}
+  <Tira lang={lang} hitos={lineaTiempo} etiquetadaPor={B.historia ? 'historia-titulo' : undefined} />
 
-  {pagina.mision && pagina.vision && (
-    <MisionVision titulo={t(lang, 'secMision')} tituloVision={t(lang, 'secVision')} altFoto={t(lang, 'altEquipo')}
-      mision={pagina.mision} vision={pagina.vision} foto={pagina.foto as ImageMetadata | undefined} indicadores={pagina.indicadores ?? []} />
+  {pagina.mision && (
+    <MisionVision titulo={B.mision?.titulo ?? t(lang, 'secMision')} rotulo={B.mision?.linea} altFoto={t(lang, 'altEquipo')}
+      mision={pagina.mision} foto={pagina.foto as ImageMetadata | undefined} />
   )}
   {!!pagina.valores?.length && <Valores titulo={t(lang, 'secValores')} valores={pagina.valores} />}
-  {pagina.presencia && <Presencia titulo={t(lang, 'secPresencia')} presencia={pagina.presencia} paises={paises} />}
+  {pagina.presencia && (
+    <Presencia titulo={B.presencia?.titulo ?? t(lang, 'secPresencia')} presencia={pagina.presencia} paises={paises}
+      enlace={B.presencia?.linea ? { texto: B.presencia.linea, href: `${ruta('proyectos', lang)}#explorador` } : undefined} />
+  )}
 </Base>
 
 <script>
@@ -123,9 +127,18 @@ const dos = (n: number) => String(n).padStart(2, '0');
   @media (prefers-reduced-motion: reduce) { .capa, .capa.ver :global(img.foto) { transition: none; animation: none; } }
   .cabecera h1 {
     margin: 0; font-family: var(--f-titulo); font-weight: var(--fw-display); font-size: var(--fs-h1);
-    line-height: var(--lh-display); letter-spacing: var(--ls-display); text-wrap: balance; color: var(--accent);
+    line-height: var(--lh-display); letter-spacing: var(--ls-display); text-wrap: balance;
   }
   .cabecera h1::before { content: ''; display: block; width: 64px; height: 6px; margin-bottom: var(--s4); background: var(--hl-naranja); }
+  /* Slogan animado (2.1): cada línea sube desde su máscara; la segunda en azul. */
+  .cabecera h1 .l { display: block; overflow: hidden; padding-bottom: .06em; }
+  .cabecera h1 .l > span { display: block; animation: linea var(--t-izaje) var(--ease-izaje) both; }
+  .cabecera h1 .l + .l > span { color: var(--accent); animation-delay: 120ms; }
+  @keyframes linea { from { transform: translateY(105%); } }
+  @media (prefers-reduced-motion: reduce) { .cabecera h1 .l > span { animation: none; } }
+  /* Título de la línea del tiempo (2.3): banda azul noche que continúa en la tira. */
+  .tira-cab { background: var(--azul-900); color: var(--hl-blanco); padding-top: var(--s7); }
+  .tira-cab .tit { font-size: var(--fs-h2); }
   .lead-1 { margin: var(--s5) 0 0; font-size: var(--fs-lead); line-height: 1.6; max-width: 52ch; }
   .lead-2 { margin: var(--s3) 0 0; color: var(--muted); max-width: 52ch; }
 </style>

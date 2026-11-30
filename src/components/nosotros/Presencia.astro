@@ -5,8 +5,11 @@
 import { PAISES_GEO } from '../../lib/mapa-presencia';
 import { CAJA_PRESENCIA, lienzo } from '../../lib/mapa';
 
-interface Props { titulo: string; presencia: { titulo: string; clave: string; texto: string }; paises: { codigo: string; nombre: string }[] }
-const { titulo, presencia, paises } = Astro.props;
+interface Props {
+  titulo: string; presencia: { titulo?: string; clave?: string; texto: string }; paises: { codigo: string; nombre: string }[];
+  enlace?: { texto: string; href: string };
+}
+const { titulo, presencia, paises, enlace } = Astro.props;
 const { ancho, alto, proyectar } = lienzo(CAJA_PRESENCIA);
 // Un punto por país, en su capital (referencia de ubicación, no una dirección).
 const PUNTO: Record<string, [number, number]> = {
@@ -23,7 +26,7 @@ const puntos = paises.filter((p) => PUNTO[p.codigo]).map((p) => {
   <div class="wrap presencia-g">
     <div class="presencia-txt">
       <h2 id="presencia-titulo" class="h2-barra">{titulo}</h2>
-      <p class="presencia-lema">{presencia.titulo} <span>{presencia.clave}</span></p>
+      {presencia.titulo && <p class="presencia-lema">{presencia.titulo} <span>{presencia.clave}</span></p>}
       <p class="presencia-texto">{presencia.texto}</p>
       <ul class="presencia-paises">
         {paises.map((p, i) => (
@@ -32,6 +35,7 @@ const puntos = paises.filter((p) => PUNTO[p.codigo]).map((p) => {
           </button></li>
         ))}
       </ul>
+      {enlace && <a class="presencia-enlace" href={enlace.href}>{enlace.texto}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>}
     </div>
     <svg class="presencia-mapa" viewBox={`0 0 ${ancho} ${alto}`} role="img" aria-label={paises.map((p) => p.nombre).join(', ')}>
       <g class="pm-tierra">
@@ -84,6 +88,12 @@ const puntos = paises.filter((p) => PUNTO[p.codigo]).map((p) => {
 </script>
 
 <style>
+  /* Sobre azul noche: azul de trazo (guía §3.2), blanco al pasar. */
+  .presencia-enlace { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; margin-top: var(--s4); color: var(--hl-trazo); font: var(--fw-boton) var(--fs-boton) var(--f-titulo); text-decoration: none; }
+  .presencia-enlace svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: var(--stroke-icono); stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-rapido) var(--ease-izaje); }
+  .presencia-enlace:hover { color: var(--hl-blanco); }
+  .presencia-enlace:hover svg { transform: translateX(5px); }
+  @media (prefers-reduced-motion: reduce) { .presencia-enlace svg { transition: none; } }
   .presencia { background: var(--azul-900); color: var(--hl-blanco); padding-block: var(--s7); overflow: hidden; }
   .presencia-g { display: grid; gap: var(--s6); align-items: center; }
   @media (min-width: 900px) { .presencia-g { grid-template-columns: 5fr 6fr; } }

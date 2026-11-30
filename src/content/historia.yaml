@@ -1,4 +1,5 @@
-# Fuente: "Una historia de crecimiento" (contenido/institucional.md §2). El original está en primera persona
+# Textos: flujograma v8, fichas 2.4-2.6, opción A (provisional; inglés provisional). Hechos de "Una historia de crecimiento"
+# (contenido/institucional.md §2). El original está en primera persona
 # (Hernando Londoño); aquí va en tercera persona con los mismos hechos. El dato real de cada etapa es su
 # década (la página actual la rotula 60'S … 2000); `anio` la ubica en la regla. Fotos de la misma página,
 # recortadas sin la etiqueta de década (son copias web de 2020: pedir originales en alta resolución).
@@ -9,21 +10,21 @@
   foto: ../assets/historia/1-la-idea-de-servicio.jpg
   es:
     titulo: La idea de servicio
-    texto: Después de 5 años de trabajo con la industria cementera (Cementos Diamante, en Apulo y Buenos Aires) y con la industria de equipos para manejo de materiales (Rapiscol), nace una compañía de ingeniería basada en esa experiencia. Su primer gerente es Guillermo Londoño.
+    texto: "Tras cinco años con la industria cementera (Cementos Diamante, en Apulo y Buenos Aires) y en equipos de manejo de materiales, nace HL Ingenieros, con Guillermo Londoño como primer gerente."
   en:
     titulo: The idea of service
-    texto: After five years working with the cement industry (Cementos Diamante, in Apulo and Buenos Aires) and the material handling equipment industry (Rapiscol), an engineering company is born from that experience. Its first general manager is Guillermo Londoño.
+    texto: "After five years with the cement industry (Cementos Diamante, in Apulo and Buenos Aires) and in material handling equipment, HL Ingenieros is born, with Guillermo Londoño as its first general manager."
 - id: iniciando-la-operacion
   orden: 2
   anio: 1970
   decada: { es: Década de los 70, en: 1970s }
   foto: ../assets/historia/2-iniciando-la-operacion.jpg
   es:
-    titulo: Iniciando la operación
-    texto: Los primeros clientes son Planta de Soda (Cartagena y Zipaquirá), American Pipe (construcción de Tibitó II), Cementos Diamante (conversión a carbón y rediseño de las empacadoras de cemento), Cementos Samper, Cementos Boyacá y otros menores, con diseños de plantas de agregados y mejoras de eficiencia en sistemas de trituración.
+    titulo: Primeros grandes clientes
+    texto: "Planta de Soda en Cartagena y Zipaquirá, American Pipe, Cementos Diamante, Cementos Samper y Cementos Boyacá confían en HL el diseño de plantas de agregados y mejoras de trituración."
   en:
-    titulo: Getting started
-    texto: The first clients are Planta de Soda (Cartagena and Zipaquirá), American Pipe (construction of Tibitó II), Cementos Diamante (conversion to coal and redesign of the cement packing machines), Cementos Samper, Cementos Boyacá and other smaller ones, with aggregate plant designs and efficiency improvements in crushing systems.
+    titulo: First major clients
+    texto: "Planta de Soda in Cartagena and Zipaquirá, American Pipe, Cementos Diamante, Cementos Samper and Cementos Boyacá trust HL with the design of aggregate plants and crushing improvements."
 - id: hacia-la-especializacion
   orden: 3
   anio: 1980
@@ -32,21 +33,21 @@
   pie: { es: Hernando Londoño, en: Hernando Londoño }
   es:
     titulo: Hacia la especialización
-    texto: Hernando Londoño asume la presidencia y orienta la compañía hacia un camino más especializado. Los clientes y los contratos crecen, y a HL Ingenieros se le encomienda el montaje del sistema de correos que Adpostal contrató con G.E. de Inglaterra.
+    texto: "Hernando Londoño asume la presidencia y orienta la compañía a proyectos especializados, como el montaje del sistema de correos que Adpostal contrató con G.E. de Inglaterra."
   en:
     titulo: Toward specialization
-    texto: Hernando Londoño becomes president and steers the company toward a more specialized path. Clients and contracts grow, and HL Ingenieros is entrusted with installing the mail-sorting system that Adpostal contracted from G.E. of England.
+    texto: "Hernando Londoño becomes president and steers the company toward specialized projects, such as installing the mail-sorting system that Adpostal contracted from G.E. of England."
 - id: el-desarrollo
   orden: 4
   anio: 1990
   decada: { es: Década de los 90, en: 1990s }
   foto: ../assets/historia/4-el-desarrollo.jpg
   es:
-    titulo: El desarrollo
-    texto: En ese contrato la compañía se encuentra con Marco Arturo Muñoz, parte integral de su desarrollo desde entonces, que pronto trae uno de los contratos más importantes de su historia, la gerencia de proyecto, la fabricación de equipos y estructuras y el montaje mecánico y eléctrico de una línea de cemento completa para Cementos del Norte en Cúcuta.
+    titulo: Una línea de cemento completa
+    texto: "Con Marco Arturo Muñoz llega uno de los contratos más importantes: gerencia, fabricación y montaje mecánico y eléctrico de una línea completa para Cementos del Norte, en Cúcuta."
   en:
-    titulo: Growth
-    texto: "On that contract the company meets Marco Arturo Muñoz, an integral part of its growth ever since, who soon brings in one of the most important contracts in its history: project management, fabrication of equipment and structures, and mechanical and electrical installation of a complete cement line for Cementos del Norte in Cúcuta."
+    titulo: A complete cement line
+    texto: "With Marco Arturo Muñoz comes one of the most important contracts: project management, fabrication and mechanical and electrical installation of a complete line for Cementos del Norte, in Cúcuta."
 - id: alianzas-para-crecer
   orden: 5
   anio: 2000
@@ -54,7 +55,7 @@
   foto: ../assets/historia/5-alianzas-para-crecer.jpg
   es:
     titulo: Alianzas para crecer
-    texto: Ante nuevos retos, la compañía busca fortalecer su flujo de trabajo para garantizar planes a largo plazo y establecer alianzas que fortalezcan su posición financiera para participar en contratos más acordes con su tamaño.
+    texto: "HL fortalece sus procesos y su planeación de largo plazo, y establece alianzas financieras y consorcios para asumir contratos de mayor escala en Colombia y la región."
   en:
     titulo: Partnering to grow
-    texto: Facing new challenges, the company seeks to strengthen its workflow to secure long-term plans and to build alliances that reinforce its financial position, so it can bid on contracts better suited to its size.
+    texto: "HL strengthens its processes and long-term planning, and forms financial alliances and consortia to take on larger contracts in Colombia and the region."

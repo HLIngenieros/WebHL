@@ -1,11 +1,11 @@
 ---
-// Valores (guía §12.2-3): cinco ejes con burbuja A–E y un pictograma de plano por valor (guía §8). El eje
-// se pinta y la burbuja se llena al pasar; la frase siempre está visible.
+// Valores (guía §12.2-3; flujograma v8, ficha 2.8): seis ejes con burbuja A–F y un pictograma de plano por valor. Al
+// pasar el cursor el eje se pinta, la burbuja se llena y el pictograma se vuelve a trazar; la frase siempre está visible.
 
-type Icono = 'ventana' | 'anillos' | 'calendario' | 'escalones' | 'casco';
+type Icono = 'ventana' | 'anillos' | 'calendario' | 'escalones' | 'casco' | 'pulso' | 'retorno';
 interface Props { titulo: string; valores: { nombre: string; frase: string; icono: Icono }[] }
 const { titulo, valores } = Astro.props;
-const LETRAS = ['A', 'B', 'C', 'D', 'E'];
+const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
 // Pictogramas en grilla de 64 (trazo en --accent, detalle .s en señal).
 const PICTO: Record<Icono, { d: string; s: string; c?: string }> = {
   ventana: { d: 'M8 8H56V56H8ZM32 8V56M8 32H56', s: 'M14 26L26 14M38 50L50 38' },
@@ -13,6 +13,8 @@ const PICTO: Record<Icono, { d: string; s: string; c?: string }> = {
   calendario: { d: 'M8 12H56V56H8ZM8 24H56M20 6V16M44 6V16', s: 'M20 40L28 48L46 32' },
   escalones: { d: 'M6 58H58M10 58V46H22V58M26 58V34H38V58M42 58V22H54V58', s: 'M10 30L32 12L48 8M40 6L48 8L46 16' },
   casco: { d: 'M10 42C10 24 20 14 32 14C44 14 54 24 54 42M4 42H60V48H4Z', s: 'M26 14V30M38 14V30M32 10V14' },
+  pulso: { d: 'M8 8V56H58M8 44H58M8 30H58', s: 'M12 48L24 36L34 40L46 22L56 16' },
+  retorno: { d: 'M14 32A18 18 0 0 1 46 21M50 32A18 18 0 0 1 18 43', s: 'M46 11V21H36M18 53V43H28' },
 };
 ---
 <section class="valores-sec" aria-labelledby="valores-titulo">
@@ -40,7 +42,7 @@ const PICTO: Record<Icono, { d: string; s: string; c?: string }> = {
   .valores-sec { padding-block: var(--s7); }
   .valores { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: var(--border) solid var(--line); }
   @media (min-width: 520px) { .valores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 900px) { .valores { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .valores { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s4); } }
   .valor { position: relative; padding: var(--s5) var(--s3) var(--s4) 0; }
   .valor-eje { position: absolute; left: 14px; top: -14px; bottom: 0; width: 1px; background: var(--line); }
   .valor-eje::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .6s var(--ease-plano); }
@@ -57,7 +59,7 @@ const PICTO: Record<Icono, { d: string; s: string; c?: string }> = {
     font-size: var(--fs-h3); letter-spacing: .06em; text-transform: uppercase; line-height: 1.1; transition: color var(--t-rapido);
     overflow-wrap: anywhere;
   }
-  .valor-frase { margin: var(--s3) 0 0 34px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; max-width: 22ch; }
+  .valor-frase { margin: var(--s3) 0 0 34px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; max-width: 30ch; }
   .valor:hover .valor-eje::after { transform: scaleY(1); }
   .valor:hover .valor-bur { background: var(--accent); color: var(--accent-ink); }
   .valor:hover .valor-nombre { color: var(--accent); }

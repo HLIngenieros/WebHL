@@ -363,8 +363,10 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     **V3 cerrado (30-nov):** Inicio = hero con el slogan del equipo en tres frases (D2 en revisión: el lema anterior sigue en
     `sitio.yaml` solo para Quiénes somos hasta V4), subtítulo y 2 botones; cifras 1.5 provisionales y bloqueantes; tríptico de
     tipos (1A); clientes agrupados por industria (`industria` en `sitio.clientes`).
-  - **Siguiente paso:** V4 · Quiénes somos (H1 «Desarrollador regional…», propuesta de valor, hito «Hoy», misión del tablero,
-    6 valores, sin Visión, presencia 2.9). F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
+    **V4 cerrado (30-nov):** Quiénes somos = H1 «Desarrollador regional de proyectos ready-to-build», propuesta de valor,
+    línea del tiempo con título visible y «Hoy · Integrador especializado», «Lo que nos mueve» (misión 2.7) y 6 valores,
+    presencia 2.9 con enlace al mapa; sin Visión. El lema anterior (D2) ya no se publica en ninguna página.
+  - **Siguiente paso:** V5 · Cómo lo hacemos (modelo ready-to-build con la ruta crítica dinámica de la maqueta; textos 4.1-4.9). F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
     en el hosting al desplegar en F6 (decisión 13-nov; vigilar el orden entre `mod_rewrite` y `mod_alias`: `http://www…` a
     una URL vieja debe llegar a `https://hlingenieros.com/<destino>` en un salto, o máximo dos). El proveedor de producción (`anthropic` con clave,

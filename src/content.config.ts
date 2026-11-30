@@ -212,8 +212,9 @@ const paginas = defineCollection({
     // Acreedores y legales: documentos en PDF (public/documentos/).
     documentos: z.array(z.object({ numero: z.string(), titulo: z.string(), fecha: z.string(), pdf: z.string(), estado: z.enum(['vigente', 'anterior']) })).optional(),
     documento: z.object({ codigo: z.string(), actualizacion: z.number(), fecha: z.string(), ley: z.string(), pdf: z.string() }).optional(),
-    valores: z.array(z.object({ nombre: z.string(), frase: z.string(), icono: z.enum(['ventana', 'anillos', 'calendario', 'escalones', 'casco']) })).optional(),
-    presencia: z.object({ titulo: z.string(), clave: z.string(), texto: z.string() }).optional(),
+    valores: z.array(z.object({ nombre: z.string(), frase: z.string(), icono: z.enum(['ventana', 'anillos', 'calendario', 'escalones', 'casco', 'pulso', 'retorno']) })).optional(),
+    // Presencia: el lema (titulo + clave) es opcional; en el plan V4 el H2 sale de `bloques.presencia`.
+    presencia: z.object({ titulo: z.string().optional(), clave: z.string().optional(), texto: z.string() }).optional(),
   }),
 });
 
