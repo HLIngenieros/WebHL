@@ -202,6 +202,8 @@ const paginas = defineCollection({
       cimiento: z.string(), cubierta: z.string(),
     }).optional(),
     reglas: z.array(z.object({ titulo: z.string(), texto: z.string() })).optional(),
+    // Modelo ready-to-build (flujograma v8, ficha 4.2): las 4 etapas con su indicador.
+    etapas: z.array(z.object({ nombre: z.string(), texto: z.string(), indicador: z.string() })).optional(),
     piensa: z.object({ texto: z.string(), pasos: z.array(z.object({ titulo: z.string(), texto: z.string() })) }).optional(),
     // Herramientas tecnológicas de gestión (acta, bloque 6): nombre, para qué y uso.
     // Diagrama (13-nov): módulos y una base `transversal` (Microsoft 365). `logo`: SVG en public/logos/ (por confirmar con TI).

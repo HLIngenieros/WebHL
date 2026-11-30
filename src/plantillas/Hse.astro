@@ -1,12 +1,14 @@
 ---
-// Gestión integral (acta GHL-WEB-001, plan R5): cabecera con índice y los 6 bloques del acta en su orden:
-// certificados, indicadores de seguridad, política SGI en 3D, Reglas de Oro, PIENSA® y herramientas tecnológicas.
+// Cómo lo hacemos (flujograma v8, lámina 39; plan V5): el modelo ready-to-build abre la página (H1 4.1 y ruta crítica
+// dinámica, maqueta aprobada), luego el índice y los 6 bloques en su orden: certificados (con los anillos ISO que se
+// cruzan en el SGI), indicadores de seguridad, política SGI en 3D, Reglas de Oro, PIENSA® y herramientas tecnológicas.
 // Todo el texto está en el HTML: sin JS o con movimiento reducido se lee completo y quieto.
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import Indicadores from '../components/hse/Indicadores.astro';
 import Politica from '../components/hse/Politica.astro';
 import Reglas from '../components/hse/Reglas.astro';
+import Modelo from '../components/hse/Modelo.astro';
 import { cargar } from '../lib/datos';
 import { txt } from '../lib/contenido';
 import { ruta, type Lang } from '../i18n/rutas';
@@ -18,16 +20,18 @@ const { datos } = await cargar();
 const pagina = (datos.paginas.find((p) => p.data.pagina === 'hse' && p.data.lang === lang)
   ?? datos.paginas.find((p) => p.data.pagina === 'hse' && p.data.lang === 'es'))!.data;
 const indicadores = (pagina.indicadores ?? []).filter((x) => !x.donde || x.donde.includes('hse'));
+const B = pagina.bloques ?? {};
 const AMBITO: Record<string, 'hseCalidad' | 'hseAmbiente' | 'hseSeguridad'> = { 'iso-9001': 'hseCalidad', 'iso-14001': 'hseAmbiente', 'iso-45001': 'hseSeguridad' };
 // ISO en orden (9001, 14001, 45001) y luego las demás.
 const numeroIso = (id: string) => (id.startsWith('iso') ? Number(id.replace(/\D/g, '')) : Infinity);
 const certs = [...datos.certificaciones].sort((a, b) => numeroIso(a.id) - numeroIso(b.id))
   .map((c) => ({ id: c.id, norma: txt(c.data.norma, lang)!, ente: c.data.ente, codigo: c.data.codigo, sello: c.data.sello, iso: c.id.startsWith('iso'), ambito: AMBITO[c.id] }));
-// Índice de la cabecera: los 6 bloques del acta, con el id de su título.
-const INDICE: [string, string][] = [
-  ['cert-titulo', t(lang, 'hseCert1')], ['ind-titulo', t(lang, 'hseIndicadores1')], ['pol-titulo', t(lang, 'hsePolitica1')],
-  ['reglas-titulo', `${t(lang, 'hseReglas1')} ${t(lang, 'hseReglas2')}`], ['piensa-titulo', 'PIENSA®'], ['herr-titulo', t(lang, 'hseHerramientas1')],
-];
+// Índice bajo el modelo: los 6 bloques con un nombre corto (los títulos de sección son frases) y el id de su título.
+const NOMBRES = {
+  es: ['Certificaciones', 'Indicadores', 'Política', 'Reglas de Oro', 'PIENSA®', 'Herramientas'],
+  en: ['Certifications', 'Indicators', 'Policy', 'Golden Rules', 'PIENSA®', 'Tools'],
+}[lang];
+const INDICE = (['cert-titulo', 'ind-titulo', 'pol-titulo', 'reglas-titulo', 'piensa-titulo', 'herr-titulo'] as const).map((id, i) => [id, NOMBRES[i]] as const);
 const modulos = (pagina.herramientas ?? []).filter((h) => !h.transversal);
 const base = (pagina.herramientas ?? []).find((h) => h.transversal);
 const ANILLOS = [
@@ -37,21 +41,25 @@ const ANILLOS = [
 ];
 ---
 <Base titulo={pagina.titulo} descripcion={pagina.descripcion} lang={lang} alterno={alterno}>
-  <!-- Cabecera: título, entrada e índice de los 6 bloques -->
-  <section class="wrap cabecera" aria-labelledby="hse-h1">
-    <div class="cab-txt">
-      <h1 id="hse-h1"><span class="l"><span>{t(lang, 'hseInicio1')}</span></span> <span class="l"><span>{t(lang, 'hseInicio2')}</span></span></h1>
-      <p class="lead aparece" style="--i:3">{pagina.descripcion}</p>
-      <nav class="indice" aria-label={t(lang, 'hseIndice')}>
-        <ol>
-          {INDICE.map(([id, nombre], i) => (
-            <li class="aparece" style={`--i:${i + 4}`}><a href={`#${id}`}><span class="voz-datos">0{i + 1}</span>{nombre}</a></li>
-          ))}
-        </ol>
-      </nav>
-    </div>
-    {/* Tres normas, un sistema (maqueta ajustes-13nov, 3A): los anillos se trazan y se cruzan en el núcleo. */}
-    <svg class="anillos" viewBox="0 0 520 470" role="img" aria-label={ANILLOS.map((a) => `${a.norma} (${a.ambito})`).join(', ') + ` · ${t(lang, 'hseSgi')}`}>
+  <!-- Modelo ready-to-build (H1 de la página) e índice de los 6 bloques -->
+  <Modelo lang={lang} titulo={B.modelo?.titulo} linea={B.modelo?.linea} texto={B.modelo?.lead} etapas={pagina.etapas ?? []} nota={B.cronograma?.titulo} />
+  <nav class="wrap indice" aria-label={t(lang, 'hseIndice')}>
+    <ol>
+      {INDICE.map(([id, nombre], i) => (
+        <li><a href={`#${id}`}><span class="voz-datos">0{i + 1}</span>{nombre}</a></li>
+      ))}
+    </ol>
+  </nav>
+
+  <!-- 1 · Certificados: los anillos ISO se trazan al entrar y se cruzan en el núcleo (maqueta ajustes-13nov, 3A) -->
+  <section class="certificaciones" aria-labelledby="cert-titulo">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="cert-titulo" class="tit h2-barra">{t(lang, 'hseCert1')} <span>{t(lang, 'hseCert2')}</span></h2>
+        <span class="voz-datos">{t(lang, 'hseSgi')}</span>
+      </div>
+      <div class="cert-g">
+    <svg class="anillos revela" viewBox="0 0 520 470" role="img" aria-label={ANILLOS.map((a) => `${a.norma} (${a.ambito})`).join(', ') + ` · ${t(lang, 'hseSgi')}`}>
       <defs>
         <clipPath id="anillo-a"><circle cx="190" cy="180" r="130" /></clipPath>
         <clipPath id="anillo-b"><circle cx="330" cy="180" r="130" /></clipPath>
@@ -66,15 +74,6 @@ const ANILLOS = [
       ))}
       <text x="260" y="232" class="et-sgi" text-anchor="middle">{lang === 'es' ? 'SGI' : 'IMS'}</text>
     </svg>
-  </section>
-
-  <!-- 1 · Certificados -->
-  <section class="certificaciones" aria-labelledby="cert-titulo">
-    <div class="wrap">
-      <div class="cab">
-        <h2 id="cert-titulo" class="tit h2-barra">{t(lang, 'hseCert1')} <span>{t(lang, 'hseCert2')}</span></h2>
-        <span class="voz-datos">{t(lang, 'hseSgi')}</span>
-      </div>
       <ul class="certs revela">
         {certs.map((c, i) => (
           <li class:list={['cert', { dudosa: !c.iso }]} style={`--i:${i}`}>
@@ -86,6 +85,7 @@ const ANILLOS = [
           </li>
         ))}
       </ul>
+      </div>
       <a class="cert-docs" href={`${ruta('documentos', lang)}#certificaciones`}>{t(lang, 'hseCertDocs')} <span aria-hidden="true">↓</span></a>
     </div>
   </section>
@@ -100,7 +100,7 @@ const ANILLOS = [
     <section class="piensa" aria-labelledby="piensa-titulo">
       <div class="wrap piensa-g">
         <div>
-          <h2 id="piensa-titulo" class="tit h2-barra piensa-tit">PIENSA<sup>®</sup></h2>
+          <h2 id="piensa-titulo" class="tit h2-barra piensa-tit">PIENSA<sup>®</sup> <span>{t(lang, 'hsePiensa2')}</span></h2>
           <p class="lead">{pagina.piensa.texto}</p>
         </div>
         <div>
@@ -171,12 +171,14 @@ const ANILLOS = [
   .cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s3); margin-bottom: var(--s5); }
   .cab > .voz-datos { color: var(--muted); }
 
-  /* Cabecera */
-  .cabecera { display: grid; gap: var(--s5); align-items: center; padding-block: var(--s6); }
-  .cab-txt { display: grid; gap: var(--s4); justify-items: start; }
-  @media (min-width: 900px) { .cabecera { grid-template-columns: 7fr 5fr; gap: var(--s6); } }
-  /* Anillos ISO: se trazan uno tras otro, luego aparecen las etiquetas y el núcleo late. */
-  .anillos { width: 100%; max-width: 480px; justify-self: center; overflow: visible; }
+  /* Índice de los 6 bloques, bajo el modelo */
+  .indice { padding-bottom: var(--s6); }
+  /* Certificados: anillos a un lado y las certificaciones al otro (desde 1100 px) */
+  .cert-g { display: grid; gap: var(--s5); align-items: center; }
+  @media (min-width: 1100px) { .cert-g { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  /* Anillos ISO: se trazan uno tras otro al entrar en pantalla, luego aparecen las etiquetas y el núcleo late. */
+  .anillos { width: 100%; max-width: 420px; justify-self: center; overflow: visible; }
+  :global(html.js) .anillos:not(:global(.visible)) :is(.aro, .nucleo, .et, .et-sgi) { animation-play-state: paused; }
   .aro { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: aro var(--t-trazo) var(--ease-plano) forwards; animation-delay: calc(var(--i) * 250ms); }
   @keyframes aro { to { stroke-dashoffset: 0; } }
   .nucleo { fill: var(--hl-naranja); opacity: 0; transform-box: fill-box; transform-origin: center; animation: nucleo var(--t-aparece) ease 1.4s forwards, late 2.4s ease-in-out 2.2s infinite; }
@@ -186,11 +188,6 @@ const ANILLOS = [
   .et-norma { font-family: var(--f-titulo); font-weight: var(--fw-title); font-size: 17px; fill: var(--ink); } /* unidades del viewBox */
   .et-ambito { font-size: 15px; fill: var(--muted); } /* unidades del viewBox */
   .et-sgi { font-family: var(--f-titulo); font-weight: var(--fw-display); font-size: 20px; fill: var(--azul-900); opacity: 0; animation: nucleo var(--t-aparece) ease 1.7s forwards; } /* unidades del viewBox */
-  h1 { margin: 0; max-width: 18ch; font-size: var(--fs-h1); line-height: var(--lh-display); }
-  h1 .l { display: block; overflow: hidden; padding-bottom: .06em; }
-  h1 .l > span { display: block; animation: linea var(--t-izaje) var(--ease-izaje) both; }
-  h1 .l + .l > span { color: var(--accent); animation-delay: 120ms; }
-  @keyframes linea { from { transform: translateY(105%); } }
   .lead { margin: 0; color: var(--muted); max-width: 60ch; }
   .indice ol { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; margin: var(--s2) 0 0; padding: 0; }
   .indice a {
@@ -229,7 +226,7 @@ const ANILLOS = [
   :global(html.js) .certs .sello { transition: transform var(--t-trazo) var(--ease-izaje), opacity var(--t-aparece) ease; transition-delay: calc(250ms + var(--i) * 120ms); }
   :global(html.js) .certs:global(.visible) .cert:hover .sello { transition-delay: 0s; }
   :global(html.sin-revela) .certs .cert, :global(html.sin-revela) .certs .sello { opacity: 1; transform: none; }
-  @media (min-width: 900px) { .certs { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .8fr); } }
+  @media (min-width: 900px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* 6 · PIENSA® */
   .piensa { padding-block: var(--s7); background: var(--bg); border-top: var(--border) solid var(--line); }
@@ -292,7 +289,6 @@ const ANILLOS = [
   :global(html.sin-revela) :is(.mod, .base) { opacity: 1; transform: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    h1 .l > span { animation: none; }
     .aro, .nucleo, .et, .et-sgi { animation: none; stroke-dashoffset: 0; opacity: 1; }
     .cert, .sello, .mod::before, .eje .bur, .indice a { transition: none; }
     .con i::after { animation: none; display: none; }

@@ -1,0 +1,247 @@
+---
+// Modelo ready-to-build (flujograma v8, fichas 4.1-4.2; maqueta aprobada el 30-nov, design/maquetas/plan-v.html bloque 3):
+// el H1 de Cómo lo hacemos, su texto y la ruta crítica en 4 etapas. Al entrar, un marcador recorre la ruta y el avance
+// cuenta hasta 100 %; cada etapa se enciende con su pictograma animado y su indicador, y el cronograma integrado muestra
+// que procura y obra se solapan. Después, al pasar el cursor o el foco por una etapa, las demás se atenúan, su barra se
+// resalta y su pictograma se repite. Sin JS o con movimiento reducido: todo encendido y quieto.
+import type { Lang } from '../../i18n/rutas';
+
+type Etapa = { nombre: string; texto: string; indicador: string };
+interface Props { lang: Lang; titulo?: string; linea?: string; texto?: string; etapas: Etapa[]; nota?: string }
+const { lang, titulo, linea, texto, etapas, nota } = Astro.props;
+const T = {
+  es: { avance: 'Avance', cronograma: 'Cronograma integrado', inicio: 'Inicio', arranque: 'Arranque' },
+  en: { avance: 'Progress', cronograma: 'Integrated schedule', inicio: 'Start', arranque: 'Start-up' },
+}[lang];
+// Tramos del cronograma en doceavos (ilustrativos): procura y obra se solapan.
+const TRAMOS: [number, number][] = [[0, 3], [2, 7], [4, 11], [10, 12]];
+---
+<section class="modelo" data-modelo data-paso="0" aria-labelledby="hse-h1">
+  <div class="wrap">
+    <div class="m-cab">
+      <div>
+        <h1 id="hse-h1"><span class="l"><span>{titulo}</span></span> <span class="l"><span>{linea}</span></span></h1>
+        {texto && <p class="lead aparece" style="--i:3">{texto}</p>}
+      </div>
+      <div class="avance" aria-hidden="true">
+        <span class="voz-datos">{T.avance}</span>
+        <b><span data-avance>100</span><small>%</small></b>
+        <span class="barra-av"><i></i></span>
+      </div>
+    </div>
+
+    <div class="ruta-w">
+      <ol class="ruta">
+        {etapas.map((e, i) => (
+          <li class="on" data-i={i + 1} style={`--i:${i}`}>
+            <svg class="pict" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              {i === 0 && <>
+                <rect class="pz" pathLength="1" x="6" y="10" width="40" height="42" rx="2" />
+                <path class="pz" pathLength="1" d="M6 24h40M6 38h40M20 10v42M33 10v42" style="--d:.15s" />
+                <path class="pz" pathLength="1" d="M12 46l7-9 6 5 9-14" style="--d:.35s" />
+                <g class="sello-go"><circle cx="48" cy="47" r="12" /><text x="48" y="51">GO</text></g>
+              </>}
+              {i === 1 && <>
+                <path class="pz" pathLength="1" d="M4 54h56" />
+                <g class="caja-p"><path d="M16 30h30v24H16zM16 30l6-8h30l-6 8M46 54l6-8V22" /><path class="naranja" d="M26 38h10" /></g>
+                <path class="pz" pathLength="1" d="M6 16h18M18 10l6 6-6 6" style="--d:.2s" />
+              </>}
+              {i === 2 && <>
+                <path class="pz" pathLength="1" d="M4 58h56M16 58V8M8 8h48M16 18 8 8M16 18l10-10" />
+                <g class="gancho"><path d="M46 8v18" /><path class="naranja" d="M36 30h20v6H36z" /></g>
+                <path class="pz" pathLength="1" d="M30 58V44h26v14M30 50h26" style="--d:.3s" />
+              </>}
+              {i === 3 && <>
+                <path class="pz" pathLength="1" d="M4 58h56M10 58V20h14v38M10 32h14M10 44h14M30 58V36c0-5 14-5 14 0v22" />
+                <path class="flujo-p" d="M24 26l18 8" />
+                <circle class="op" cx="17" cy="12" r="4" /><circle class="op-pulso" cx="17" cy="12" r="4" />
+              </>}
+            </svg>
+            <span class="bur" aria-hidden="true">{i + 1}</span>
+            <h2>{e.nombre}</h2>
+            <p>{e.texto}</p>
+            <span class:list={['indic voz-datos', { fin: i === etapas.length - 1 }]}><i aria-hidden="true"></i>{e.indicador}</span>
+          </li>
+        ))}
+      </ol>
+      <span class="riel" aria-hidden="true"><i class="med"></i><i class="carro"></i></span>
+    </div>
+
+    <div class="gantt" role="img" aria-label={`${T.cronograma}: ${etapas.map((e) => e.nombre).join(', ')}. ${nota ?? ''}`}>
+      <div class="g-cab" aria-hidden="true"><span class="voz-datos">{T.cronograma}</span><span class="voz-datos g-ext"><span>{T.inicio}</span><span>{T.arranque}</span></span></div>
+      {etapas.map((e, i) => (
+        <div class="g-fila on" data-i={i + 1} aria-hidden="true"><span>{e.nombre.split(' ')[0]}</span><div class="g-pista"><i style={`--a:${TRAMOS[i]?.[0] ?? 0};--b:${TRAMOS[i]?.[1] ?? 12}`}></i></div></div>
+      ))}
+      {nota && <div class="g-sola" aria-hidden="true"><span class="g-cota" style="--a:4;--b:7"></span><span class="voz-datos">{nota}</span></div>}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Recorrido único al entrar; luego cada etapa se resalta al pasar o al enfocarla.
+  function iniciar() {
+    const sec = document.querySelector<HTMLElement>('[data-modelo]:not([data-listo])');
+    if (!sec) return;
+    sec.dataset.listo = '1';
+    const pasos = [...sec.querySelectorAll<HTMLElement>('.ruta li')];
+    const filas = [...sec.querySelectorAll<HTMLElement>('.g-fila')];
+    const riel = sec.querySelector<HTMLElement>('.riel')!;
+    const cifra = sec.querySelector<HTMLElement>('[data-avance]')!;
+    const barra = sec.querySelector<HTMLElement>('.barra-av i')!;
+    const n = pasos.length;
+    let actual = n;
+    const contar = (de: number, a: number) => {
+      const t0 = performance.now();
+      const f = (t: number) => { const k = Math.min(1, (t - t0) / 700); cifra.textContent = String(Math.round(de + (a - de) * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    };
+    const llegar = (k: number, animar = true) => {
+      const previo = actual; actual = k; sec.dataset.paso = String(k);
+      pasos.forEach((li, i) => li.classList.toggle('on', i < k));
+      filas.forEach((f, i) => f.classList.toggle('on', i < k));
+      const ancho = riel.getBoundingClientRect().width;
+      riel.style.setProperty('--x', `${(Math.max(k, 1) - 1) * (ancho / (n - 1))}px`);
+      riel.style.setProperty('--r', String((Math.max(k, 1) - 1) / (n - 1)));
+      barra.style.setProperty('--av', String(k / n));
+      if (animar) contar(Math.round((previo / n) * 100), Math.round((k / n) * 100)); else cifra.textContent = String(Math.round((k / n) * 100));
+    };
+    pasos.forEach((li, i) => {
+      li.tabIndex = 0;
+      const entrar = () => {
+        if (actual < n) return;
+        sec.dataset.foco = String(i + 1); li.classList.add('foco'); filas[i]?.classList.add('foco');
+        li.classList.remove('on'); void li.getBoundingClientRect(); li.classList.add('on');
+      };
+      const salir = () => { delete sec.dataset.foco; li.classList.remove('foco'); filas[i]?.classList.remove('foco'); };
+      li.addEventListener('mouseenter', entrar); li.addEventListener('focus', entrar);
+      li.addEventListener('mouseleave', salir); li.addEventListener('blur', salir);
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { llegar(n, false); return; }
+    // Con JS el recorrido parte de cero: se apaga todo y se enciende etapa por etapa al entrar en pantalla.
+    llegar(0, false);
+    new IntersectionObserver((es, o) => {
+      if (!es[0].isIntersecting) return;
+      o.disconnect();
+      for (let k = 1; k <= n; k++) setTimeout(() => llegar(k), 300 + (k - 1) * 950);
+    }, { threshold: .35 }).observe(sec);
+  }
+  iniciar();
+  document.addEventListener('astro:page-load', iniciar);
+</script>
+
+<style>
+  .modelo { padding-block: var(--s6) var(--s7); }
+  .m-cab { display: grid; gap: var(--s5); align-items: end; }
+  h1 { margin: 0; max-width: 22ch; font-size: var(--fs-h1); line-height: var(--lh-display); }
+  h1 .l { display: block; overflow: hidden; padding-bottom: .06em; }
+  h1 .l > span { display: block; animation: linea var(--t-izaje) var(--ease-izaje) both; }
+  h1 .l + .l > span { color: var(--accent); font-weight: var(--fw-fina); animation-delay: 120ms; }
+  @keyframes linea { from { transform: translateY(105%); } }
+  .lead { margin: var(--s4) 0 0; color: var(--muted); max-width: 62ch; }
+
+  /* Avance: cifra que cuenta y su cota */
+  .avance { display: grid; justify-items: start; gap: var(--s1); min-width: 200px; }
+  .avance .voz-datos { color: var(--muted); }
+  .avance b { font: var(--fw-display) var(--fs-stat) / 1 var(--f-titulo); color: var(--accent); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .avance small { font-size: .45em; margin-left: 2px; }
+  .barra-av { position: relative; width: 100%; height: 9px; border-inline: 1.5px solid var(--accent); }
+  .barra-av i { position: absolute; left: 0; top: 3.5px; width: 100%; height: 1.5px; background: var(--accent); transform: scaleX(var(--av, 1)); transform-origin: left; transition: transform .8s var(--ease-plano), background-color var(--t-rapido) ease; }
+  .modelo[data-paso='4'] .barra-av i { background: var(--hl-naranja); }
+
+  /* Ruta: 4 etapas con pictograma, burbuja, texto e indicador */
+  .ruta-w { position: relative; margin-top: var(--s6); }
+  .ruta { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
+  .ruta li { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s3); row-gap: var(--s2); align-content: start; outline-offset: 4px; transition: opacity var(--t-aparece) ease; }
+  .ruta li > :not(.pict) { grid-column: 2; }
+  .pict { grid-row: 1 / span 4; width: 72px; height: 72px; overflow: visible; fill: none; stroke: var(--accent); stroke-width: var(--stroke-icono); stroke-linecap: round; stroke-linejoin: round; }
+  .pict .naranja { stroke: var(--signal); stroke-width: 2.2; }
+  .bur {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 2;
+    background: var(--bg); border: 1.5px solid var(--line); color: var(--muted); font: var(--fw-title) var(--fs-lead) var(--f-titulo);
+    transition: background-color var(--t-rapido) ease, border-color var(--t-rapido) ease, color var(--t-rapido) ease;
+  }
+  .ruta li.on .bur { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .ruta li[data-i='4'].on .bur { background: var(--hl-naranja); border-color: var(--hl-naranja); color: var(--hl-tinta); }
+  .ruta h2 { margin: var(--s1) 0 0; font-size: var(--fs-h3); line-height: var(--lh-title); letter-spacing: 0; }
+  .ruta p { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; }
+  .ruta li > h2, .ruta li > p { opacity: .45; transition: opacity var(--t-aparece) ease; }
+  .ruta li.on > h2, .ruta li.on > p { opacity: 1; }
+  .indic {
+    display: inline-flex; align-items: center; gap: var(--s1); width: fit-content; max-width: 100%; padding: 5px 11px; border-radius: var(--r-chip);
+    border: var(--border) solid var(--line); color: var(--muted); transition: background-color var(--t-rapido) ease, border-color var(--t-rapido) ease, color var(--t-rapido) ease;
+  }
+  .indic i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--line); transition: background-color var(--t-rapido) ease; }
+  .ruta li.on .indic { border-color: var(--azul-200); background: var(--paper); color: var(--accent); }
+  .ruta li.on .indic i { background: var(--accent); }
+  .ruta li.on .indic.fin { border-color: var(--signal); background: var(--signal-soft); color: var(--hl-tinta); }
+  .ruta li.on .indic.fin i { background: var(--signal); }
+  .modelo[data-foco] .ruta li:not(.foco) { opacity: .4; }
+
+  /* Pictogramas: cada uno se anima al encenderse su etapa */
+  .pz { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .ruta li.on .pz { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease-plano) var(--d, 0s); }
+  .sello-go { opacity: 0; transform: scale(1.8) rotate(-18deg); transform-box: fill-box; transform-origin: center; }
+  .sello-go circle { fill: var(--hl-naranja); stroke: none; }
+  .sello-go text { fill: var(--hl-tinta); stroke: none; font: var(--fw-display) 10px var(--f-titulo); text-anchor: middle; } /* unidades del viewBox */
+  .ruta li.on .sello-go { opacity: 1; transform: rotate(-12deg); transition: opacity var(--t-rapido) ease .55s, transform .45s var(--ease-izaje) .55s; }
+  .caja-p { opacity: 0; transform: translateX(-26px); }
+  .ruta li.on .caja-p { opacity: 1; transform: none; transition: opacity .3s ease .2s, transform .8s var(--ease-izaje) .2s; }
+  .gancho { opacity: .25; transform: translateY(22px); }
+  .ruta li.on .gancho { opacity: 1; transform: none; transition: transform 1.1s var(--ease-izaje) .3s, opacity .3s ease .3s; }
+  .flujo-p { stroke: var(--signal); stroke-width: 2.6; stroke-dasharray: 2 6; opacity: 0; }
+  .ruta li.on .flujo-p { opacity: 1; animation: flujo 1.2s linear .6s 4; }
+  @keyframes flujo { to { stroke-dashoffset: -16; } }
+  .op { fill: var(--hl-naranja); stroke: none; opacity: 0; }
+  .op-pulso { stroke: var(--hl-naranja); opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .ruta li.on .op { opacity: 1; transition: opacity .3s ease .5s; }
+  .ruta li.on .op-pulso { animation: pulso 2.4s var(--ease-izaje) .6s 3; }
+  @keyframes pulso { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+
+  /* Riel: medida azul de burbuja a burbuja y el marcador naranja que avanza (solo con la ruta en fila) */
+  .riel { display: none; }
+
+  /* Cronograma integrado */
+  .gantt { display: grid; gap: var(--s2); margin-top: var(--s6); padding-top: var(--s4); border-top: var(--border) solid var(--line); }
+  .g-cab, .g-fila, .g-sola { display: grid; grid-template-columns: 96px 1fr; align-items: center; }
+  .g-cab { color: var(--muted); }
+  .g-ext { display: flex; justify-content: space-between; }
+  .g-fila { font: var(--fw-title) var(--fs-sm) var(--f-titulo); transition: opacity var(--t-rapido) ease; }
+  .g-pista { position: relative; height: 14px; background: repeating-linear-gradient(90deg, var(--paper) 0 calc(100% / 12 - 1px), var(--bg) calc(100% / 12 - 1px) calc(100% / 12)); }
+  .g-pista i {
+    position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100% / 12); width: calc((var(--b) - var(--a)) * 100% / 12);
+    background: var(--accent); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease-plano);
+  }
+  .g-fila.on .g-pista i { transform: scaleX(1); }
+  .g-fila[data-i='4'] .g-pista i { background: var(--hl-naranja); }
+  .modelo[data-foco] .g-fila:not(.foco) { opacity: .35; }
+  .g-cota { grid-column: 2; position: relative; height: 9px; margin-left: calc(var(--a) * 100% / 12); width: calc((var(--b) - var(--a)) * 100% / 12); border-inline: 1.5px solid var(--signal); }
+  .g-cota::after { content: ''; position: absolute; left: 0; right: 0; top: 3.5px; height: 1.5px; background: var(--signal); }
+  .g-sola .voz-datos { grid-column: 2; margin-top: var(--s1); color: var(--accent); }
+  .g-sola :is(.g-cota, .voz-datos) { transition: opacity var(--t-aparece) ease; }
+  .modelo:not([data-paso='4']) .g-sola :is(.g-cota, .voz-datos) { opacity: 0; }
+
+  @media (min-width: 960px) {
+    .m-cab { grid-template-columns: 1fr auto; gap: var(--s6); }
+    .avance { justify-items: end; }
+    .ruta { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+    .ruta li { grid-template-columns: minmax(0, 1fr); }
+    .ruta li > :not(.pict) { grid-column: 1; }
+    .pict { grid-row: auto; margin-bottom: var(--s1); }
+    /* La línea va de la primera a la última burbuja (centros a 20 px): 75 % + ¾ del medianil. */
+    .riel { display: block; position: absolute; z-index: 1; left: 20px; width: calc(75% + var(--s3) * .75); top: calc(72px + var(--s1) + var(--s2) + 20px); height: 1.5px; background: var(--line); }
+    .riel .med { position: absolute; inset: 0; background: var(--accent); transform: scaleX(var(--r, 1)); transform-origin: left; transition: transform .8s var(--ease-plano); }
+    .riel .carro {
+      position: absolute; top: -7px; left: -8px; width: 16px; height: 16px; border-radius: 2px; background: var(--hl-naranja);
+      box-shadow: 0 0 0 4px var(--bg); transform: translateX(var(--x, 0px)) rotate(45deg); transition: transform .8s var(--ease-plano), opacity var(--t-aparece) ease .8s;
+    }
+    .modelo[data-paso='4'] .riel .carro { opacity: 0; }
+    .g-cab, .g-fila, .g-sola { grid-template-columns: 120px 1fr; }
+    .g-sola .voz-datos { padding-left: calc(4 * 100% / 12); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    h1 .l > span { animation: none; }
+    .pz { stroke-dashoffset: 0; }
+    .ruta li, .ruta li *, .barra-av i, .g-pista i, .riel * { transition: none !important; animation: none !important; }
+    .sello-go, .caja-p, .gancho, .op { opacity: 1; transform: none; }
+  }
+</style>

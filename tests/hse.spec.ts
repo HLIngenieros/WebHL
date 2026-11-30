@@ -36,11 +36,22 @@ test.describe('estructura de la política (funciones)', () => {
 });
 
 test.describe('página Gestión integral', () => {
+  test('abre con el modelo ready-to-build (4.1-4.2): H1, 4 etapas con indicador y cronograma', async ({ page }) => {
+    await page.goto('/gestion-integral/');
+    await expect(page.locator('h1')).toHaveText('Procura y construcción integradas, listas para operar');
+    await expect(page.locator('.modelo .ruta li')).toHaveCount(4);
+    await expect(page.locator('.modelo .indic')).toHaveText(['Comité Go/No-Go', 'Sincronizada con la obra', 'Avance en tiempo real', 'Arranque limpio']);
+    await expect(page.locator('.modelo .g-fila')).toHaveCount(4);
+    // Al entrar, el recorrido termina en 100 % con las 4 etapas encendidas.
+    await expect(page.locator('[data-avance]')).toHaveText('100');
+    await expect(page.locator('.modelo .ruta li.on')).toHaveCount(4);
+  });
+
   test('lleva los 6 bloques del acta en orden, con índice, y nada más', async ({ page }) => {
     await page.goto('/gestion-integral/');
     await expect(page.locator('h1')).toHaveCount(1);
     const ids = ['cert-titulo', 'ind-titulo', 'pol-titulo', 'reglas-titulo', 'piensa-titulo', 'herr-titulo'];
-    expect(await page.locator('main h2').evaluateAll((h) => h.map((x) => x.id))).toEqual(ids);
+    expect(await page.locator('main h2[id]').evaluateAll((h) => h.map((x) => x.id))).toEqual(ids);
     expect(await page.locator('.indice a').evaluateAll((a) => a.map((x) => x.getAttribute('href')))).toEqual(ids.map((i) => `#${i}`));
     await expect(page.locator('.certs .cert').first()).toContainText('ISO 9001');
     await expect(page.locator('.indicadores-hse .celdas li')).toHaveCount(4);

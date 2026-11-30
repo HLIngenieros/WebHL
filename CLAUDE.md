@@ -366,7 +366,9 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     **V4 cerrado (30-nov):** Quiénes somos = H1 «Desarrollador regional de proyectos ready-to-build», propuesta de valor,
     línea del tiempo con título visible y «Hoy · Integrador especializado», «Lo que nos mueve» (misión 2.7) y 6 valores,
     presencia 2.9 con enlace al mapa; sin Visión. El lema anterior (D2) ya no se publica en ninguna página.
-  - **Siguiente paso:** V5 · Cómo lo hacemos (modelo ready-to-build con la ruta crítica dinámica de la maqueta; textos 4.1-4.9). F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
+    **V5 cerrado (30-nov):** Cómo lo hacemos (ruta `/gestion-integral/`) abre con el modelo ready-to-build (`hse/Modelo.astro`,
+    H1 4.1 y ruta crítica dinámica aprobada); anillos ISO en Certificaciones; títulos de la lámina 39 y textos 4.4-4.9.
+  - **Siguiente paso:** V6 · Con quién lo hacemos (`/red`: clientes por industria + testimonios, grupo, aliados, gente; maqueta 4A). F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
     en el hosting al desplegar en F6 (decisión 13-nov; vigilar el orden entre `mod_rewrite` y `mod_alias`: `http://www…` a
     una URL vieja debe llegar a `https://hlingenieros.com/<destino>` en un salto, o máximo dos). El proveedor de producción (`anthropic` con clave,

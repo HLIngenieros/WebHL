@@ -1,22 +1,21 @@
 ---
 pagina: hse
 lang: en
-titulo: Integrated management
-descripcion: "Grupo HL's integrated management system: ISO 9001, ISO 14001 and ISO 45001 certifications, safety indicators, policy, HSE Golden Rules, PIENSA® and management tools."
+titulo: How we work
+descripcion: "Procurement and construction integrated under a single point of responsibility: ready-to-build model, ISO 9001, 14001 and 45001 certifications, safety indicators, policy, HSE Golden Rules, PIENSA® and management tools."
 # Traducción de hse.es.md (F5). Las dudas de contenido se registran solo en la versión en español.
 indicadores:
-  - { valor: 64, signo: "−", unidad: "%", etiqueta: Lost-time injury frequency over 8 years, fuente: Safety culture program · ECOHL }
-  - { valor: 72, signo: "−", unidad: "%", etiqueta: Injury severity over 8 years, fuente: Safety culture program · ECOHL }
-  - { valor: 0, unidad: "", etiqueta: Incidents on the Chuchupa A and B platforms (Chevron), fuente: Critical chain management · ECOHL, donde: [inicio] }
-  - { valor: 1, signo: "+", unidad: M, etiqueta: "Man-hours without incidents: Chevron excellence category award", fuente: Client recognition, donde: [hse] }
-  - { valor: 0, unidad: "", etiqueta: "Environmental incidents on the Chipirón platform access road, built over a tidal estuary (Occidental)", fuente: "Arauca, Colombia", donde: [hse] }
+  - { valor: 64, signo: "−", unidad: "%", etiqueta: "Frequency: fewer lost-time injuries over eight years of the safety culture program", fuente: ECOHL }
+  - { valor: 72, signo: "−", unidad: "%", etiqueta: "Severity: lower injury severity over the same period", fuente: ECOHL }
+  - { valor: 1, signo: "+", unidad: M, etiqueta: "Incident-free hours, recognized by Chevron with its excellence category award", fuente: Client }
+  - { valor: 0, unidad: "", etiqueta: "Offshore incidents on Chevron's Chuchupa A and B platforms", fuente: ECOHL }
 politica:
-  intro: As organizations devoted to project management, bringing our ideas and our clients' ideas to life, we are committed to creating value.
+  intro: "At Grupo HL we manage construction projects creating value for four groups: we exceed our clients' expectations in technical support, risk management and schedules; we offer our people fair conditions, development and safe work; we improve conditions in neighboring communities and minimize our environmental impact; and we ensure the Group's continuity. We meet legal requirements, choose partners aligned with this policy and improve continuously."
   compromisos:
-    - { titulo: Our clients, corto: Clients, texto: "Exceeding their expectations in technical support, risk management and schedule management." }
-    - { titulo: Our extraordinary people, corto: People, texto: "Ensuring their consultation and participation, their development, fair conditions, and a safe work environment and culture." }
-    - { titulo: Communities, corto: Communities, texto: Improving their economic conditions and minimizing our impact on the environment. }
-    - { titulo: Our group, corto: Group, texto: Ensuring its lasting legacy. }
+    - { titulo: Clients, corto: Clients, texto: "Exceed their expectations with technical support, risk management and delivery on schedule, cost and quality." }
+    - { titulo: Our people, corto: People, texto: "Ensure safe work, fair conditions, participation and real opportunities for professional growth." }
+    - { titulo: Communities, corto: Communities, texto: "Create local jobs and well-being, and minimize the environmental impact of every project." }
+    - { titulo: The Group, corto: Group, texto: "Ensure its continuity and sustainable growth, with profitability, good governance and transparency." }
   cimiento: "Our values (excellence, development, commitment, transparency, innovation and trust) and compliance with legal and other requirements."
   cubierta: "The integrated management system: set and monitored objectives, business partners aligned with the policy, adequate resources to fulfill it, and continuous improvement."
 reglas:
@@ -31,17 +30,25 @@ reglas:
   - { titulo: Personal protection, texto: Using the personal protective equipment suited to each task is mandatory to perform it. }
   - { titulo: Emergencies, texto: Everyone must know the emergency protocol before starting any work. }
 piensa:
-  texto: "A knowledge-transfer methodology that puts people at the center to foster the internalization of good occupational safety practices and cultural change. It seeks to humanize learning so every worker performs with quality, safety and effectiveness. It is led by the HSE staff."
+  texto: "PIENSA® is our person-centered knowledge-transfer methodology. Led by the HSE team, it turns good safety practices into habits: it plans every topic, picks the right tool and humanizes learning so every worker does the job with quality, safety and effectiveness."
   pasos:
     - { titulo: Planning, texto: Always start by planning. }
     - { titulo: Topic, texto: Define the topic to address. }
     - { titulo: Tool, texto: Select the most suitable tool. }
 herramientas:
-  - { nombre: Procore, categoria: Construction management, uso: "Drawings, RFIs, daily reports and field tracking for every project." }
-  - { nombre: Libra, categoria: ERP, uso: "Finance, procurement, inventory and payroll for the group." }
-  - { nombre: Zoho CRM, categoria: Sales management, uso: "Opportunities, clients and quote follow-up." }
+  - { nombre: Procore, categoria: Construction management, uso: "Drawings, RFIs, daily reports and progress on every work front, shared with the client." }
+  - { nombre: Libra, categoria: ERP, uso: "Procurement, inventory, costs and finance integrated to control each project's budget." }
+  - { nombre: Zoho CRM, categoria: Sales management, uso: "Tracking of opportunities, quotes and the relationship with every client." }
   - { nombre: Opus, categoria: Cost estimating, uso: "Budgets, unit price analysis and site cost control." }
-  - { nombre: Microsoft 365, categoria: Collaboration, transversal: true, apps: [Outlook, Teams, SharePoint, OneDrive], uso: "Email, documents, Teams and shared work between office and site." }
+  - { nombre: Microsoft 365, categoria: Collaboration, transversal: true, apps: [Outlook, Teams, SharePoint, OneDrive], uso: "Email, documents and meetings that connect the office with every site." }
+etapas:
+  - { nombre: Plan, texto: "We review the engineering from an execution standpoint, define the construction strategy and decide every project in a Go/No-Go committee.", indicador: Go/No-Go committee }
+  - { nombre: Procure, texto: "We manage the procurement of critical equipment and materials, synchronized with the construction schedule.", indicador: Synchronized with the site }
+  - { nombre: Build, texto: "We execute civil works and installations with integrated work fronts, real-time progress control and non-negotiable safety.", indicador: Real-time progress }
+  - { nombre: Deliver ready to operate, texto: "We test, commission and support the start-up: a clean start-up, with the plant running from day one.", indicador: Clean start-up }
+bloques:
+  modelo: { titulo: "Procurement and construction, integrated", linea: and ready to operate, lead: "In mining and cement, a mission-critical project leaves no room for improvisation. That is why we review the engineering from an execution standpoint, integrate procurement and construction under a single point of responsibility, apply lessons learned since 1968 on large-scale projects across the region and control schedule, cost and safety in real time. The result: clean start-ups with no surprises." }
+  cronograma: { titulo: Procurement and construction in parallel · a single point of responsibility }
 ---
 
 <!-- Traducción de hse.es.md. Las certificaciones salen de su colección. -->
