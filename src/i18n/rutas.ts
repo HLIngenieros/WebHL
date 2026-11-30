@@ -5,7 +5,6 @@ export const RUTAS = {
   inicio: { es: '/', en: '/en/' },
   nosotros: { es: '/nosotros/', en: '/en/about/' },
   proyectos: { es: '/proyectos/', en: '/en/projects/' },
-  servicios: { es: '/servicios/', en: '/en/services/' },
   hse: { es: '/gestion-integral/', en: '/en/integrated-management/' },
   red: { es: '/red/', en: '/en/network/' },
   noticias: { es: '/noticias/', en: '/en/news/' },
@@ -33,7 +32,7 @@ export const PIE: ClaveRuta[] = ['vacantes', 'proveedores', 'buzon', 'acreedores
 export const ruta = (clave: ClaveRuta, lang: Lang): string => RUTAS[clave][lang];
 
 /** Secciones con páginas de contenido (una por entrada de la colección del mismo nombre). */
-export type Seccion = 'proyectos' | 'servicios';
+export type Seccion = 'proyectos';
 export const urlDe = (seccion: Seccion, slug: { es: string; en: string }, lang: Lang): string => `${RUTAS[seccion][lang]}${slug[lang]}/`;
 
 export const langDe = (pathname: string): Lang => (pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'es');
@@ -57,9 +56,8 @@ export function seccionDe(pathname: string): ClaveRuta | undefined {
     .filter((k) => k !== 'inicio')
     .find((k) => pathname.startsWith(RUTAS[k][lang]));
   // Proveedores, Buzón ético y Trabaje con nosotros son pestañas de Contacto (R-9); Noticias es parte de Con quién
-  // lo hacemos y Servicios, de Qué hacemos (plan V).
+  // lo hacemos (plan V).
   if (k === 'proveedores' || k === 'buzon' || k === 'trabaje') return 'contacto';
   if (k === 'noticias') return 'red';
-  if (k === 'servicios') return 'proyectos';
   return k;
 }

@@ -9,7 +9,8 @@ coordenadas: [6.950, -71.100]
 meses: 15
 hh: 251006
 sector: otros
-servicios: [obras-civiles]
+tipo: nueva
+capacidades: [obras-civiles]
 cifras:
   - { valor: 251006, unidad: hh, etiqueta: { es: Horas hombre, en: Man-hours } }
   - { valor: 15, unidad: meses, etiqueta: { es: Duración, en: Duration } }

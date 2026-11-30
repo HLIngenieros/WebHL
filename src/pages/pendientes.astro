@@ -7,7 +7,7 @@ import Tabla from '../components/ui/Tabla.astro';
 import Chip from '../components/ui/Chip.astro';
 import { cargar, type Pendiente } from '../lib/datos';
 
-const nombres = ['proyectos', 'servicios', 'sectores', 'sedes', 'certificaciones', 'historia', 'testimonios', 'sitio', 'paginas', 'noticias'] as const;
+const nombres = ['proyectos', 'capacidades', 'tipos', 'sectores', 'sedes', 'certificaciones', 'historia', 'testimonios', 'sitio', 'paginas', 'noticias'] as const;
 const { datos, pendientes } = await cargar();
 
 const grupos: { tipo: Pendiente['tipo']; titulo: string; entrada: string }[] = [
@@ -17,7 +17,7 @@ const grupos: { tipo: Pendiente['tipo']; titulo: string; entrada: string }[] = [
   { tipo: 'aviso', titulo: 'Avisos', entrada: 'No impiden lanzar, salvo los marcados como bloqueantes.' },
 ];
 const etiquetas: Record<(typeof nombres)[number], string> = {
-  proyectos: 'Proyectos', servicios: 'Servicios', sectores: 'Sectores', sedes: 'Sedes', certificaciones: 'Certificaciones',
+  proyectos: 'Proyectos', capacidades: 'Capacidades', tipos: 'Tipos de proyecto', sectores: 'Industrias', sedes: 'Sedes', certificaciones: 'Certificaciones',
   historia: 'Historia', testimonios: 'Testimonios', sitio: 'Sitio', paginas: 'Páginas', noticias: 'Noticias',
 };
 const titulo = (id: string) => datos.proyectos.find((p) => p.id === id)?.data.es.titulo ?? id;

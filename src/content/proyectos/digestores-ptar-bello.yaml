@@ -8,7 +8,8 @@ coordenadas: [6.337, -75.558]
 meses: 12
 hh: 750000
 sector: otros
-servicios: [montaje-mecanico]
+tipo: nueva
+capacidades: [montaje-mecanico]
 cifras:
   - { valor: 6, unidad: u, etiqueta: { es: Digestores ovoidales, en: Egg-shaped digesters } }
   - { valor: 3000, unidad: t, etiqueta: { es: Láminas de tanques y equipos auxiliares, en: Tank plates and auxiliary equipment } }

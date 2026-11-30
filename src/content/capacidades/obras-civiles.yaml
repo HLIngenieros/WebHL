@@ -1,0 +1,13 @@
+# Capacidad 2 (flujograma v8, ficha 3.9, opción A provisional).
+orden: 2
+slug: { es: obras-civiles, en: civil-works }
+normas: [NSR-10]
+confirmar:
+  - "Validar con Operaciones qué fichas usan esta capacidad (propuesta del 30-nov)."
+  - "Validar la norma NSR-10."
+es:
+  nombre: Obra civil industrial
+  resumen: Cimentaciones, estructuras de concreto, deslizados de silos y chimeneas (105 m en Chimborazo) y obras portuarias.
+en:
+  nombre: Industrial civil works
+  resumen: Foundations, concrete structures, slipformed silos and stacks (105 m at Chimborazo) and port works.

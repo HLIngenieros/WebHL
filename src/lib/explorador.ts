@@ -15,7 +15,8 @@ export type DatosTarjeta = {
   lugar?: string;
   periodo?: string;
   sector: Etiqueta;
-  servicios: Etiqueta[];
+  tipo?: Etiqueta;
+  capacidades: Etiqueta[];
   pais?: string;
   coordenadas?: [number, number];
   cifra?: { valor: string; etiqueta: string };
@@ -23,13 +24,17 @@ export type DatosTarjeta = {
   discreta: boolean;
 };
 
-/** Valores = slug del idioma; país = ISO-2 en minúscula. */
-export type Filtros = { servicio?: string; sector?: string; pais?: string };
-const DIMENSIONES = ['servicio', 'sector', 'pais'] as const;
-type Dimension = (typeof DIMENSIONES)[number];
+/** Filtros del flujograma v8 (plan V1.5), con el mismo nombre en la URL: `?industria=&tipo=&capacidad=&pais=`.
+ *  Valores = slug del idioma; país = ISO-2 en minúscula. La industria es la colección `sectores`. */
+export type Filtros = { industria?: string; tipo?: string; capacidad?: string; pais?: string };
+export const DIMENSIONES = ['industria', 'tipo', 'capacidad', 'pais'] as const;
+export type Dimension = (typeof DIMENSIONES)[number];
 
 const valores = (t: DatosTarjeta, dim: Dimension): string[] =>
-  dim === 'servicio' ? t.servicios.map((s) => s.slug) : dim === 'sector' ? [t.sector.slug] : t.pais ? [t.pais] : [];
+  dim === 'industria' ? [t.sector.slug]
+  : dim === 'tipo' ? (t.tipo ? [t.tipo.slug] : [])
+  : dim === 'capacidad' ? t.capacidades.map((c) => c.slug)
+  : t.pais ? [t.pais] : [];
 
 /** Y entre dimensiones; una dimensión sin valor no filtra. */
 export const cumple = (t: DatosTarjeta, f: Filtros): boolean =>

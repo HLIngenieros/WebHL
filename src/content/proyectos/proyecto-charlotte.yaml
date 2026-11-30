@@ -8,7 +8,8 @@ coordenadas: [3.539, -76.303]
 meses: 9
 hh: 95000
 sector: otros
-servicios: [montaje-mecanico, montaje-electrico]
+tipo: nueva
+capacidades: [montaje-mecanico, montaje-electrico, instrumentacion]
 cifras:
   - { valor: 290, unidad: u, etiqueta: { es: Equipos, en: Equipment } }
   - { valor: 900, unidad: u, etiqueta: { es: Instrumentos, en: Instruments } }

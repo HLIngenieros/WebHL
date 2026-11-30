@@ -1,0 +1,12 @@
+# Capacidad 5 (flujograma v8, ficha 3.9, opción A provisional).
+orden: 5
+slug: { es: instrumentacion, en: instrumentation-control }
+confirmar:
+  - "Validar con Operaciones qué fichas usan esta capacidad (propuesta del 30-nov)."
+  - "Normas de instrumentación y control (por confirmar)."
+es:
+  nombre: Instrumentación y control
+  resumen: Instalación, calibración y pruebas de instrumentos y lazos de control hasta la puesta en marcha (2.400 instrumentos en Buriticá).
+en:
+  nombre: Instrumentation and control
+  resumen: Installation, calibration and testing of instruments and control loops through commissioning (2,400 instruments at Buriticá).

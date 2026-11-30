@@ -8,7 +8,8 @@ coordenadas: [11.775, -72.444]
 meses: 13
 hh: 253720
 sector: otros
-servicios: [obras-civiles, montaje-mecanico, montaje-electrico]
+tipo: ampliacion
+capacidades: [obras-civiles, montaje-mecanico, montaje-electrico, instrumentacion]
 cifras:
   - { valor: 253720, unidad: hh, etiqueta: { es: Horas hombre, en: Man-hours } }
   - { valor: 13, unidad: meses, etiqueta: { es: Duración, en: Duration } }

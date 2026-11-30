@@ -9,7 +9,7 @@ import type { ComponentChildren } from 'preact';
 import Tarjeta from './Tarjeta';
 import Mapa, { type ObraMapa } from './Mapa';
 import Ilustracion from './Ilustracion';
-import { conteos, cumple, escribirFiltros, leerFiltros, type DatosTarjeta, type Filtros } from '../lib/explorador';
+import { DIMENSIONES, conteos, cumple, escribirFiltros, leerFiltros, type DatosTarjeta, type Filtros } from '../lib/explorador';
 import { t, tn } from '../i18n/ui';
 import type { Lang } from '../i18n/rutas';
 
@@ -20,12 +20,12 @@ export type Opcion = { valor: string; nombre: string };
 interface Props {
   lang: Lang;
   tarjetas: DatosTarjeta[];
-  opciones: { sector: OpcionSector[]; servicio: Opcion[]; pais: Opcion[] };
+  opciones: { industria: OpcionSector[]; tipo: Opcion[]; capacidad: Opcion[]; pais: Opcion[] };
   mapa: { paises: string[]; obras: ObraMapa[]; sedes: { x: number; y: number; etiqueta: string }[] };
   ruta: string;
 }
 
-const DIMS: Dim[] = ['servicio', 'sector', 'pais'];
+const DIMS: readonly Dim[] = DIMENSIONES;
 const quieto = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const IZAJE = 'cubic-bezier(.2, .8, .2, 1)';
@@ -54,7 +54,7 @@ export default function Explorador({ lang, tarjetas, opciones, mapa, ruta }: Pro
   const visibles = useMemo(() => (activos ? new Set(cumplen.map((x) => x.id)) : undefined), [filtros]);
   const sinUbicacion = tarjetas.filter((x) => !x.coordenadas).length;
 
-  // Al hidratar, la URL manda (enlaces desde el menú, servicios y sectores, o una URL compartida).
+  // Al hidratar, la URL manda (enlaces desde el Inicio, Qué hacemos, la ficha o una URL compartida).
   useEffect(() => { setFiltros(leerFiltros(location.search, validos)); }, [validos]);
 
   function cambiar(nuevos: Filtros) {
@@ -126,7 +126,7 @@ export default function Explorador({ lang, tarjetas, opciones, mapa, ruta }: Pro
     const href = a?.getAttribute('href');
     if (!a || !href) return;
     if (urls.has(href)) { e.preventDefault(); abrir(href, a); return; }
-    // Desde el panel, el enlace del sector filtra el explorador en vez de recargarlo.
+    // Desde el panel, los enlaces de industria, tipo y capacidad filtran el explorador en vez de recargarlo.
     if (panel.current?.contains(a) && a.pathname === ruta) {
       e.preventDefault();
       const nuevos = leerFiltros(a.search, validos);
@@ -175,19 +175,33 @@ export default function Explorador({ lang, tarjetas, opciones, mapa, ruta }: Pro
       </button>
     );
   };
-  const cSector = conteos(tarjetas, filtros, 'sector');
-  const cServicio = conteos(tarjetas, filtros, 'servicio');
+  const cIndustria = conteos(tarjetas, filtros, 'industria');
   const cPais = conteos(tarjetas, filtros, 'pais');
+  // Tipo y capacidad: la misma fila de filtros con conteo.
+  const fila = (d: 'tipo' | 'capacidad', etiqueta: string) => {
+    const c = conteos(tarjetas, filtros, d);
+    return (
+      <div className="fila-filtro" data-dim={d} role="group" aria-labelledby={`et-${d}`}>
+        <span className="voz-datos et" id={`et-${d}`}>{etiqueta}</span>
+        <div className="especialidades">
+          {opciones[d].map((o) => {
+            const n = c.get(o.valor) ?? 0;
+            return boton(d, o.valor, <>{o.nombre} <span className="conteo">{n}</span></>, n, 'filtro');
+          })}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="explorador" onClick={alClic}>
       <div className="filtros-explorador">
-        <div className="fila-filtro" data-dim="sector" role="group" aria-labelledby="et-sector">
-          <span className="voz-datos et" id="et-sector">{t(lang, 'sector')}</span>
+        <div className="fila-filtro" data-dim="industria" role="group" aria-labelledby="et-industria">
+          <span className="voz-datos et" id="et-industria">{t(lang, 'industria')}</span>
           <div className="placas">
-            {opciones.sector.map((o) => {
-              const n = cSector.get(o.valor) ?? 0;
-              return boton('sector', o.valor, (
+            {opciones.industria.map((o) => {
+              const n = cIndustria.get(o.valor) ?? 0;
+              return boton('industria', o.valor, (
                 <>
                   <span className="placa-txt"><span className="placa-nom">{o.nombre}</span><span className="voz-datos placa-n">{tn(lang, 'nProyectos', n)}</span></span>
                   {o.principal && <span className="placa-dib" aria-hidden="true"><Ilustracion sector={o.id} /></span>}
@@ -196,15 +210,8 @@ export default function Explorador({ lang, tarjetas, opciones, mapa, ruta }: Pro
             })}
           </div>
         </div>
-        <div className="fila-filtro" data-dim="servicio" role="group" aria-labelledby="et-servicio">
-          <span className="voz-datos et" id="et-servicio">{t(lang, 'especialidad')}</span>
-          <div className="especialidades">
-            {opciones.servicio.map((o) => {
-              const n = cServicio.get(o.valor) ?? 0;
-              return boton('servicio', o.valor, <>{o.nombre} <span className="conteo">{n}</span></>, n, 'filtro');
-            })}
-          </div>
-        </div>
+        {fila('tipo', t(lang, 'tipoProyecto'))}
+        {fila('capacidad', t(lang, 'filtroCapacidad'))}
       </div>
 
       <div className="estado-explorador">

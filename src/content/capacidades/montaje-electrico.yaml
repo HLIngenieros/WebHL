@@ -1,0 +1,13 @@
+# Capacidad 4 (flujograma v8, ficha 3.9, opción A provisional).
+orden: 4
+slug: { es: montaje-electrico, en: electrical-installation }
+normas: [RETIE]
+confirmar:
+  - "Validar con Operaciones qué fichas usan esta capacidad (propuesta del 30-nov)."
+  - "Validar la norma RETIE."
+es:
+  nombre: Montaje eléctrico
+  resumen: Subestaciones, centros de control de motores, tendido de cable y sistemas de potencia, con pruebas y energización.
+en:
+  nombre: Electrical installation
+  resumen: Substations, motor control centers, cable pulling and power systems, with testing and energization.

@@ -2,14 +2,15 @@
 slug: { es: cargador-de-buques-cerrejon, en: cerrejon-shiploader }
 cliente: Carbones del Cerrejón
 sector: mineria
-servicios: [montaje-mecanico]
+tipo: repotenciacion
+capacidades: [montaje-mecanico]
 cifras:
   - { valor: 3, unidad: dias, etiqueta: { es: Entrega antes de lo previsto, en: Delivered ahead of schedule } }
 visibilidad: normal
 fuente: ecohl
 confirmar:
   - "Ubicación probable: Puerto Bolívar (La Guajira)."
-  - "Validar el servicio asignado (mantenimiento)."
+  - "Validar la capacidad asignada (mantenimiento)."
 es:
   titulo: Reparación del cargador de buques de Cerrejón
   resumen: Reparación del cargador de buques, entregada 3 días antes.

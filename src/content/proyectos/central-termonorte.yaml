@@ -8,7 +8,8 @@ coordenadas: [11.241, -74.199]
 meses: 12
 hh: 210000
 sector: otros
-servicios: [obras-civiles]
+tipo: nueva
+capacidades: [obras-civiles]
 cifras:
   - { valor: 93, unidad: mw, etiqueta: { es: Capacidad de generación, en: Generating capacity } }
   - { valor: 4500, unidad: m3, etiqueta: { es: Concreto, en: Concrete } }

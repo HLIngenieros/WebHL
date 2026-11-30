@@ -1,5 +1,5 @@
 ---
-// Enrutador único: páginas de contenido (proyectos y servicios) y provisionales del resto del
+// Enrutador único: páginas de contenido (explorador y fichas de proyecto) y provisionales del resto del
 // mapa. Cada fase cambia una provisional por su plantilla. Inicio y Nosotros tienen archivo propio
 // (src/pages/index.astro, nosotros.astro y en/) para cargar solo su CSS.
 import Base from '../layouts/Base.astro';
@@ -9,14 +9,12 @@ import Nota from '../components/ui/Nota.astro';
 import { rutasDeContenido, type PropsContenido } from '../lib/datos';
 import Ficha from '../plantillas/Ficha.astro';
 import Proyectos from '../plantillas/Proyectos.astro';
-import Servicios from '../plantillas/Servicios.astro';
-import Servicio from '../plantillas/Servicio.astro';
 
 export async function getStaticPaths() {
   // getStaticPaths corre aislado del resto del archivo: sus constantes van aquí dentro.
-  const CONTENIDO: ClaveRuta[] = ['proyectos', 'servicios'];
+  const CONTENIDO: ClaveRuta[] = ['proyectos'];
   // Con archivo propio; noticias vive en src/pages/noticias/ y solo se genera con 3 o más entradas.
-  const PROPIAS: ClaveRuta[] = ['inicio', 'nosotros', 'hse', 'acreedores', 'datos', 'terminos', 'noticias', 'contacto', 'trabaje', 'vacantes', 'proveedores', 'buzon', 'documentos'];
+  const PROPIAS: ClaveRuta[] = ['inicio', 'nosotros', 'hse', 'red', 'acreedores', 'datos', 'terminos', 'noticias', 'contacto', 'trabaje', 'vacantes', 'proveedores', 'buzon', 'documentos'];
   const provisionales = (Object.keys(RUTAS) as ClaveRuta[])
     .filter((clave) => !CONTENIDO.includes(clave) && !PROPIAS.includes(clave))
     .flatMap((clave) =>
@@ -36,9 +34,7 @@ const titulo = 'clave' in props ? t(lang, props.clave) : '';
 ---
 {'tipo' in props ? (
   props.tipo === 'ficha' ? <Ficha id={props.id!} lang={lang} alterno={props.alterno} />
-  : props.tipo === 'proyectos' ? <Proyectos lang={lang} alterno={props.alterno} />
-  : props.tipo === 'servicios' ? <Servicios lang={lang} alterno={props.alterno} />
-  : <Servicio id={props.id!} lang={lang} alterno={props.alterno} />
+  : <Proyectos lang={lang} alterno={props.alterno} />
 ) : (
   <Base titulo={titulo} lang={lang}>
     <section class="wrap py-s7">

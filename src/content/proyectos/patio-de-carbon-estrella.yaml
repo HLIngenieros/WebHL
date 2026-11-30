@@ -4,7 +4,8 @@ cliente: Consorcio Odebrecht Tecnimont Estrella
 meses: 12
 hh: 340000
 sector: otros
-servicios: [montaje-mecanico]
+tipo: nueva
+capacidades: [montaje-mecanico]
 cifras:
   - { valor: 6400, unidad: t, etiqueta: { es: Estructura metálica, en: Structural steel } }
   - { valor: 61000, unidad: m2, etiqueta: { es: Paneles de techo y laterales, en: Roof and wall panels } }

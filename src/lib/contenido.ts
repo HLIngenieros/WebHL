@@ -20,19 +20,20 @@ export interface Proyecto {
   meses?: number;
   hh?: number;
   sector: Ref;
-  servicios: Ref[];
+  tipo?: Ref;
+  capacidades: Ref[];
   cifras: { valor: number; unidad?: Unidad; etiqueta: Texto }[];
   cantidades: { valor?: number; unidad?: Unidad; concepto: Texto }[];
   fotos: { archivo: unknown; pie?: Texto }[];
   visibilidad: 'destacado' | 'normal' | 'discreta';
   fuente: 'web' | 'ecohl';
   confirmar?: string[];
-  es: { titulo: string; resumen: string; descripcion: string; reto?: string };
-  en?: { titulo: string; resumen: string; descripcion: string; reto?: string };
+  es: { titulo: string; resumen: string; descripcion: string; reto?: string; resultado?: string };
+  en?: { titulo: string; resumen: string; descripcion: string; reto?: string; resultado?: string };
 }
 
 interface ConIdiomas { es?: object; en?: object; confirmar?: string[] }
-interface Servicio extends ConIdiomas { proyectos: Ref[] }
+interface Tipo extends ConIdiomas { ejemplo?: Ref }
 interface Sede { nombre: Texto; buzon?: string; confirmar?: string[] }
 interface Certificacion { norma: Texto; vence?: Date; pdf?: string; confirmar?: string[] }
 interface Hito extends ConIdiomas { anio?: number; foto?: unknown }
@@ -43,7 +44,8 @@ interface Noticia { lang: Lang; muestra?: boolean }
 
 export interface Datos {
   proyectos?: Entrada<Proyecto>[];
-  servicios?: Entrada<Servicio>[];
+  capacidades?: Entrada<ConIdiomas>[];
+  tipos?: Entrada<Tipo>[];
   sectores?: Entrada<ConIdiomas>[];
   sedes?: Entrada<Sede>[];
   certificaciones?: Entrada<Certificacion>[];
@@ -103,8 +105,6 @@ const visibles = (xs: P[]) => xs.filter((x) => x.data.visibilidad !== 'discreta'
 export const destacados = (xs: P[]) => ordenar(xs.filter((x) => x.data.visibilidad === 'destacado'));
 export const paraExplorador = (xs: P[]) => [...ordenar(visibles(xs)), ...ordenar(xs.filter((x) => x.data.visibilidad === 'discreta'))];
 
-/** Los 3 proyectos que una especialidad muestra (Plan R, R-5), en el orden de su archivo. */
-export const proyectosDe = (servicio: { proyectos: Ref[] }, xs: P[]) => servicio.proyectos.map((r) => xs.find((x) => x.id === r.id)!);
 
 // ── Auditoría: lo que falta para lanzar (especificación §4, validación en dos modos) ──
 
@@ -132,19 +132,19 @@ export function auditar(datos: Datos, opciones: { modo: 'desarrollo' | 'lanzamie
   const errores: string[] = [];
   const existe = (xs: Entrada<unknown>[] | undefined, ref: Ref) => !xs || xs.some((x) => x.id === ref.id);
   for (const { id, data: p } of proyectos) {
-    for (const s of p.servicios) if (!existe(datos.servicios, s)) errores.push(`- proyectos/${id}: servicio "${s.id}" no existe`);
+    for (const c of p.capacidades) if (!existe(datos.capacidades, c)) errores.push(`- proyectos/${id}: capacidad "${c.id}" no existe`);
+    if (p.tipo && !existe(datos.tipos, p.tipo)) errores.push(`- proyectos/${id}: tipo "${p.tipo.id}" no existe`);
     if (!existe(datos.sectores, p.sector)) errores.push(`- proyectos/${id}: sector "${p.sector.id}" no existe`);
     if (p.pais && !PAISES[p.pais]) errores.push(`- proyectos/${id}: país "${p.pais}" sin nombre en src/i18n/ui.ts (PAISES)`);
     if (p.slug.es !== id) errores.push(`- proyectos/${id}: slug.es "${p.slug.es}" debe ser igual al nombre del archivo`);
   }
-  // Los 3 proyectos de cada especialidad: existen, no son discretos (D6) y la mencionan.
-  for (const { id, data } of datos.servicios ?? []) {
-    for (const r of data.proyectos) {
-      const x = proyectos.find((y) => y.id === r.id);
-      if (!x) errores.push(`- servicios/${id}: proyecto "${r.id}" no existe`);
-      else if (x.data.visibilidad === 'discreta') errores.push(`- servicios/${id}: "${r.id}" es discreto (D6) y no va en una especialidad`);
-      else if (!x.data.servicios.some((s) => s.id === id)) errores.push(`- servicios/${id}: "${r.id}" no tiene "${id}" entre sus servicios`);
-    }
+  // El proyecto de ejemplo de cada tipo: existe, no es discreto (D6) y es de ese tipo.
+  for (const { id, data } of datos.tipos ?? []) {
+    if (!data.ejemplo) continue;
+    const x = proyectos.find((y) => y.id === data.ejemplo!.id);
+    if (!x) errores.push(`- tipos/${id}: proyecto de ejemplo "${data.ejemplo.id}" no existe`);
+    else if (x.data.visibilidad === 'discreta') errores.push(`- tipos/${id}: "${x.id}" es discreto (D6) y no va de ejemplo`);
+    else if (x.data.tipo?.id !== id) errores.push(`- tipos/${id}: el ejemplo "${x.id}" no es de este tipo`);
   }
   for (const lang of ['es', 'en'] as const) {
     const vistos = new Map<string, string>();
@@ -165,6 +165,7 @@ export function auditar(datos: Datos, opciones: { modo: 'desarrollo' | 'lanzamie
     if (!p.pais) add('proyectos', id, 'pais', 'insumo');
     if (!p.ciudad) add('proyectos', id, 'ciudad', 'insumo');
     if (!p.inicio || !p.fin) add('proyectos', id, 'años', 'insumo');
+    if (!p.tipo) add('proyectos', id, 'tipo', 'insumo', true, 'construcción nueva, ampliación o repotenciación');
     if (!p.cifras.length) add('proyectos', id, 'cifra', 'insumo', true, 'cifra destacada de la tarjeta');
     if (!p.fotos.length) add('proyectos', id, 'fotos', 'aviso', false, 'se muestra una ilustración de línea');
     if (!p.cantidades.length) add('proyectos', id, 'cantidades', 'aviso', false, 'sin cantidades de obra');
@@ -173,7 +174,8 @@ export function auditar(datos: Datos, opciones: { modo: 'desarrollo' | 'lanzamie
     if (faltaIngles(p)) add('proyectos', id, 'en', 'traduccion');
     dudas('proyectos', id, p.confirmar);
   }
-  ingles('servicios', datos.servicios);
+  ingles('capacidades', datos.capacidades);
+  ingles('tipos', datos.tipos);
   ingles('sectores', datos.sectores);
   for (const { id, data } of datos.sedes ?? []) {
     if (!data.buzon) add('sedes', id, 'buzon', 'insumo', true, 'D7');

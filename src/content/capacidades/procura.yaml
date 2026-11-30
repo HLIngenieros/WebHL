@@ -1,0 +1,11 @@
+# Capacidad 1 (flujograma v8, ficha 3.8, opción A provisional).
+orden: 1
+slug: { es: procura, en: procurement }
+confirmar:
+  - "Validar con Operaciones qué fichas usan esta capacidad (propuesta del 30-nov)."
+es:
+  nombre: Procura
+  resumen: Compramos, inspeccionamos y llevamos a obra equipos y materiales críticos, nacionales e importados, con una red de proveedores calificados. Integramos la procura al cronograma de construcción para que cada equipo llegue cuando el frente lo necesita y anticipamos los riesgos de costo y plazo.
+en:
+  nombre: Procurement
+  resumen: We buy, inspect and deliver critical equipment and materials to site, both local and imported, through a network of qualified suppliers. We tie procurement to the construction schedule so each piece of equipment arrives when the work front needs it, and we anticipate cost and schedule risks.

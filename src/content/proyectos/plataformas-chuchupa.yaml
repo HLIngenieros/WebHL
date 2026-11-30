@@ -2,7 +2,8 @@
 slug: { es: plataformas-chuchupa, en: chuchupa-platforms }
 cliente: Chevron
 sector: otros
-servicios: []
+tipo: repotenciacion
+capacidades: []
 cifras:
   - { valor: 0, unidad: pct, etiqueta: { es: Pérdida de tiempo, en: Lost time } }
   - { valor: 0, etiqueta: { es: Incidentes, en: Incidents } }

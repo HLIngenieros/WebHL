@@ -35,22 +35,24 @@ test.describe('filtros del explorador', () => {
   const ts = [tj('a', 'montaje-mecanico', 'cemento', 'co'), tj('b', 'obras-civiles', 'cemento', 'gt'), tj('c', 'montaje-mecanico', 'mineria', 'co')];
 
   test('cumple: Y entre dimensiones', () => {
-    expect(ts.filter((t) => cumple(t, { sector: 'cemento', pais: 'co' })).map((t) => t.id)).toEqual(['a']);
+    expect(ts.filter((t) => cumple(t, { industria: 'cemento', pais: 'co' })).map((t) => t.id)).toEqual(['a']);
     expect(ts.filter((t) => cumple(t, {})).length).toBe(3);
   });
 
   test('conteos: cada opción cuenta con los otros filtros aplicados', () => {
-    const c = conteos(ts, { sector: 'cemento', servicio: 'obras-civiles' }, 'servicio');
+    const c = conteos(ts, { industria: 'cemento', capacidad: 'obras-civiles' }, 'capacidad');
     expect(c.get('montaje-mecanico')).toBe(1);
     expect(c.get('obras-civiles')).toBe(1);
-    expect(conteos(ts, { servicio: 'montaje-mecanico' }, 'pais').get('gt') ?? 0).toBe(0);
+    expect(conteos(ts, { capacidad: 'montaje-mecanico' }, 'pais').get('gt') ?? 0).toBe(0);
+    expect(conteos([...ts, tj('d', 'procura', 'cemento', 'co', 'ampliaciones')], { industria: 'cemento' }, 'tipo').get('ampliaciones')).toBe(1);
   });
 
   test('leerFiltros ignora valores desconocidos; escribirFiltros en orden fijo', () => {
-    const validos = { servicio: new Set(['montaje-mecanico']), sector: new Set(['cemento']), pais: new Set(['co']) };
-    expect(leerFiltros('?sector=nada&pais=co', validos)).toEqual({ pais: 'co' });
+    const validos = { industria: new Set(['cemento']), tipo: new Set(['ampliaciones']), capacidad: new Set(['montaje-mecanico']), pais: new Set(['co']) };
+    expect(leerFiltros('?industria=nada&pais=co&tipo=ampliaciones', validos)).toEqual({ pais: 'co', tipo: 'ampliaciones' });
     expect(escribirFiltros({})).toBe('');
-    expect(escribirFiltros({ pais: 'co', servicio: 'montaje-mecanico' })).toBe('?servicio=montaje-mecanico&pais=co');
+    expect(escribirFiltros({ pais: 'co', capacidad: 'montaje-mecanico', tipo: 'ampliaciones', industria: 'cemento' }))
+      .toBe('?industria=cemento&tipo=ampliaciones&capacidad=montaje-mecanico&pais=co');
   });
 });
 
@@ -68,7 +70,7 @@ test.describe('rutas de contenido', () => {
     expect(fs.existsSync(path.join(process.cwd(), 'dist', 'en', 'sectors'))).toBe(false);
   });
 
-  for (const seccion of ['proyectos', 'servicios'] as const) {
+  for (const seccion of ['proyectos'] as const) {
     test(`(foco 4) cada página de ${seccion} existe en ES y EN y enlaza a su par`, async ({ page }) => {
       for (const slug of slugs(seccion)) {
         const es = urlDe(seccion, slug, 'es');
@@ -93,8 +95,6 @@ test.describe('identidad por sección', () => {
     const seccion = async (url: string) => { await page.goto(url); return page.locator('#nav-principal a[aria-current]').getAttribute('data-seccion'); };
     expect(await seccion('/proyectos/')).toBe('proyectos');
     expect(await seccion('/proyectos/planta-columbus/')).toBe('proyectos');
-    expect(await seccion('/en/services/')).toBe('proyectos'); // Servicios pasa a Qué hacemos (plan V)
-    expect(await seccion('/servicios/obras-civiles/')).toBe('proyectos');
   });
 
   for (const tema of ['light', 'dark'] as const) {
@@ -177,9 +177,10 @@ test.describe('ficha de proyecto', () => {
     const ejes = await page.locator('.ficha-cuerpo > section h2').allInnerTexts();
     expect(ejes).toEqual(['Datos generales', 'Fotos', 'Cantidades de obra']);
     await expect(page.locator('.ficha .tarjeta, .ficha .relacionados, .ficha .llamada')).toHaveCount(0);
-    // El sector ya no tiene página: lleva al explorador filtrado; las especialidades, a su página.
-    await expect(page.locator('.rotulo a', { hasText: 'Cemento' })).toHaveAttribute('href', '/proyectos/?sector=cemento');
-    await expect(page.locator('.rotulo a[href="/servicios/obras-civiles/"]')).toHaveCount(1);
+    // Industria, tipo y capacidades no tienen página: llevan al explorador filtrado (plan V).
+    await expect(page.locator('.rotulo a', { hasText: 'Cemento' })).toHaveAttribute('href', '/proyectos/?industria=cemento');
+    await expect(page.locator('.rotulo a[href="/proyectos/?tipo=construcciones-nuevas"]')).toHaveCount(1);
+    await expect(page.locator('.rotulo a[href="/proyectos/?capacidad=obras-civiles"]')).toHaveCount(1);
   });
 
   test('Columbus: cantidades medidas por idioma, hoja de contactos y LCP', async ({ page }) => {
@@ -286,13 +287,13 @@ test.describe('explorador de proyectos', () => {
     });
   });
 
-  test('filtrar por sector marca el botón, cambia la URL y la lista', async ({ page }) => {
+  test('filtrar por industria marca el botón, cambia la URL y la lista', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto('/proyectos/');
     await hidratado(page);
-    await boton(page, 'sector', 'mineria').click();
-    await expect(boton(page, 'sector', 'mineria')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page).toHaveURL(/\?sector=mineria$/);
+    await boton(page, 'industria', 'mineria').click();
+    await expect(boton(page, 'industria', 'mineria')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/\?industria=mineria$/);
     await expect(visibles(page)).toHaveCount(4);
     await expect(page.locator('.contador')).toContainText('4');
   });
@@ -301,25 +302,25 @@ test.describe('explorador de proyectos', () => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto('/en/projects/');
     await hidratado(page);
-    await boton(page, 'sector', 'mining').click();
-    await expect(page).toHaveURL(/\?sector=mining$/);
+    await boton(page, 'industria', 'mining').click();
+    await expect(page).toHaveURL(/\?industria=mining$/);
   });
 
   test('la URL llega filtrada y los valores desconocidos se ignoran', async ({ page }) => {
-    await page.goto('/proyectos/?sector=cemento&servicio=obras-civiles');
+    await page.goto('/proyectos/?industria=cemento&capacidad=obras-civiles');
     await hidratado(page);
     await expect(visibles(page)).toHaveCount(2);
     // Fabricación salió con el Plan R: un enlace viejo ya no filtra.
-    await page.goto('/proyectos/?servicio=fabricacion');
+    await page.goto('/proyectos/?capacidad=fabricacion');
     await hidratado(page);
     await expect(visibles(page)).toHaveCount(22);
-    await page.goto('/proyectos/?sector=nada');
+    await page.goto('/proyectos/?industria=nada');
     await hidratado(page);
     await expect(visibles(page)).toHaveCount(22);
   });
 
   test('(foco 5) sin resultados aparece "Quitar filtros" y devuelve las 22', async ({ page }) => {
-    await page.goto('/proyectos/?sector=mineria&servicio=obras-civiles');
+    await page.goto('/proyectos/?industria=cemento&capacidad=instrumentacion');
     await hidratado(page);
     await expect(visibles(page)).toHaveCount(0);
     await page.locator('.sin-resultados button').click();
@@ -341,7 +342,7 @@ test.describe('explorador de proyectos', () => {
     await page.goto('/proyectos/');
     await hidratado(page);
     await expect(page.locator('.filtros-explorador')).toBeVisible();
-    await boton(page, 'sector', 'mineria').click();
+    await boton(page, 'industria', 'mineria').click();
     await expect(visibles(page)).toHaveCount(4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
@@ -350,7 +351,7 @@ test.describe('explorador de proyectos', () => {
   const caja = (page: import('@playwright/test').Page) =>
     page.locator('.explorador svg.mapa').evaluate((s) => s.getAttribute('viewBox')!.split(' ').map(Number));
 
-  test('filtros del acta: Minería · Cemento · Otros (dos placas grandes) y las 3 especialidades', async ({ page }) => {
+  test('filtros del flujograma: Minería · Cemento · Otros (dos placas grandes), 3 tipos y 5 capacidades', async ({ page }) => {
     await page.goto('/proyectos/');
     await hidratado(page);
     const placas = page.locator('.placas .placa');
@@ -359,14 +360,15 @@ test.describe('explorador de proyectos', () => {
     await expect(placas.nth(1)).toHaveAttribute('data-valor', 'cemento');
     await expect(placas.nth(2)).toHaveAttribute('data-valor', 'otros');
     await expect(page.locator('.placas .placa.mayor')).toHaveCount(2);
-    const esp = await page.locator('[data-dim="servicio"] button').evaluateAll((xs) => xs.map((x) => x.getAttribute('data-valor')));
-    expect(esp).toEqual(['montaje-mecanico', 'obras-civiles', 'montaje-electrico']);
+    const valores = (d: string) => page.locator(`[data-dim="${d}"] button`).evaluateAll((xs) => xs.map((x) => x.getAttribute('data-valor')));
+    expect(await valores('tipo')).toEqual(['construcciones-nuevas', 'ampliaciones', 'repotenciaciones']);
+    expect(await valores('capacidad')).toEqual(['procura', 'obras-civiles', 'montaje-mecanico', 'montaje-electrico', 'instrumentacion']);
     await expect(page.locator('.pod-linea, .filtros-explorador .burbuja')).toHaveCount(0);
   });
 
   test('la ficha sube como panel: URL de la ficha, Escape cierra y el foco vuelve', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
-    await page.goto('/proyectos/?sector=cemento');
+    await page.goto('/proyectos/?industria=cemento');
     await hidratado(page);
     const enlace = page.locator('.explorador .tarjeta[data-id="planta-columbus"] h3 a');
     await enlace.click();
@@ -377,19 +379,19 @@ test.describe('explorador de proyectos', () => {
     await expect(page).toHaveTitle(/Columbus/);
     await page.keyboard.press('Escape');
     await expect(panel).toHaveCount(0);
-    await expect(page).toHaveURL(/\/proyectos\/\?sector=cemento$/);
+    await expect(page).toHaveURL(/\/proyectos\/\?industria=cemento$/);
     await expect(enlace).toBeFocused();
   });
 
-  test('desde el panel, el sector filtra el explorador sin recargar', async ({ page }) => {
+  test('desde el panel, la industria filtra el explorador sin recargar', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto('/proyectos/');
     await hidratado(page);
     await page.locator('.explorador .tarjeta[data-id="puerto-bolivar"] h3 a').click();
     await page.locator('dialog.panel-ficha .rotulo a', { hasText: 'Minería' }).click();
     await expect(page.locator('dialog.panel-ficha[open]')).toHaveCount(0);
-    await expect(page).toHaveURL(/\?sector=mineria$/);
-    await expect(boton(page, 'sector', 'mineria')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/\?industria=mineria$/);
+    await expect(boton(page, 'industria', 'mineria')).toHaveAttribute('aria-pressed', 'true');
     await expect(visibles(page)).toHaveCount(4);
   });
 
@@ -408,7 +410,7 @@ test.describe('explorador de proyectos', () => {
     await page.goto('/proyectos/');
     await hidratado(page);
     const [, , w0] = await caja(page);
-    await boton(page, 'sector', 'cemento').click();
+    await boton(page, 'industria', 'cemento').click();
     await expect(page.locator('.explorador .punto.fuera').first()).toBeAttached();
     await expect.poll(async () => (await caja(page))[2]).toBeLessThan(w0);
   });
@@ -476,68 +478,6 @@ test.describe('explorador de proyectos', () => {
   });
 });
 
-test.describe('servicios (3 especialidades)', () => {
-  const DISCRETAS = ['patio-de-carbon-estrella', 'tanques-cobre-panama'];
-
-  test('(foco 1) ninguna página de servicio enlaza a una discreta, y no cargan islas', async ({ page }) => {
-    const urls = ['/servicios/', ...slugs('servicios').map((s) => urlDe('servicios', s, 'es'))];
-    for (const url of urls) {
-      await page.goto(url);
-      await expect(page.locator('h1'), url).toHaveCount(1);
-      for (const d of DISCRETAS) await expect(page.locator(`main a[href*="${d}"]`), url).toHaveCount(0);
-      await expect(page.locator('astro-island'), url).toHaveCount(0);
-    }
-  });
-
-  for (const js of [true, false]) {
-    test.describe(js ? 'con JavaScript' : 'sin JavaScript', () => {
-      test.use({ javaScriptEnabled: js });
-      test('el índice muestra una especialidad a la vez y sus 3 proyectos llevan a la ficha', async ({ page }) => {
-        await page.goto('/servicios/');
-        await expect(page.locator('.esp-pestana')).toHaveCount(3);
-        await expect(page.locator('.esp-panel:visible')).toHaveCount(1);
-        await expect(page.locator('.esp-panel:visible')).toHaveAttribute('data-esp', 'montaje-mecanico');
-        await expect(page.locator('.esp-panel:visible .tarjeta')).toHaveCount(3);
-        await page.locator('.esp-pestana', { hasText: 'Obras civiles' }).click();
-        await expect(page.locator('.esp-panel:visible')).toHaveAttribute('data-esp', 'obras-civiles');
-        await expect(page.locator('.esp-panel:visible .tarjeta h3 a').first()).toHaveAttribute('href', '/proyectos/planta-columbus/');
-      });
-    });
-  }
-
-  test('el selector se maneja con las flechas', async ({ page }) => {
-    await page.goto('/servicios/');
-    await page.locator('.esp-pestana input').first().focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(page.locator('.esp-panel:visible')).toHaveAttribute('data-esp', 'obras-civiles');
-  });
-
-  test('montaje mecánico: sus 3 proyectos en orden y el enlace al explorador filtrado', async ({ page }) => {
-    await page.goto('/servicios/montaje-mecanico/');
-    const ids = await page.locator('main .tarjeta').evaluateAll((xs) => xs.map((x) => x.getAttribute('data-id')));
-    expect(ids).toEqual(['planta-columbus', 'planta-cementos-progreso', 'ptar-salitre']);
-    await expect(page.locator('a.ver-todos')).toHaveAttribute('href', '/proyectos/?servicio=montaje-mecanico');
-    await expect(page.locator('.capa-plano, .normas, .faq, .llamada')).toHaveCount(0);
-  });
-
-  test('(foco 4) en inglés los enlaces internos y el filtro son EN', async ({ page }) => {
-    await page.goto('/en/services/mechanical-installation/');
-    const hrefs = await page.locator('main a[href^="/"]').evaluateAll((xs) => xs.map((x) => x.getAttribute('href')!));
-    expect(hrefs.filter((h) => !h.startsWith('/en/'))).toEqual([]);
-    await expect(page.locator('a.ver-todos')).toHaveAttribute('href', '/en/projects/?servicio=mechanical-installation');
-  });
-
-  test('(foco 5) con reduced-motion las tarjetas no se animan', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const url of ['/servicios/', '/servicios/obras-civiles/']) {
-      await page.goto(url);
-      const an = await page.locator('main .tarjeta:visible').evaluateAll((xs) => xs.map((x) => getComputedStyle(x).animationName));
-      expect(an.length, url).toBe(3);
-      expect(an.filter((x) => x !== 'none'), url).toEqual([]);
-    }
-  });
-});
-
 test.describe('accesibilidad de F2 (Lighthouse)', () => {
   test('el texto visible del logo está en su nombre accesible', async ({ page }) => {
     await page.goto('/proyectos/');
@@ -555,15 +495,6 @@ test.describe('accesibilidad de F2 (Lighthouse)', () => {
 });
 
 test.describe('revisión final', () => {
-  test('"Ver los N proyectos" cuenta lo mismo que muestra el explorador', async ({ page }) => {
-    await page.goto('/servicios/montaje-mecanico/');
-    const enlace = page.locator('a.ver-todos');
-    const n = Number((await enlace.innerText()).match(/\d+/)![0]);
-    await enlace.click();
-    await page.waitForSelector('astro-island:not([ssr])', { state: 'attached' });
-    await expect(page.locator('.explorador .tarjeta:visible')).toHaveCount(n);
-  });
-
   test('textos con número en singular', async () => {
     const { tn } = await import('../src/i18n/ui');
     expect(tn('es', 'verN', 1)).toBe('Ver 1 proyecto');

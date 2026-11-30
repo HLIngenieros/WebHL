@@ -32,30 +32,45 @@ const proyectos = defineCollection({
     meses: z.number().optional(),
     hh: z.number().optional(),
     sector: reference('sectores'),
-    servicios: z.array(reference('servicios')).default([]),
+    // Flujograma v8 (plan V1): tipo de proyecto y capacidades (propuesta del 30-nov, por validar con Operaciones).
+    tipo: reference('tipos').optional(),
+    capacidades: z.array(reference('capacidades')).default([]),
     cifras: z.array(z.object({ valor: z.number(), unidad: unidad.optional(), etiqueta: texto })).default([]),
     cantidades: z.array(z.object({ valor: z.number().optional(), unidad: unidad.optional(), concepto: texto })).default([]),
     fotos: z.array(z.object({ archivo: image(), pie: texto.optional() })).default([]),
     visibilidad: z.enum(['destacado', 'normal', 'discreta']),
     fuente: z.enum(['web', 'ecohl']),
     confirmar,
-    ...idiomas(z.object({ titulo: z.string(), resumen: z.string(), descripcion: z.string(), reto: z.string().optional() })),
+    ...idiomas(z.object({ titulo: z.string(), resumen: z.string(), descripcion: z.string(), reto: z.string().optional(), resultado: z.string().optional() })),
   }),
 });
 
-// Especialidades (Plan R, R-5): 3, cada una con los 3 proyectos que muestra (auditar() valida la relación).
-const servicios = defineCollection({
-  loader: yaml('servicios'),
+// Capacidades (flujograma v8, fichas 3.8-3.9): procura + 4 disciplinas, sin página; filtran el explorador.
+const capacidades = defineCollection({
+  loader: yaml('capacidades'),
   schema: z.object({
     orden: z.number(),
     slug,
-    proyectos: z.array(reference('proyectos')).length(3),
+    normas: z.array(z.string()).default([]),
     confirmar,
     ...idiomas(z.object({ nombre: z.string(), resumen: z.string() })),
   }),
 });
 
-// Categorías del filtro del explorador (Plan R, R-6): Minería · Cemento · Otros proyectos, sin página.
+// Tipos de proyecto (flujograma v8): construcciones nuevas, ampliaciones y repotenciaciones. `corto` va en el Inicio
+// (fichas 1.6-1.8) y `resumen` en Qué hacemos (3.5-3.7).
+const tipos = defineCollection({
+  loader: file('src/content/tipos.yaml'),
+  schema: z.object({
+    orden: z.number(),
+    slug,
+    ejemplo: reference('proyectos').optional(),
+    confirmar,
+    ...idiomas(z.object({ nombre: z.string(), corto: z.string(), resumen: z.string() })),
+  }),
+});
+
+// Industrias (Plan R, R-6; flujograma v8, fichas 3.2-3.4): Minería · Cemento · Otros sectores, sin página.
 const sectores = defineCollection({
   loader: yaml('sectores'),
   schema: z.object({
@@ -64,7 +79,7 @@ const sectores = defineCollection({
     principal: z.boolean().default(false),
     slug,
     confirmar,
-    ...idiomas(z.object({ nombre: z.string() })),
+    ...idiomas(z.object({ nombre: z.string(), resumen: z.string().optional() })),
   }),
 });
 
@@ -227,4 +242,4 @@ const documentos = defineCollection({
   }),
 });
 
-export const collections = { proyectos, servicios, sectores, sedes, certificaciones, historia, testimonios, sitio, paginas, noticias, documentos };
+export const collections = { proyectos, capacidades, tipos, sectores, sedes, certificaciones, historia, testimonios, sitio, paginas, noticias, documentos };

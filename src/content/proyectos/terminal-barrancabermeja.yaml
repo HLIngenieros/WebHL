@@ -8,7 +8,8 @@ coordenadas: [7.065, -73.854]
 meses: 14
 hh: 37000
 sector: otros
-servicios: [montaje-mecanico, montaje-electrico]
+tipo: ampliacion
+capacidades: [procura, montaje-mecanico, montaje-electrico]
 cifras:
   - { valor: 37000, unidad: hh, etiqueta: { es: Horas hombre, en: Man-hours } }
   - { valor: 14, unidad: meses, etiqueta: { es: Duración, en: Duration } }

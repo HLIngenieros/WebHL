@@ -30,7 +30,7 @@ const porOrden = <X extends { data: { orden: number } }>(xs: X[]) => [...xs].sor
 const opciones = {
   pais: Object.entries(PAISES).map(([c, n]) => [c, n[lang]] as [string, string]),
   // R-5: EPC ya no es especialidad, pero el proyecto completo se sigue cotizando.
-  servicio: [lang === 'es' ? 'Proyecto completo (EPC / llave en mano)' : 'Full project (EPC / turnkey)', ...porOrden(datos.servicios).map((s) => bloque(s.data, lang).nombre)],
+  servicio: [lang === 'es' ? 'Proyecto completo (EPC / llave en mano)' : 'Full project (EPC / turnkey)', ...porOrden(datos.capacidades).map((s) => bloque(s.data, lang).nombre)],
   // "Otros proyectos" es una categoría del explorador: el formulario ya ofrece "Otro".
   sector: porOrden(datos.sectores).filter((s) => s.id !== 'otros').map((s) => bloque(s.data, lang).nombre),
 };

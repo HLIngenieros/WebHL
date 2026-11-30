@@ -2,7 +2,8 @@
 slug: { es: cementos-diamante-lineas-1-y-2, en: cementos-diamante-lines-1-2 }
 cliente: Cementos Diamante
 sector: cemento
-servicios: [montaje-mecanico, montaje-electrico]
+tipo: ampliacion
+capacidades: [montaje-mecanico, montaje-electrico]
 cifras: []
 visibilidad: normal
 fuente: ecohl

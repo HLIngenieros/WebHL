@@ -13,7 +13,7 @@ import Lamina from '../components/Lamina';
 import { cargar, codigos, imagen, lugarDe } from '../lib/datos';
 import { bloque, medida, periodo, txt, type Entrada, type Proyecto } from '../lib/contenido';
 import { escribirFiltros } from '../lib/explorador';
-import { ruta, urlDe, type Lang } from '../i18n/rutas';
+import { ruta, type Lang } from '../i18n/rutas';
 import { t } from '../i18n/ui';
 
 interface Props { id: string; lang: Lang; alterno: string }
@@ -25,12 +25,14 @@ const tx = bloque(p, lang);
 const codigo = (await codigos()).get(id)!;
 const anios = periodo(p);
 
-// El sector ya no tiene página (Plan R, R-6): lleva al explorador filtrado.
+// Industria, tipo y capacidades no tienen página (plan V): llevan al explorador filtrado.
+const filtrado = (f: Parameters<typeof escribirFiltros>[0]) => ruta('proyectos', lang) + escribirFiltros(f);
 const sector = datos.sectores.find((x) => x.id === p.sector.id)!.data;
 const nombreSector = bloque(sector, lang).nombre;
-const especialidades = p.servicios.map((s) => {
-  const e = datos.servicios.find((x) => x.id === s.id)!.data;
-  return { texto: bloque(e, lang).nombre, href: urlDe('servicios', e.slug, lang) };
+const tipo = p.tipo ? datos.tipos.find((x) => x.id === p.tipo!.id)!.data : undefined;
+const capacidades = p.capacidades.map((c) => {
+  const e = datos.capacidades.find((x) => x.id === c.id)!.data;
+  return { texto: bloque(e, lang).nombre, href: filtrado({ capacidad: e.slug[lang] }) };
 });
 
 const celdas = [
@@ -40,8 +42,9 @@ const celdas = [
   { etiqueta: t(lang, 'ubicacion'), valor: lugarDe(p, lang) },
   { etiqueta: t(lang, 'periodo'), valor: anios },
   { etiqueta: t(lang, 'duracion'), valor: p.meses ? medida(p.meses, 'meses', lang) : undefined },
-  { etiqueta: t(lang, 'sector'), enlaces: [{ texto: nombreSector, href: ruta('proyectos', lang) + escribirFiltros({ sector: sector.slug[lang] }) }] },
-  { etiqueta: t(lang, 'especialidades'), enlaces: especialidades.length ? especialidades : undefined },
+  { etiqueta: t(lang, 'industria'), enlaces: [{ texto: nombreSector, href: filtrado({ industria: sector.slug[lang] }) }] },
+  { etiqueta: t(lang, 'tipoProyecto'), enlaces: tipo ? [{ texto: bloque(tipo, lang).nombre, href: filtrado({ tipo: tipo.slug[lang] }) }] : undefined },
+  { etiqueta: t(lang, 'capacidades'), enlaces: capacidades.length ? capacidades : undefined },
 ].filter((c) => c.valor || c.enlaces);
 
 const cantidades = p.cantidades.map((c) => ({ valor: c.valor !== undefined ? medida(c.valor, c.unidad, lang) : '—', etiqueta: txt(c.concepto, lang)! }));

@@ -1,6 +1,6 @@
 ---
 // Explorador de proyectos (acta GHL-WEB-001; especificación v2.0 §5). La lista completa va en el HTML; la isla
-// agrega filtros (sector · especialidad · país), mapa vivo, reacomodo y el panel de la ficha 3.1 (client:idle).
+// agrega filtros (industria · tipo · capacidad · país; flujograma v8), mapa vivo, reacomodo y el panel de la ficha 3.1 (client:idle).
 import Base from '../layouts/Base.astro';
 import Encabezado from '../components/ui/Encabezado.astro';
 import Pod from '../components/Pod.astro';
@@ -20,9 +20,10 @@ const todas = await tarjetas(paraExplorador(proyectos), lang);
 const porOrden = <T extends { data: { orden: number } }>(xs: T[]) => [...xs].sort((a, b) => a.data.orden - b.data.orden);
 const paises = [...new Set(todas.flatMap((x) => (x.pais ? [x.pais] : [])))];
 const opciones = {
-  // Minería · Cemento · Otros proyectos (acta): las dos primeras en placa grande con su dibujo.
-  sector: porOrden(datos.sectores).map((s) => ({ valor: s.data.slug[lang], nombre: bloque(s.data, lang).nombre, id: s.id, principal: s.data.principal })),
-  servicio: porOrden(datos.servicios).map((s) => ({ valor: s.data.slug[lang], nombre: bloque(s.data, lang).nombre })),
+  // Minería · Cemento · Otros sectores: las dos primeras en placa grande con su dibujo.
+  industria: porOrden(datos.sectores).map((s) => ({ valor: s.data.slug[lang], nombre: bloque(s.data, lang).nombre, id: s.id, principal: s.data.principal })),
+  tipo: porOrden(datos.tipos).map((s) => ({ valor: s.data.slug[lang], nombre: bloque(s.data, lang).nombre })),
+  capacidad: porOrden(datos.capacidades).map((s) => ({ valor: s.data.slug[lang], nombre: bloque(s.data, lang).nombre })),
   pais: paises.map((p) => ({ valor: p, nombre: PAISES[p.toUpperCase()][lang] })).sort((a, b) => a.nombre.localeCompare(b.nombre, lang)),
 };
 const mapa = {

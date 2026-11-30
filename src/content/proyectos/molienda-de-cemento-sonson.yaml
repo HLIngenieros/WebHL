@@ -8,7 +8,8 @@ coordenadas: [5.711, -75.311]
 meses: 9
 hh: 225000
 sector: cemento
-servicios: [montaje-mecanico]
+tipo: nueva
+capacidades: [montaje-mecanico]
 cifras:
   - { valor: 225000, unidad: hh, etiqueta: { es: Horas hombre, en: Man-hours } }
   - { valor: 9, unidad: meses, etiqueta: { es: Duración, en: Duration } }

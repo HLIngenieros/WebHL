@@ -156,7 +156,7 @@ test('la cabecera es azul noche en claro y en oscuro', async ({ page }) => {
 
 test('la pestaña activa lleva la línea naranja', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 800 });
-  await page.goto('/servicios/');
+  await page.goto('/proyectos/');
   const linea = await page.locator('#nav-principal a[aria-current=page]').evaluate((a) => {
     const e = getComputedStyle(a, '::after');
     return { color: e.backgroundColor, escala: e.transform };

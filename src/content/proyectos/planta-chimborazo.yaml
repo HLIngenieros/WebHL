@@ -8,7 +8,8 @@ coordenadas: [-1.664, -78.654]
 meses: 6
 hh: 390000
 sector: cemento
-servicios: [obras-civiles]
+tipo: ampliacion
+capacidades: [obras-civiles]
 cifras:
   - { valor: 105, unidad: m, etiqueta: { es: Torre precalentadora deslizada, en: Slipformed preheater tower } }
   - { valor: 8100, unidad: m3, etiqueta: { es: Concreto, en: Concrete } }

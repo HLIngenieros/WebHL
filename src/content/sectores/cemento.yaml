@@ -1,6 +1,10 @@
-# Categoría de filtro del explorador (Plan R, R-6): sin página propia.
+# Industria (flujograma v8, fichas 3.2-3.4, opción A provisional; Plan R, R-6): sin página propia.
 orden: 2
 principal: true
 slug: { es: cemento, en: cement }
-es: { nombre: Cemento }
-en: { nombre: Cement }
+es:
+  nombre: Cemento
+  resumen: "Es nuestro origen: trabajamos con la industria cementera desde 1968. Construimos plantas completas, nuevas líneas, molinos y hornos, y modernizamos plantas en operación sin detener la producción. Ejemplo: la Planta Columbus de Cementos Argos, de 5.250 t/día y 9.470.000 horas hombre."
+en:
+  nombre: Cement
+  resumen: "It is where we come from: we have worked with the cement industry since 1968. We build complete plants, new lines, mills and kilns, and we modernize operating plants without stopping production. Example: Cementos Argos' Columbus Plant, 5,250 t/day and 9,470,000 man-hours."

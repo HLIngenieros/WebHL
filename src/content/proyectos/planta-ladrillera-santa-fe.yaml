@@ -2,7 +2,8 @@
 slug: { es: planta-ladrillera-santa-fe, en: ladrillera-santa-fe-plant }
 cliente: Ladrillera Santa Fe
 sector: otros
-servicios: [montaje-mecanico, montaje-electrico]
+tipo: nueva
+capacidades: [procura, montaje-mecanico, montaje-electrico]
 cifras: []
 visibilidad: normal
 fuente: ecohl

@@ -1,6 +1,10 @@
-# Categoría de filtro del explorador (Plan R, R-6): sin página propia.
+# Industria (flujograma v8, fichas 3.2-3.4, opción A provisional; Plan R, R-6): sin página propia.
 orden: 1
 principal: true
 slug: { es: mineria, en: mining }
-es: { nombre: Minería }
-en: { nombre: Mining }
+es:
+  nombre: Minería
+  resumen: "Plantas de proceso, molienda, manejo de materiales y obras portuarias donde cada día de retraso cuesta producción. Integramos obra civil, montaje mecánico, eléctrico e instrumentación para entregar plantas listas para operar, como Buriticá (dos molinos de 550 t y 2.400 instrumentos) o las Marine Works de Cerrejón."
+en:
+  nombre: Mining
+  resumen: "Process plants, grinding, material handling and port works where every day of delay costs production. We integrate civil works and mechanical, electrical and instrumentation installation to deliver plants ready to operate, such as Buriticá (two 550 t mills and 2,400 instruments) or Cerrejón's Marine Works."

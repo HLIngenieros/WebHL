@@ -1,0 +1,44 @@
+# Tipos de proyecto (flujograma v8): fichas 1.6-1.8 (`corto`, Inicio) y 3.5-3.7 (`resumen`, Qué hacemos), opción A
+# provisional. `ejemplo` es el proyecto que lo ilustra. La asignación de cada ficha es propuesta del 30-nov.
+- id: nueva
+  orden: 1
+  slug: { es: construcciones-nuevas, en: new-builds }
+  ejemplo: planta-columbus
+  confirmar:
+    - "Validar con Operaciones qué fichas son construcciones nuevas (propuesta del 30-nov)."
+  es:
+    nombre: Construcciones nuevas
+    corto: Plantas greenfield ready-to-build. Analizamos la ingeniería desde la ejecución e integramos procura y construcción hasta la puesta en marcha.
+    resumen: Desarrollamos plantas greenfield desde cero. Revisamos la ingeniería desde la ejecución, gestionamos la procura y construimos obra civil y montajes hasta la puesta en marcha.
+  en:
+    nombre: New builds
+    corto: Ready-to-build greenfield plants. We review the engineering from an execution standpoint and integrate procurement and construction through commissioning.
+    resumen: We develop greenfield plants from scratch. We review the engineering from an execution standpoint, manage procurement and build the civil works and installations through commissioning.
+- id: ampliacion
+  orden: 2
+  slug: { es: ampliaciones, en: expansions }
+  ejemplo: cementos-diamante-lineas-1-y-2
+  confirmar:
+    - "Validar con Operaciones qué fichas son ampliaciones y el proyecto de ejemplo (propuesta: Cementos Diamante, líneas 1 y 2)."
+  es:
+    nombre: Ampliaciones
+    corto: Proyectos brownfield que suman capacidad a plantas en operación con nuevas líneas, molinos y sistemas, sin detener su producción.
+    resumen: En proyectos brownfield sumamos capacidad a plantas en operación con nuevas líneas, molinos, bandas y sistemas auxiliares. Planeamos cada interfaz con la operación para construir sin detener la producción.
+  en:
+    nombre: Expansions
+    corto: Brownfield projects that add capacity to operating plants with new lines, mills and systems, without stopping production.
+    resumen: In brownfield projects we add capacity to operating plants with new lines, mills, conveyors and auxiliary systems. We plan every interface with operations so we can build without stopping production.
+- id: repotenciacion
+  orden: 3
+  slug: { es: repotenciaciones, en: upgrades }
+  ejemplo: filtro-de-mangas-caracolito
+  confirmar:
+    - "Validar con Operaciones qué fichas son repotenciaciones y el tipo de Cemex Caracolito."
+  es:
+    nombre: Repotenciaciones
+    corto: Modernizamos equipos y sistemas existentes para ganar capacidad, eficiencia y seguridad, con paradas de planta planeadas al detalle y arranques limpios.
+    resumen: Modernizamos equipos y sistemas para ganar capacidad, eficiencia y seguridad. Planeamos cada parada de planta con cadena crítica y lecciones aprendidas para entregar a tiempo y arrancar sin sorpresas.
+  en:
+    nombre: Upgrades
+    corto: We modernize existing equipment and systems to gain capacity, efficiency and safety, with plant shutdowns planned in detail and clean start-ups.
+    resumen: We modernize equipment and systems to gain capacity, efficiency and safety. We plan every plant shutdown with critical chain and lessons learned to deliver on time and start up without surprises.

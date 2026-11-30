@@ -8,7 +8,8 @@ coordenadas: [12.222, -71.959]
 meses: 7
 hh: 390000
 sector: mineria
-servicios: [montaje-mecanico, montaje-electrico]
+tipo: ampliacion
+capacidades: [obras-civiles, montaje-mecanico, montaje-electrico]
 cifras:
   - { valor: 1100, unidad: m, etiqueta: { es: Banda transportadora en tierra y en el mar, en: Onshore and offshore conveyor } }
   - { valor: 1300, unidad: t, etiqueta: { es: Estructura, en: Structure } }

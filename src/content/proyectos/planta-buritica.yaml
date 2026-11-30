@@ -8,7 +8,8 @@ coordenadas: [6.720, -75.907]
 meses: 18
 hh: 750000
 sector: mineria
-servicios: [montaje-mecanico, montaje-electrico]
+tipo: nueva
+capacidades: [procura, montaje-mecanico, montaje-electrico, instrumentacion]
 cifras:
   - { valor: 750000, unidad: hh, etiqueta: { es: Horas hombre, en: Man-hours } }
   - { valor: 2900, unidad: t, etiqueta: { es: Equipos, en: Equipment } }

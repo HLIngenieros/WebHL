@@ -9,7 +9,7 @@ import type { DatosTarjeta, Imagen } from './explorador';
 import { RUTAS, urlDe, type Lang, type Seccion } from '../i18n/rutas';
 import { PAISES } from '../i18n/ui';
 
-const NOMBRES = ['proyectos', 'servicios', 'sectores', 'sedes', 'certificaciones', 'historia', 'testimonios', 'sitio', 'paginas', 'noticias'] as const;
+const NOMBRES = ['proyectos', 'capacidades', 'tipos', 'sectores', 'sedes', 'certificaciones', 'historia', 'testimonios', 'sitio', 'paginas', 'noticias'] as const;
 
 async function leer() {
   const datos = Object.fromEntries(await Promise.all(NOMBRES.map(async (n) => [n, await getCollection(n)]))) as {
@@ -28,7 +28,7 @@ export const cargar = (): ReturnType<typeof leer> => (cache ??= leer());
 export type Contenido = Awaited<ReturnType<typeof leer>>;
 export type { Pendiente };
 
-export type TipoContenido = 'proyectos' | 'ficha' | 'servicios' | 'servicio';
+export type TipoContenido = 'proyectos' | 'ficha';
 export type PropsContenido = { tipo: TipoContenido; lang: Lang; id?: string; alterno: string };
 
 const LANGS: Lang[] = ['es', 'en'];
@@ -40,7 +40,6 @@ export async function rutasDeContenido(): Promise<{ params: { ruta: string }; pr
   const out: { params: { ruta: string }; props: PropsContenido }[] = [];
   const indices: [Seccion, TipoContenido, TipoContenido][] = [
     ['proyectos', 'proyectos', 'ficha'],
-    ['servicios', 'servicios', 'servicio'],
   ];
   for (const [seccion, indice, detalle] of indices) {
     for (const lang of LANGS) {
@@ -87,7 +86,7 @@ export async function codigos(): Promise<Map<string, string>> {
 export async function tarjetas(xs: ProyectoEntrada[], lang: Lang): Promise<DatosTarjeta[]> {
   const { datos } = await cargar();
   const cods = await codigos();
-  const etiqueta = (seccion: 'servicios' | 'sectores', id: string) => {
+  const etiqueta = (seccion: 'capacidades' | 'tipos' | 'sectores', id: string) => {
     const e = datos[seccion].find((x) => x.id === id)!;
     return { id, slug: e.data.slug[lang], nombre: bloque(e.data as { es: { nombre: string }; en?: { nombre: string } }, lang).nombre };
   };
@@ -104,7 +103,8 @@ export async function tarjetas(xs: ProyectoEntrada[], lang: Lang): Promise<Datos
       lugar: lugarDe(p, lang),
       periodo: periodo(p),
       sector: etiqueta('sectores', p.sector.id),
-      servicios: p.servicios.map((s) => etiqueta('servicios', s.id)),
+      tipo: p.tipo ? etiqueta('tipos', p.tipo.id) : undefined,
+      capacidades: p.capacidades.map((c) => etiqueta('capacidades', c.id)),
       pais: p.pais?.toLowerCase(),
       coordenadas: p.coordenadas,
       // La etiqueta ya dice "Horas hombre": la unidad HH sobraría en la tarjeta.

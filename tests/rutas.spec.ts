@@ -58,7 +58,7 @@ test('la 404 no declara canonical ni hreflang', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.locator('link[rel=alternate]')).toHaveCount(0);
   await expect(page.locator('link[rel=canonical]')).toHaveCount(0);
-  await expect(page.locator('.herramientas a[hreflang=en]')).toHaveAttribute('href', '/en/');
+  await expect(page.locator('.superior a[hreflang=en]')).toHaveAttribute('href', '/en/');
 });
 
 test.describe('servidor (R6): 301/410 del inventario y sitemap', () => {

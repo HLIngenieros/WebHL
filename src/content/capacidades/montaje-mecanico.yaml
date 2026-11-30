@@ -1,0 +1,12 @@
+# Capacidad 3 (flujograma v8, ficha 3.9, opción A provisional).
+orden: 3
+slug: { es: montaje-mecanico, en: mechanical-installation }
+normas: [ASME, API 650, AWS]
+confirmar:
+  - "Validar con Operaciones qué fichas usan esta capacidad (propuesta del 30-nov)."
+es:
+  nombre: Montaje mecánico y tubería
+  resumen: Equipos mayores, estructura metálica, tanques API 650, tubería de proceso y manejo de materiales.
+en:
+  nombre: Mechanical and piping installation
+  resumen: Major equipment, structural steel, API 650 tanks, process piping and material handling.

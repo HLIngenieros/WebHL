@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  txt, numero, edad, periodo, destacados, paraExplorador, proyectosDe, auditar,
+  txt, numero, edad, periodo, destacados, paraExplorador, auditar,
   type Pendiente,
 } from '../src/lib/contenido';
 import { p, ids } from './apoyo';
@@ -15,16 +15,11 @@ test.describe('relaciones derivadas', () => {
     p('normal'),
     p('discreta', { visibilidad: 'discreta', fin: 2020 }),
     p('destacado', { visibilidad: 'destacado', fin: 2010 }),
-    p('otro-sector', { sector: { id: 'mineria' }, servicios: [{ id: 'obras-civiles' }] }),
+    p('otro-sector', { sector: { id: 'mineria' }, capacidades: [{ id: 'obras-civiles' }] }),
   ];
 
   test('una discreta nunca entra en los destacados', () => {
     expect(ids(destacados(lista))).toEqual(['destacado']);
-  });
-
-  test('una especialidad muestra sus 3 proyectos en el orden de su archivo', () => {
-    const servicio = { proyectos: [{ id: 'otro-sector' }, { id: 'destacado' }, { id: 'normal' }] };
-    expect(ids(proyectosDe(servicio, lista))).toEqual(['otro-sector', 'destacado', 'normal']);
   });
 
   test('el explorador muestra todas, con las discretas al final', () => {
@@ -122,8 +117,8 @@ test.describe('auditar()', () => {
       en: { titulo: 'T', resumen: 'R', descripcion: 'D' },
     });
     expect(de(auditar({ proyectos: [conReto] }, { modo: 'desarrollo', hoy }), 'reto')).toMatchObject([{ campo: 'en', tipo: 'traduccion' }]);
-    const servicio = { id: 's', data: { proyectos: [], es: { nombre: 'S', resumen: 'R' }, en: { nombre: 'S' } } };
-    expect(auditar({ servicios: [servicio] }, { modo: 'desarrollo', hoy })).toMatchObject([{ campo: 'en', tipo: 'traduccion' }]);
+    const capacidad = { id: 's', data: { es: { nombre: 'S', resumen: 'R' }, en: { nombre: 'S' } } };
+    expect(auditar({ capacidades: [capacidad] }, { modo: 'desarrollo', hoy })).toMatchObject([{ campo: 'en', tipo: 'traduccion' }]);
   });
 
   test('la norma de una certificación también se traduce', () => {
@@ -131,25 +126,24 @@ test.describe('auditar()', () => {
     expect(auditar({ certificaciones: [bpi] }, { modo: 'desarrollo', hoy })).toMatchObject([{ campo: 'en', tipo: 'traduccion' }]);
   });
 
-  test('una referencia a un servicio o sector inexistente falla en cualquier modo', () => {
-    const servicios = [{ id: 'montaje-mecanico', data: { proyectos: [], en: {} } }];
+  test('una referencia a una capacidad, tipo o sector inexistente falla en cualquier modo', () => {
+    const capacidades = [{ id: 'montaje-mecanico', data: { en: {} } }];
+    const tipos = [{ id: 'nueva', data: { en: {} } }];
     const sectores = [{ id: 'cemento', data: { en: {} } }];
-    const malo = p('malo', { servicios: [{ id: 'montaje-mecanicos' }], sector: { id: 'cementos' } });
-    expect(() => auditar({ proyectos: [malo], servicios, sectores }, { modo: 'desarrollo', hoy }))
-      .toThrow(/malo[\s\S]*montaje-mecanicos[\s\S]*malo[\s\S]*cementos/);
-    expect(() => auditar({ proyectos: [p('bueno')], servicios, sectores }, { modo: 'desarrollo', hoy })).not.toThrow();
+    const malo = p('malo', { capacidades: [{ id: 'montaje-mecanicos' }], tipo: { id: 'nuevas' }, sector: { id: 'cementos' } });
+    expect(() => auditar({ proyectos: [malo], capacidades, tipos, sectores }, { modo: 'desarrollo', hoy }))
+      .toThrow(/malo[\s\S]*montaje-mecanicos[\s\S]*malo[\s\S]*nuevas[\s\S]*malo[\s\S]*cementos/);
+    expect(() => auditar({ proyectos: [p('bueno')], capacidades, tipos, sectores }, { modo: 'desarrollo', hoy })).not.toThrow();
   });
 
-  test('los 3 proyectos de una especialidad existen, no son discretos y la mencionan', () => {
-    const lista = [p('bueno'), p('oculto', { visibilidad: 'discreta' }), p('civil', { servicios: [{ id: 'obras-civiles' }] })];
-    const con = (...refs: string[]) => [
-      { id: 'montaje-mecanico', data: { proyectos: refs.map((id) => ({ id })), en: {} } },
-      { id: 'obras-civiles', data: { proyectos: [], en: {} } },
-    ];
-    expect(() => auditar({ proyectos: lista, servicios: con('bueno') }, { modo: 'desarrollo', hoy })).not.toThrow();
-    expect(() => auditar({ proyectos: lista, servicios: con('nada') }, { modo: 'desarrollo', hoy })).toThrow(/"nada" no existe/);
-    expect(() => auditar({ proyectos: lista, servicios: con('oculto') }, { modo: 'desarrollo', hoy })).toThrow(/"oculto" es discreto/);
-    expect(() => auditar({ proyectos: lista, servicios: con('civil') }, { modo: 'desarrollo', hoy })).toThrow(/"civil" no tiene "montaje-mecanico"/);
+  test('el ejemplo de un tipo existe, no es discreto y es de ese tipo; una ficha sin tipo es pendiente', () => {
+    const lista = [p('bueno'), p('oculto', { visibilidad: 'discreta' }), p('amplia', { tipo: { id: 'ampliacion' } })];
+    const con = (ejemplo: string) => [{ id: 'nueva', data: { ejemplo: { id: ejemplo }, en: {} } }, { id: 'ampliacion', data: { en: {} } }];
+    expect(() => auditar({ proyectos: lista, tipos: con('bueno') }, { modo: 'desarrollo', hoy })).not.toThrow();
+    expect(() => auditar({ proyectos: lista, tipos: con('nada') }, { modo: 'desarrollo', hoy })).toThrow(/"nada" no existe/);
+    expect(() => auditar({ proyectos: lista, tipos: con('oculto') }, { modo: 'desarrollo', hoy })).toThrow(/"oculto" es discreto/);
+    expect(() => auditar({ proyectos: lista, tipos: con('amplia') }, { modo: 'desarrollo', hoy })).toThrow(/"amplia" no es de este tipo/);
+    expect(de(auditar({ proyectos: [p('sin', { tipo: undefined })] }, { modo: 'desarrollo', hoy }), 'sin')).toMatchObject([{ campo: 'tipo', tipo: 'insumo', bloquea: true }]);
   });
 
   test('en lanzamiento falla con todos los bloqueantes en el mensaje', () => {
@@ -213,8 +207,9 @@ const conteo = (page: import('@playwright/test').Page, coleccion: string) => pag
 test.describe('contenido migrado', () => {
   test.beforeEach(async ({ page }) => { await page.goto('/pendientes/'); });
 
-  test('3 especialidades y 3 sectores de filtro (Plan R)', async ({ page }) => {
-    await expect(conteo(page, 'servicios')).toHaveText('3');
+  test('5 capacidades, 3 tipos de proyecto y 3 industrias (flujograma v8)', async ({ page }) => {
+    await expect(conteo(page, 'capacidades')).toHaveText('5');
+    await expect(conteo(page, 'tipos')).toHaveText('3');
     await expect(conteo(page, 'sectores')).toHaveText('3');
   });
 
