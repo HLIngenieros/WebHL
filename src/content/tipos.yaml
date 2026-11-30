@@ -3,6 +3,7 @@
 - id: nueva
   orden: 1
   slug: { es: construcciones-nuevas, en: new-builds }
+  foto: ../assets/proyectos/planta-columbus/2.jpg
   ejemplo: planta-columbus
   confirmar:
     - "Validar con Operaciones qué fichas son construcciones nuevas (propuesta del 30-nov)."
@@ -17,6 +18,7 @@
 - id: ampliacion
   orden: 2
   slug: { es: ampliaciones, en: expansions }
+  foto: ../assets/proyectos/planta-chimborazo/1.jpg
   ejemplo: cementos-diamante-lineas-1-y-2
   confirmar:
     - "Validar con Operaciones qué fichas son ampliaciones y el proyecto de ejemplo (propuesta: Cementos Diamante, líneas 1 y 2)."
@@ -31,9 +33,11 @@
 - id: repotenciacion
   orden: 3
   slug: { es: repotenciaciones, en: upgrades }
+  foto: ../assets/proyectos/molienda-de-cemento-sonson/1.jpg
   ejemplo: filtro-de-mangas-caracolito
   confirmar:
     - "Validar con Operaciones qué fichas son repotenciaciones y el tipo de Cemex Caracolito."
+    - "Foto provisional (molienda de Sonsón): falta una foto real de repotenciación (Cerrejón, Caracolito o Chuchupa)."
   es:
     nombre: Repotenciaciones
     corto: Modernizamos equipos y sistemas existentes para ganar capacidad, eficiencia y seguridad, con paradas de planta planeadas al detalle y arranques limpios.

@@ -24,8 +24,8 @@ export function p(id: string, cambios: Partial<Proyecto> = {}): Entrada<Proyecto
       fotos: [{ archivo: {}, pie: { es: 'Pie', en: 'Caption' } }],
       visibilidad: 'normal',
       fuente: 'web',
-      es: { titulo: 'T', resumen: 'R', descripcion: 'D' },
-      en: { titulo: 'T', resumen: 'R', descripcion: 'D' },
+      es: { titulo: 'T', resumen: 'R', descripcion: 'D', reto: 'Reto', resultado: 'Resultado' },
+      en: { titulo: 'T', resumen: 'R', descripcion: 'D', reto: 'Challenge', resultado: 'Result' },
       ...cambios,
     },
   };

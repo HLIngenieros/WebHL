@@ -2,6 +2,7 @@
 orden: 2
 principal: true
 slug: { es: cemento, en: cement }
+foto: ../../assets/proyectos/planta-columbus/4.jpg
 es:
   nombre: Cemento
   resumen: "Es nuestro origen: trabajamos con la industria cementera desde 1968. Construimos plantas completas, nuevas líneas, molinos y hornos, y modernizamos plantas en operación sin detener la producción. Ejemplo: la Planta Columbus de Cementos Argos, de 5.250 t/día y 9.470.000 horas hombre."

@@ -61,9 +61,10 @@ const capacidades = defineCollection({
 // (fichas 1.6-1.8) y `resumen` en Qué hacemos (3.5-3.7).
 const tipos = defineCollection({
   loader: file('src/content/tipos.yaml'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     orden: z.number(),
     slug,
+    foto: image().optional(),
     ejemplo: reference('proyectos').optional(),
     confirmar,
     ...idiomas(z.object({ nombre: z.string(), corto: z.string(), resumen: z.string() })),
@@ -73,11 +74,12 @@ const tipos = defineCollection({
 // Industrias (Plan R, R-6; flujograma v8, fichas 3.2-3.4): Minería · Cemento · Otros sectores, sin página.
 const sectores = defineCollection({
   loader: yaml('sectores'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     orden: z.number(),
-    /** Minería y Cemento: placa grande con su dibujo en el filtro. */
+    /** Minería y Cemento: van primero (prevalencia dentro de Industria). */
     principal: z.boolean().default(false),
     slug,
+    foto: image().optional(),
     confirmar,
     ...idiomas(z.object({ nombre: z.string(), resumen: z.string().optional() })),
   }),
@@ -168,12 +170,14 @@ const sitio = defineCollection({
 const paginas = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/paginas', generateId: porArchivo }),
   schema: ({ image }) => z.object({
-    pagina: z.enum(['nosotros', 'hse', 'red', 'datos', 'terminos', 'acreedores']),
+    pagina: z.enum(['nosotros', 'proyectos', 'hse', 'red', 'datos', 'terminos', 'acreedores']),
     lang: z.enum(['es', 'en']),
     titulo: z.string(),
     descripcion: z.string(),
     revisionJuridica: z.boolean().optional(),
     confirmar,
+    // Títulos de sección en dos líneas (la segunda en azul) y su entrada; los usa Qué hacemos (plan V2).
+    bloques: z.record(z.string(), z.object({ titulo: z.string(), linea: z.string().optional(), lead: z.string().optional() })).optional(),
     // Nosotros (guía §12.2) y, de estos, `indicadores` también en HSE (franja del inicio, §12.1-4).
     quienes: z.array(z.string()).optional(),
     mision: z.object({ antes: z.string(), clave: z.string() }).optional(),

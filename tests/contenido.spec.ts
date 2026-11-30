@@ -113,8 +113,8 @@ test.describe('auditar()', () => {
 
   test('un campo opcional en español sin su par en inglés es traducción pendiente', () => {
     const conReto = p('reto', {
-      es: { titulo: 'T', resumen: 'R', descripcion: 'D', reto: 'Entrega 3 días antes' },
-      en: { titulo: 'T', resumen: 'R', descripcion: 'D' },
+      es: { titulo: 'T', resumen: 'R', descripcion: 'D', reto: 'Entrega 3 días antes', resultado: 'Cero incidentes' },
+      en: { titulo: 'T', resumen: 'R', descripcion: 'D', resultado: 'Zero incidents' },
     });
     expect(de(auditar({ proyectos: [conReto] }, { modo: 'desarrollo', hoy }), 'reto')).toMatchObject([{ campo: 'en', tipo: 'traduccion' }]);
     const capacidad = { id: 's', data: { es: { nombre: 'S', resumen: 'R' }, en: { nombre: 'S' } } };
@@ -144,6 +144,9 @@ test.describe('auditar()', () => {
     expect(() => auditar({ proyectos: lista, tipos: con('oculto') }, { modo: 'desarrollo', hoy })).toThrow(/"oculto" es discreto/);
     expect(() => auditar({ proyectos: lista, tipos: con('amplia') }, { modo: 'desarrollo', hoy })).toThrow(/"amplia" no es de este tipo/);
     expect(de(auditar({ proyectos: [p('sin', { tipo: undefined })] }, { modo: 'desarrollo', hoy }), 'sin')).toMatchObject([{ campo: 'tipo', tipo: 'insumo', bloquea: true }]);
+    // Ficha 3.12: reto y resultado en cada proyecto.
+    const sinReto = p('sin-reto', { es: { titulo: 'T', resumen: 'R', descripcion: 'D' }, en: { titulo: 'T', resumen: 'R', descripcion: 'D' } });
+    expect(de(auditar({ proyectos: [sinReto] }, { modo: 'desarrollo', hoy }), 'sin-reto')).toMatchObject([{ campo: 'reto y resultado', tipo: 'insumo', bloquea: true }]);
   });
 
   test('en lanzamiento falla con todos los bloqueantes en el mensaje', () => {
@@ -229,7 +232,7 @@ test.describe('contenido migrado', () => {
     await expect(conteo(page, 'historia')).toHaveText('5');
     await expect(conteo(page, 'testimonios')).toHaveText('4');
     await expect(conteo(page, 'sitio')).toHaveText('1');
-    await expect(conteo(page, 'paginas')).toHaveText('12'); // 6 ES + 6 EN (Con quién lo hacemos, plan V)
+    await expect(conteo(page, 'paginas')).toHaveText('14'); // 7 ES + 7 EN (Con quién lo hacemos y Qué hacemos, plan V)
     await expect(page.locator('tr[data-coleccion="testimonios"] li[data-campo="autorizado"]')).toHaveCount(0); // R-7
     await expect(page.locator('tr[data-coleccion="paginas"] li[data-campo="revisión jurídica"]')).toHaveCount(6); // 3 legales en ES y EN
   });

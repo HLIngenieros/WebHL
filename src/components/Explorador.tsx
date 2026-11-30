@@ -8,19 +8,19 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import type { ComponentChildren } from 'preact';
 import Tarjeta from './Tarjeta';
 import Mapa, { type ObraMapa } from './Mapa';
-import Ilustracion from './Ilustracion';
+import DibujoTipo, { type TipoProyecto } from './DibujoTipo';
 import { DIMENSIONES, conteos, cumple, escribirFiltros, leerFiltros, type DatosTarjeta, type Filtros } from '../lib/explorador';
 import { t, tn } from '../i18n/ui';
 import type { Lang } from '../i18n/rutas';
 
 type Dim = keyof Filtros;
-export type OpcionSector = { valor: string; nombre: string; id: string; principal: boolean };
+export type OpcionTipo = { valor: string; nombre: string; id: TipoProyecto };
 export type Opcion = { valor: string; nombre: string };
 
 interface Props {
   lang: Lang;
   tarjetas: DatosTarjeta[];
-  opciones: { industria: OpcionSector[]; tipo: Opcion[]; capacidad: Opcion[]; pais: Opcion[] };
+  opciones: { tipo: OpcionTipo[]; industria: Opcion[]; capacidad: Opcion[]; pais: Opcion[] };
   mapa: { paises: string[]; obras: ObraMapa[]; sedes: { x: number; y: number; etiqueta: string }[] };
   ruta: string;
 }
@@ -56,6 +56,21 @@ export default function Explorador({ lang, tarjetas, opciones, mapa, ruta }: Pro
 
   // Al hidratar, la URL manda (enlaces desde el Inicio, Qué hacemos, la ficha o una URL compartida).
   useEffect(() => { setFiltros(leerFiltros(location.search, validos)); }, [validos]);
+
+  // Las tarjetas de Qué hacemos (tipo, industria, capacidad) llevan `data-filtra`: con JS filtran aquí mismo y bajan al
+  // explorador sin recargar. Se escucha en captura para adelantarse al ClientRouter, que si no navegaría.
+  useEffect(() => {
+    const alFiltrar = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[data-filtra]');
+      if (!a || a.pathname !== location.pathname) return;
+      e.preventDefault();
+      cambiar(leerFiltros(a.search, validos));
+      document.getElementById('explorador')?.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' });
+    };
+    document.addEventListener('click', alFiltrar, true);
+    return () => document.removeEventListener('click', alFiltrar, true);
+  }, [validos]);
 
   function cambiar(nuevos: Filtros) {
     // FLIP, primer paso: dónde estaba cada tarjeta visible antes del cambio.
@@ -175,10 +190,10 @@ export default function Explorador({ lang, tarjetas, opciones, mapa, ruta }: Pro
       </button>
     );
   };
-  const cIndustria = conteos(tarjetas, filtros, 'industria');
+  const cTipo = conteos(tarjetas, filtros, 'tipo');
   const cPais = conteos(tarjetas, filtros, 'pais');
-  // Tipo y capacidad: la misma fila de filtros con conteo.
-  const fila = (d: 'tipo' | 'capacidad', etiqueta: string) => {
+  // Industria y capacidad: la misma fila de filtros con conteo.
+  const fila = (d: 'industria' | 'capacidad', etiqueta: string) => {
     const c = conteos(tarjetas, filtros, d);
     return (
       <div className="fila-filtro" data-dim={d} role="group" aria-labelledby={`et-${d}`}>
@@ -196,21 +211,22 @@ export default function Explorador({ lang, tarjetas, opciones, mapa, ruta }: Pro
   return (
     <div className="explorador" onClick={alClic}>
       <div className="filtros-explorador">
-        <div className="fila-filtro" data-dim="industria" role="group" aria-labelledby="et-industria">
-          <span className="voz-datos et" id="et-industria">{t(lang, 'industria')}</span>
+        {/* Plan V2: el tipo de proyecto tiene la prevalencia (placas grandes con su sello); luego industria y capacidad. */}
+        <div className="fila-filtro" data-dim="tipo" role="group" aria-labelledby="et-tipo">
+          <span className="voz-datos et" id="et-tipo">{t(lang, 'tipoProyecto')}</span>
           <div className="placas">
-            {opciones.industria.map((o) => {
-              const n = cIndustria.get(o.valor) ?? 0;
-              return boton('industria', o.valor, (
+            {opciones.tipo.map((o) => {
+              const n = cTipo.get(o.valor) ?? 0;
+              return boton('tipo', o.valor, (
                 <>
                   <span className="placa-txt"><span className="placa-nom">{o.nombre}</span><span className="voz-datos placa-n">{tn(lang, 'nProyectos', n)}</span></span>
-                  {o.principal && <span className="placa-dib" aria-hidden="true"><Ilustracion sector={o.id} /></span>}
+                  <span className="placa-dib"><DibujoTipo tipo={o.id} /></span>
                 </>
-              ), n, `placa${o.principal ? ' mayor' : ''}`);
+              ), n, 'placa mayor');
             })}
           </div>
         </div>
-        {fila('tipo', t(lang, 'tipoProyecto'))}
+        {fila('industria', t(lang, 'industria'))}
         {fila('capacidad', t(lang, 'filtroCapacidad'))}
       </div>
 

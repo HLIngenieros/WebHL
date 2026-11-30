@@ -333,7 +333,7 @@
   .filtros-explorador { border-top: var(--border-strong) solid var(--ink); }
   .fila-filtro { display: grid; border-bottom: var(--border) solid var(--line); min-width: 0; }
   .fila-filtro .et { padding: var(--s2) 0 var(--s1); color: var(--muted); }
-  /* En móvil la fila de placas se desplaza de lado; desde 900 px, Minería y Cemento grandes y Otros al lado */
+  /* En móvil la fila de placas se desplaza de lado; desde 900 px, los tres tipos de proyecto en placas iguales (plan V2) */
   .placas { display: flex; overflow-x: auto; }
   .placa {
     position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s2); min-height: 72px;
@@ -356,12 +356,22 @@
   .placa[aria-pressed='true'] :is(.capa-estructura path, .capa-ejes line, .capa-ejes circle) { stroke: var(--accent-ink); fill: none; }
   .placa:disabled { cursor: not-allowed; opacity: .45; }
   .placa:focus-visible { outline: var(--focus-ring); outline-offset: -3px; }
+  /* Sello de tipo de proyecto (DibujoTipo.tsx): planta en tinta; en ampliación y repotenciación, gris + marca naranja */
+  .dibujo-tipo { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .dibujo-tipo .dt-piso { stroke: var(--ink); stroke-width: 1.5; }
+  .dibujo-tipo .dt-base { stroke: var(--ink); stroke-width: 1.5; }
+  .dibujo-tipo .dt-tenue { stroke: var(--muted); opacity: .6; }
+  .dibujo-tipo .dt-marca { stroke: var(--signal); stroke-width: 2.2; }
+  .dibujo-tipo .dt-estacas { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .placa[aria-pressed='true'] .dibujo-tipo :is(.dt-piso, .dt-base) { stroke: var(--accent-ink); }
+  .placa[aria-pressed='true'] .dibujo-tipo .dt-marca { stroke: var(--hl-naranja); }
+  .placa[aria-pressed='true'] .dibujo-tipo .dt-estacas { stroke: var(--accent-ink); }
   .especialidades { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); padding: var(--s2) 0; }
   .burbuja { width: 24px; height: 24px; flex: none; border-radius: 50%; border: var(--border) solid var(--muted); color: var(--muted); display: grid; place-items: center; letter-spacing: 0; margin-right: var(--s1); }
   @media (min-width: 900px) {
     .filtros-explorador .fila-filtro { grid-template-columns: 110px minmax(0, 1fr); }
     .fila-filtro .et { padding: var(--s3) 0; }
-    .placas { display: grid; grid-template-columns: 2fr 2fr 1.2fr; overflow: visible; }
+    .placas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
     .especialidades { padding: var(--s2) var(--s3); border-left: var(--border) solid var(--line); }
   }
 

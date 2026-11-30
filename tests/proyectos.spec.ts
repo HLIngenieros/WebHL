@@ -351,17 +351,17 @@ test.describe('explorador de proyectos', () => {
   const caja = (page: import('@playwright/test').Page) =>
     page.locator('.explorador svg.mapa').evaluate((s) => s.getAttribute('viewBox')!.split(' ').map(Number));
 
-  test('filtros del flujograma: Minería · Cemento · Otros (dos placas grandes), 3 tipos y 5 capacidades', async ({ page }) => {
+  test('filtros del plan V2: los 3 tipos en placas grandes con su sello; luego industria y capacidad', async ({ page }) => {
     await page.goto('/proyectos/');
     await hidratado(page);
     const placas = page.locator('.placas .placa');
     await expect(placas).toHaveCount(3);
-    await expect(placas.nth(0)).toHaveAttribute('data-valor', 'mineria');
-    await expect(placas.nth(1)).toHaveAttribute('data-valor', 'cemento');
-    await expect(placas.nth(2)).toHaveAttribute('data-valor', 'otros');
-    await expect(page.locator('.placas .placa.mayor')).toHaveCount(2);
+    await expect(page.locator('.placas .placa.mayor .dibujo-tipo')).toHaveCount(3);
+    const filas = await page.locator('.filtros-explorador .fila-filtro').evaluateAll((xs) => xs.map((x) => x.getAttribute('data-dim')));
+    expect(filas).toEqual(['tipo', 'industria', 'capacidad']);
     const valores = (d: string) => page.locator(`[data-dim="${d}"] button`).evaluateAll((xs) => xs.map((x) => x.getAttribute('data-valor')));
     expect(await valores('tipo')).toEqual(['construcciones-nuevas', 'ampliaciones', 'repotenciaciones']);
+    expect(await valores('industria')).toEqual(['mineria', 'cemento', 'otros']);
     expect(await valores('capacidad')).toEqual(['procura', 'obras-civiles', 'montaje-mecanico', 'montaje-electrico', 'instrumentacion']);
     await expect(page.locator('.pod-linea, .filtros-explorador .burbuja')).toHaveCount(0);
   });
@@ -570,5 +570,47 @@ test.describe('mapa vivo (funciones)', () => {
     expect(lejos[0].x).toBe(105);
     const cerca = agrupar(ps, 0.2); // a y b a 50 px
     expect(cerca).toHaveLength(3);
+  });
+});
+
+test.describe('Qué hacemos (plan V2)', () => {
+  test('tipos de proyecto primero, luego industrias y procura + 4 disciplinas; todo enlaza al explorador filtrado', async ({ page }) => {
+    await page.goto('/proyectos/');
+    await expect(page.locator('h1')).toContainText('ready-to-build');
+    const h2 = await page.locator('.que-hacemos > .bloque > .bloque-cab h2').evaluateAll((xs) => xs.map((x) => x.firstChild?.textContent?.trim()));
+    expect(h2).toEqual(['Construimos, ampliamos', 'Para industrias', 'Procura y construcción', 'Proyectos']);
+    await expect(page.locator('a.tipo')).toHaveCount(3);
+    await expect(page.locator('a.tipo').first()).toHaveAttribute('href', '/proyectos/?tipo=construcciones-nuevas#explorador');
+    await expect(page.locator('a.tipo .cuenta b')).toHaveText(['13', '6', '3']);
+    await expect(page.locator('a.industria')).toHaveCount(3);
+    await expect(page.locator('a.procura')).toHaveAttribute('href', '/proyectos/?capacidad=procura#explorador');
+    await expect(page.locator('a.disciplina')).toHaveCount(4);
+  });
+
+  test('con JS, una tarjeta filtra el explorador sin recargar y baja hasta él', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto('/proyectos/');
+    await page.waitForSelector('astro-island:not([ssr])', { state: 'attached' });
+    await page.evaluate(() => { (window as any).__sinRecarga = 1; });
+    await page.locator('a.tipo').nth(1).click();
+    await expect(page).toHaveURL(/\?tipo=ampliaciones$/);
+    await expect(page.locator('.explorador .tarjeta:visible')).toHaveCount(6);
+    await expect(page.locator('[data-dim="tipo"] button[data-valor="ampliaciones"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => (window as any).__sinRecarga)).toBe(1);
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('explorador')!.getBoundingClientRect().top))).toBeLessThan(200);
+  });
+
+  test('en inglés los enlaces usan los slugs EN', async ({ page }) => {
+    await page.goto('/en/projects/');
+    await expect(page.locator('a.tipo').nth(2)).toHaveAttribute('href', '/en/projects/?tipo=upgrades#explorador');
+    await expect(page.locator('a.industria').first()).toHaveAttribute('href', '/en/projects/?industria=mining#explorador');
+  });
+
+  test('ficha: horas hombre en los datos y el bloque de reto cuando existe', async ({ page }) => {
+    await page.goto('/proyectos/planta-columbus/');
+    await expect(page.locator('.rotulo')).toContainText('9.470.000');
+    await expect(page.locator('.reto-resultado dt')).toHaveText(['Reto']);
+    await page.goto('/proyectos/central-termonorte/');
+    await expect(page.locator('.reto-resultado')).toHaveCount(0);
   });
 });

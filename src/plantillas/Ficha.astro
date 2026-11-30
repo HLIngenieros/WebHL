@@ -42,6 +42,7 @@ const celdas = [
   { etiqueta: t(lang, 'ubicacion'), valor: lugarDe(p, lang) },
   { etiqueta: t(lang, 'periodo'), valor: anios },
   { etiqueta: t(lang, 'duracion'), valor: p.meses ? medida(p.meses, 'meses', lang) : undefined },
+  { etiqueta: t(lang, 'horasHombre'), valor: p.hh ? medida(p.hh, undefined, lang) : undefined },
   { etiqueta: t(lang, 'industria'), enlaces: [{ texto: nombreSector, href: filtrado({ industria: sector.slug[lang] }) }] },
   { etiqueta: t(lang, 'tipoProyecto'), enlaces: tipo ? [{ texto: bloque(tipo, lang).nombre, href: filtrado({ tipo: tipo.slug[lang] }) }] : undefined },
   { etiqueta: t(lang, 'capacidades'), enlaces: capacidades.length ? capacidades : undefined },
@@ -76,6 +77,12 @@ const letra = (i: number) => String(pasos.slice(0, i + 1).filter(Boolean).length
         <h2 class="sr-only" id={`${id}-datos`}>{t(lang, 'datosGenerales')}</h2>
         <Rotulo celdas={celdas} />
         <p class="descripcion">{tx.descripcion}</p>
+        {(tx.reto || tx.resultado) && (
+          <dl class="reto-resultado">
+            {tx.reto && <div><dt class="voz-datos">{t(lang, 'retoTit')}</dt><dd>{tx.reto}</dd></div>}
+            {tx.resultado && <div><dt class="voz-datos">{t(lang, 'resultado')}</dt><dd>{tx.resultado}</dd></div>}
+          </dl>
+        )}
       </section>
 
       {galeria.length > 0 && (
@@ -116,6 +123,14 @@ const letra = (i: number) => String(pasos.slice(0, i + 1).filter(Boolean).length
 </Base>
 
 <style>
+  /* Reto y resultado (ficha 3.12): dos columnas con una cota encima; el resultado lleva la marca naranja */
+  .reto-resultado { display: grid; gap: var(--s3); margin: 0; max-width: 1000px; }
+  .reto-resultado > div { padding-top: var(--s2); border-top: 1.5px solid var(--accent); }
+  .reto-resultado > div + div { border-top-color: var(--signal); }
+  .reto-resultado dt { color: var(--accent); }
+  .reto-resultado > div + div dt { color: var(--signal-ink); }
+  .reto-resultado dd { margin: var(--s1) 0 0; font-family: var(--f-titulo); font-weight: var(--fw-fina); font-size: var(--fs-lead); line-height: 1.5; }
+  @media (min-width: 760px) { .reto-resultado { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); } }
   .ficha { --pila: var(--s7); padding-block: var(--s5) var(--s7); }
   .migas { color: var(--muted); margin-bottom: var(--s4); }
   .migas a { color: var(--accent); }

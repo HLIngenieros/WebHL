@@ -356,7 +356,11 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     a `servicios`, sin páginas) y `tipos` (nueva · ampliación · repotenciación, con proyecto de ejemplo); cada ficha lleva `tipo`
     y `capacidades` (propuesta del 30-nov, por validar con Operaciones) y `resultado`; explorador con filtros `?industria=&tipo=
     &capacidad=&pais=`; "Otros sectores".
-  - **Siguiente paso:** aprobación de los bloques 2 y 3 rehechos en `design/maquetas/plan-v.html` (1A y 4A ya aprobadas, 30-nov); luego V2. Ojo: en Qué hacemos el tipo de proyecto pasa a tener la prevalencia (placas grandes) y Minería y Cemento quedan primero solo dentro de Industria. F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
+    **Maqueta aprobada (30-nov):** 1A tríptico, 2 tipo → industria → procura, 3 ruta crítica dinámica, 4A clientes en columnas.
+    **V2 cerrado (30-nov):** Qué hacemos según la maqueta (tipos en grande con `DibujoTipo`, industrias compactas, procura + 4
+    disciplinas, explorador con filtros tipo · industria · capacidad); **el tipo de proyecto tiene ahora la prevalencia** (placas
+    grandes) y Minería y Cemento van primero solo dentro de Industria. Ficha con horas hombre y Reto · Resultado (bloqueante si falta).
+  - **Siguiente paso:** V3 · Inicio (hero con subtítulo y 2 botones, cifras 1.5, tríptico de tipos 1A, clientes por industria). F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
     en el hosting al desplegar en F6 (decisión 13-nov; vigilar el orden entre `mod_rewrite` y `mod_alias`: `http://www…` a
     una URL vieja debe llegar a `https://hlingenieros.com/<destino>` en un salto, o máximo dos). El proveedor de producción (`anthropic` con clave,

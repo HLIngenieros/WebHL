@@ -166,6 +166,7 @@ export function auditar(datos: Datos, opciones: { modo: 'desarrollo' | 'lanzamie
     if (!p.ciudad) add('proyectos', id, 'ciudad', 'insumo');
     if (!p.inicio || !p.fin) add('proyectos', id, 'años', 'insumo');
     if (!p.tipo) add('proyectos', id, 'tipo', 'insumo', true, 'construcción nueva, ampliación o repotenciación');
+    if (!p.es.reto || !p.es.resultado) add('proyectos', id, 'reto y resultado', 'insumo', true, 'ficha 3.12: 60-100 palabras (Comercial)');
     if (!p.cifras.length) add('proyectos', id, 'cifra', 'insumo', true, 'cifra destacada de la tarjeta');
     if (!p.fotos.length) add('proyectos', id, 'fotos', 'aviso', false, 'se muestra una ilustración de línea');
     if (!p.cantidades.length) add('proyectos', id, 'cantidades', 'aviso', false, 'sin cantidades de obra');

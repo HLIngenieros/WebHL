@@ -2,6 +2,7 @@
 orden: 1
 principal: true
 slug: { es: mineria, en: mining }
+foto: ../../assets/proyectos/puerto-bolivar/4.jpg
 es:
   nombre: Minería
   resumen: "Plantas de proceso, molienda, manejo de materiales y obras portuarias donde cada día de retraso cuesta producción. Integramos obra civil, montaje mecánico, eléctrico e instrumentación para entregar plantas listas para operar, como Buriticá (dos molinos de 550 t y 2.400 instrumentos) o las Marine Works de Cerrejón."
