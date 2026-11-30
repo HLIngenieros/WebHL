@@ -7,7 +7,7 @@
 
    Breakpoints (no pueden ser variables en @media; usar estos valores):
      520px móvil · 640px móvil grande · 760px tableta · 900px tableta grande · 960px escritorio corto
-     · 1100px menú completo · 1600px y 2200px pantallas grandes
+     · 1200px menú completo y barra superior (plan V) · 1600px y 2200px pantallas grandes
    ========================================================================== */
 
 :root {
@@ -116,6 +116,7 @@
   --gutter: clamp(20px, 4vw, 32px);
   --cols: 12;
   --bar-h: 80px;
+  --top-h: 0px;            /* barra superior (plan V): solo desde 1200 px; al bajar se esconde y queda --bar-h */
   --grid-cell: 48px;       /* retícula de las bandas oscuras; 24px en piezas pequeñas */
   --measure: 70ch;         /* ancho máximo de párrafo */
 
@@ -144,6 +145,8 @@
   --t-contador: 1.6s;
   --t-escalon: .1s;        /* escalonado por elemento, máx. 6 */
 }
+
+@media (min-width: 1200px) { :root { --top-h: 36px; } }
 
 /* ---- Pantallas grandes: más ancho útil y tipografía de display que sigue creciendo ---- */
 @media (min-width: 1600px) {

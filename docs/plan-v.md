@@ -48,11 +48,11 @@ Calendario del charter v3 (referencia, no lo controla este plan): fichas validad
 
 | Fase | Tarea | Detalle | Estado |
 |---|---|---|---|
-| **V0 · Base** | V0.1 Rutas y menú | `rutas.ts`: clave `red` (`/red/`, `/en/network/`); `MENU` = nosotros · proyectos · hse · red · contacto; etiquetas de la opción A en `ui.ts` (ES/EN); fuera `servicios` y `noticias` del menú | pendiente |
-| | V0.2 Barra superior | Franja sobre la cabecera con 3 enlaces, teléfono (de `sitio.yaml`) e idioma; en móvil, dentro del `popover` | pendiente |
-| | V0.3 Pie | Columna "Con HL" con los 7 enlaces (vuelve Acreedores); quitar el texto discreto de Documentos | pendiente |
-| | V0.4 Redirecciones | `inventario.csv` y `servidor.mjs`: `/servicios/*` → `/proyectos/#capacidades`; revisar destinos que apuntaban a servicios o a Noticias | pendiente |
-| | V0.5 Pendientes | Bloqueante "Textos v8 por decidir" (bandera en `sitio.yaml`) y lista de fichas en `/pendientes/` | pendiente |
+| **V0 · Base** | V0.1 Rutas y menú | `rutas.ts`: clave `red` (`/red/`, `/en/network/`); `MENU` = nosotros · proyectos · hse · red · contacto; etiquetas de la opción A en `ui.ts` (ES/EN); fuera `servicios` y `noticias` del menú | **hecho** (30-nov): Inicio entra al menú; `seccionDe` marca Noticias como Con quién y Servicios como Qué hacemos; `losProyectos` para la leyenda del mapa; esqueleto de `/red` (encabezado 5.1 + 3 noticias) |
+| | V0.2 Barra superior | Franja sobre la cabecera con 3 enlaces, teléfono (de `sitio.yaml`) e idioma; en móvil, dentro del `popover` | **hecho**: dentro de la cabecera, sticky con `top: -var(--top-h)` (se va al bajar; en el inicio sube con `transform`). El corte del menú completo pasa de **1100 a 1200 px** (las etiquetas nuevas no cabían) |
+| | V0.3 Pie | Columna "Con HL" con los 7 enlaces (vuelve Acreedores); quitar el texto discreto de Documentos | **hecho**: columnas Navegación y Con HL; vuelven las pestañas Acreedores · Documentos públicos (se revierte A7) |
+| | V0.4 Redirecciones | `inventario.csv` y `servidor.mjs`: `/servicios/*` → `/proyectos/#capacidades`; revisar destinos que apuntaban a servicios o a Noticias | **hecho**: 18 destinos; los de una especialidad van a `/proyectos/?capacidad=<slug>` (el explorador lo leerá en V1.5) |
+| | V0.5 Pendientes | Bloqueante "Textos v8 por decidir" (bandera en `sitio.yaml`) y lista de fichas en `/pendientes/` | **hecho**: `textos: provisional` en `sitio.yaml` bloquea el lanzamiento hasta `aprobados` |
 | **V1 · Datos** | V1.1 Tipo de proyecto | Campo `tipo: nueva · ampliacion · repotenciacion` en las 22 fichas (propuesta de Claude, marcada por validar con Operaciones) | pendiente |
 | | V1.2 Capacidades | Colección `servicios` → `capacidades` (5: procura, obras-civiles, montaje-mecanico, montaje-electrico, instrumentacion) con texto, normas y orden; fichas con `capacidades: [...]` en lugar de `servicios`; instrumentación asignada donde aplique (por validar) | pendiente |
 | | V1.3 Industrias | `sectores` se rotula "Industria" (minería · cemento · otros), con texto de retos (fichas 3.2-3.4) | pendiente |

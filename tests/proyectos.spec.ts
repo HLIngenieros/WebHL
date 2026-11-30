@@ -93,8 +93,8 @@ test.describe('identidad por sección', () => {
     const seccion = async (url: string) => { await page.goto(url); return page.locator('#nav-principal a[aria-current]').getAttribute('data-seccion'); };
     expect(await seccion('/proyectos/')).toBe('proyectos');
     expect(await seccion('/proyectos/planta-columbus/')).toBe('proyectos');
-    expect(await seccion('/en/services/')).toBe('servicios');
-    expect(await seccion('/servicios/obras-civiles/')).toBe('servicios');
+    expect(await seccion('/en/services/')).toBe('proyectos'); // Servicios pasa a Qué hacemos (plan V)
+    expect(await seccion('/servicios/obras-civiles/')).toBe('proyectos');
   });
 
   for (const tema of ['light', 'dark'] as const) {

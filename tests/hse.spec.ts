@@ -116,10 +116,10 @@ test.describe('página Gestión integral', () => {
 });
 
 test.describe('acreedores y legales', () => {
-  test('acreedores: fuera del pie; se llega desde un texto discreto en Documentos públicos', async ({ page }) => {
+  test('acreedores: en el pie y como pestaña de Documentos públicos (flujograma v8)', async ({ page }) => {
     await page.goto('/documentos/');
-    await expect(page.locator('footer a[href="/acreedores/"]')).toHaveCount(0);
-    await page.locator('.nota-acreedores a').click();
+    await expect(page.locator('footer a[href="/acreedores/"]')).toHaveCount(1);
+    await page.locator('.pst-pub a[href="/acreedores/"]').click();
     await expect(page).toHaveURL(/\/acreedores\/$/);
   });
 
@@ -158,7 +158,7 @@ test.describe('noticias (acta: adjudicaciones, iniciativas y eventos)', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const r = await page.goto('/noticias/');
     expect(r?.status()).toBe(200);
-    await expect(page.locator('#nav-principal a[href="/noticias/"]')).toHaveCount(1);
+    await expect(page.locator('#nav-principal a[href="/red/"]')).toHaveCount(1); // Noticias vive en Con quién lo hacemos
     const tarjetas = page.locator('.noti:not([hidden])');
     const total = await tarjetas.count();
     expect(total).toBeGreaterThanOrEqual(3);

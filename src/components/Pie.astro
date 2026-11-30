@@ -1,9 +1,9 @@
 ---
-// Pie (acta GHL-WEB-001 y guía §7): oficina principal y teléfono, enlaces complementarios, sellos ISO y redes.
-// Nada más. Azul 950 en los dos temas. Los sellos son texto hasta tener las imágenes oficiales del ente
+// Pie (flujograma v8, lámina 61 y fichas G.3-G.6): oficina principal, navegación (6 pestañas), "Con HL" (7 enlaces
+// complementarios), sellos ISO y redes. Nada más. Azul 950 en los dos temas. Los sellos son texto hasta tener las imágenes oficiales del ente
 // certificador (pendiente).
 import Marca from './Marca.astro';
-import { PIE, ruta, type Lang } from '../i18n/rutas';
+import { MENU, PIE, ruta, type Lang } from '../i18n/rutas';
 import { t, PAISES } from '../i18n/ui';
 import { cargar } from '../lib/datos';
 
@@ -16,7 +16,7 @@ const sede = datos.sedes.find((s) => s.id === 'bogota')?.data;
 const lugar = sede ? [sede.ciudad, PAISES[sede.pais]?.[lang]].filter(Boolean).join(', ') : '';
 const telefono = sede?.telefono ?? '';
 const iso = datos.certificaciones.filter((c) => c.id.startsWith('iso')).sort((a, b) => parseInt(a.id.slice(4)) - parseInt(b.id.slice(4))).map((c) => c.data.norma[lang] ?? c.data.norma.es);
-const ETIQUETA = { terminos: 'pieTerminos', datos: 'pieDatos', vacantes: 'pieVacantes', documentos: 'pieDocumentos' } as const;
+const ETIQUETA: Partial<Record<string, Parameters<typeof t>[1]>> = { terminos: 'pieTerminos', datos: 'pieDatos', vacantes: 'pieVacantes', documentos: 'pieDocumentos' };
 ---
 <footer class="pie">
   <div class="wrap pie-in">
@@ -28,9 +28,13 @@ const ETIQUETA = { terminos: 'pieTerminos', datos: 'pieDatos', vacantes: 'pieVac
         <a href={`tel:${telefono.replace(/[^\d+]/g, '')}`}>{telefono}</a>
       </address>
     </div>
+    <nav aria-label={t(lang, 'navegacion')}>
+      <h2 class="tit voz-datos">{t(lang, 'navegacion')}</h2>
+      <ul>{MENU.map((k) => <li><a href={ruta(k, lang)}>{t(lang, k)}</a></li>)}</ul>
+    </nav>
     <nav aria-label={t(lang, 'enlaces')}>
       <h2 class="tit voz-datos">{t(lang, 'enlaces')}</h2>
-      <ul id="enlaces-pie">{PIE.map((k) => <li><a href={ruta(k, lang)}>{t(lang, ETIQUETA[k as keyof typeof ETIQUETA])}</a></li>)}</ul>
+      <ul id="enlaces-pie">{PIE.map((k) => <li><a href={ruta(k, lang)}>{t(lang, ETIQUETA[k] ?? k)}</a></li>)}</ul>
     </nav>
     <div>
       {iso.length > 0 && <>
@@ -51,7 +55,7 @@ const ETIQUETA = { terminos: 'pieTerminos', datos: 'pieDatos', vacantes: 'pieVac
   .pie { background: var(--azul-950); color: var(--noche-tenue); font-size: var(--fs-sm); }
   .pie-in { display: grid; gap: var(--s5); padding-block: var(--s6) var(--s5); }
   @media (min-width: 640px) { .pie-in { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 900px) { .pie-in { grid-template-columns: 1.4fr 1.2fr 1fr; } }
+  @media (min-width: 1000px) { .pie-in { grid-template-columns: 1.4fr 1fr 1.2fr 1fr; } }
   .pie-marca { display: inline-flex; color: var(--hl-blanco); text-decoration: none; }
   .tit { margin: 0 0 var(--s3); color: var(--hl-trazo); }
   .pie-marca + .tit { margin-top: var(--s5); }

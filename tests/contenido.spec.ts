@@ -234,7 +234,7 @@ test.describe('contenido migrado', () => {
     await expect(conteo(page, 'historia')).toHaveText('5');
     await expect(conteo(page, 'testimonios')).toHaveText('4');
     await expect(conteo(page, 'sitio')).toHaveText('1');
-    await expect(conteo(page, 'paginas')).toHaveText('10'); // 5 ES + 5 EN (F5)
+    await expect(conteo(page, 'paginas')).toHaveText('12'); // 6 ES + 6 EN (Con quién lo hacemos, plan V)
     await expect(page.locator('tr[data-coleccion="testimonios"] li[data-campo="autorizado"]')).toHaveCount(0); // R-7
     await expect(page.locator('tr[data-coleccion="paginas"] li[data-campo="revisión jurídica"]')).toHaveCount(6); // 3 legales en ES y EN
   });

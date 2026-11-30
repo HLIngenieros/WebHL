@@ -37,7 +37,7 @@ test('las 4 pestañas del acta llevan a su URL con su formulario abierto y sin s
   await pestanas.nth(2).click();
   await expect(page).toHaveURL(/\/buzon-etico\/$/);
   await expect(page).toHaveTitle(/Buzón ético/);
-  await expect(page.locator('#nav-principal a[aria-current=page]')).toHaveText('Contacto');
+  await expect(page.locator('#nav-principal a[aria-current=page]')).toHaveText('Contáctanos');
   await expect(page.locator('.fm-cod')).toHaveText('F-03');
   await expect(page.locator('#fm-adjunto')).toHaveAttribute('accept', /pdf/);
 });

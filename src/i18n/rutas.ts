@@ -7,10 +7,11 @@ export const RUTAS = {
   proyectos: { es: '/proyectos/', en: '/en/projects/' },
   servicios: { es: '/servicios/', en: '/en/services/' },
   hse: { es: '/gestion-integral/', en: '/en/integrated-management/' },
+  red: { es: '/red/', en: '/en/network/' },
   noticias: { es: '/noticias/', en: '/en/news/' },
   contacto: { es: '/contacto/', en: '/en/contact/' },
   trabaje: { es: '/trabaje-con-nosotros/', en: '/en/careers/' },
-vacantes: { es: '/vacantes/', en: '/en/jobs/' },
+  vacantes: { es: '/vacantes/', en: '/en/jobs/' },
   proveedores: { es: '/proveedores/', en: '/en/suppliers/' },
   buzon: { es: '/buzon-etico/', en: '/en/ethics-line/' },
   acreedores: { es: '/acreedores/', en: '/en/creditors/' },
@@ -21,11 +22,13 @@ vacantes: { es: '/vacantes/', en: '/en/jobs/' },
 
 export type ClaveRuta = keyof typeof RUTAS;
 
-/** Menú de 6 pestañas (acta GHL-WEB-001, guía §7). La clave `hse` es Gestión integral (R5). */
-export const MENU: ClaveRuta[] = ['nosotros', 'proyectos', 'servicios', 'hse', 'noticias', 'contacto'];
-/** Enlaces complementarios del pie (acta). */
-// Acreedores salió del pie (13-nov): se llega desde Documentos públicos.
-export const PIE: ClaveRuta[] = ['terminos', 'datos', 'vacantes', 'documentos'];
+/** Menú del flujograma v8 (plan V, V-1): las claves son estables y las etiquetas viven solo en ui.ts.
+ *  `proyectos` = Qué hacemos, `hse` = Cómo lo hacemos, `red` = Con quién lo hacemos. */
+export const MENU: ClaveRuta[] = ['inicio', 'nosotros', 'proyectos', 'hse', 'red', 'contacto'];
+/** Barra superior (flujograma, ficha G.1): Únete · Proveedores · Buzón ético (más teléfono e idioma). */
+export const SUPERIOR: ClaveRuta[] = ['vacantes', 'proveedores', 'buzon'];
+/** Enlaces "Con HL" del pie (ficha G.6), en su orden. */
+export const PIE: ClaveRuta[] = ['vacantes', 'proveedores', 'buzon', 'acreedores', 'documentos', 'datos', 'terminos'];
 
 export const ruta = (clave: ClaveRuta, lang: Lang): string => RUTAS[clave][lang];
 
@@ -53,6 +56,10 @@ export function seccionDe(pathname: string): ClaveRuta | undefined {
   const k = (Object.keys(RUTAS) as ClaveRuta[])
     .filter((k) => k !== 'inicio')
     .find((k) => pathname.startsWith(RUTAS[k][lang]));
-  // Proveedores, Buzón ético y Trabaje con nosotros son pestañas de Contacto (R-9).
-  return k === 'proveedores' || k === 'buzon' || k === 'trabaje' ? 'contacto' : k;
+  // Proveedores, Buzón ético y Trabaje con nosotros son pestañas de Contacto (R-9); Noticias es parte de Con quién
+  // lo hacemos y Servicios, de Qué hacemos (plan V).
+  if (k === 'proveedores' || k === 'buzon' || k === 'trabaje') return 'contacto';
+  if (k === 'noticias') return 'red';
+  if (k === 'servicios') return 'proyectos';
+  return k;
 }

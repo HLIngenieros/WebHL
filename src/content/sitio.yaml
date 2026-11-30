@@ -8,6 +8,9 @@
   # Países con obra: los nombra el texto "Ejecutamos los proyectos de forma diferente" del inicio actual
   # (contenido/institucional.md §1). Las fichas solo registran CO, EC, GT y PA.
   paises: [CO, PA, CR, DO, GT, BO, EC]
+  # Textos del flujograma v8 (plan V, V-2): opción A de cada ficha hasta que el comité llene la hoja de decisión
+  # (fichas validadas del 4-dic-2026 al 5-feb-2027). Pasar a `aprobados` cuando estén confirmados y traducidos.
+  textos: provisional
   # Video del Home (pendiente): archivos en public/video/.
   # video: { mp4: /video/inicio.mp4, webm: /video/inicio.webm }
   # Empresas del grupo (D1: falta decidir cuáles se muestran). Ninguna se publica hasta `aprobada: true`.

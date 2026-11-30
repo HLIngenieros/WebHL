@@ -349,7 +349,10 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     Contáctanos; barra superior nueva. Decisiones V-1 a V-8: rutas estables (etiquetas solo en `ui.ts`), textos de la opción A
     como provisionales hasta la hoja de decisión, sin páginas de servicio (301 a `/proyectos/#capacidades`), vuelven
     testimonios, empresas del grupo y Acreedores en el pie, sale Visión, D2 en revisión. Lanzamiento previsto 1-mar-2027.
-  - **Siguiente paso:** V0 del Plan V. F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
+    **V0 cerrado (30-nov):** menú con Inicio y etiquetas de la opción A, barra superior (accesos, teléfono, ES/EN) que se va
+    con el scroll, **menú completo desde 1200 px** (antes 1100), pie con Navegación y "Con HL" (7), pestañas Acreedores ·
+    Documentos de vuelta, esqueleto de `/red`, 301 de servicios al explorador (`?capacidad=`), bloqueante `textos: provisional`.
+  - **Siguiente paso:** V1 del Plan V (datos). F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
     en el hosting al desplegar en F6 (decisión 13-nov; vigilar el orden entre `mod_rewrite` y `mod_alias`: `http://www…` a
     una URL vieja debe llegar a `https://hlingenieros.com/<destino>` en un salto, o máximo dos). El proveedor de producción (`anthropic` con clave,

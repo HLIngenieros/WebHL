@@ -83,12 +83,12 @@ const { l1, l2, l3, cierre } = partirLema(lema);
   .hero.con-video :global(.hero-video) { opacity: 1; }
   .hero.pausado :global(.hero-poster) { animation-play-state: paused; }
   /* Umbral de la barra: deja de ser transparente cuando se baja 40 px (Barra.astro lo observa). */
-  .hero-umbral { position: absolute; left: 0; top: calc(var(--bar-h) + 40px); width: 1px; height: 1px; }
+  .hero-umbral { position: absolute; left: 0; top: calc(var(--top-h) + var(--bar-h) + 40px); width: 1px; height: 1px; }
   .hero-velo { position: absolute; inset: 0; z-index: -1; background: var(--velo-video); }
 
   .hero-txt {
     width: 100%; max-width: var(--wrap); margin-inline: auto; box-sizing: border-box;
-    padding: calc(var(--bar-h) + var(--s6)) var(--gutter) var(--s7);
+    padding: calc(var(--top-h) + var(--bar-h) + var(--s6)) var(--gutter) var(--s7);
   }
   .lema { margin: 0; max-width: 18ch; font: var(--fw-negra) var(--fs-lema) / 1.02 var(--f-titulo); letter-spacing: -.02em; }
   .lema .l { display: block; overflow: hidden; padding-bottom: .06em; }

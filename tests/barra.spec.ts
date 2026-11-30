@@ -31,11 +31,11 @@ for (const width of [1024, 390]) {
 test('el selector de idioma lleva al par de la página', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 800 });
   await page.goto('/nosotros/');
-  const enlace = page.locator('.herramientas a[hreflang=en]');
+  const enlace = page.locator('.superior a[hreflang=en]');
   await expect(enlace).toHaveAttribute('href', '/en/about/');
   await enlace.click();
   await expect(page).toHaveURL(/\/en\/about\/$/);
-  await expect(page.locator('.herramientas a[hreflang=es]')).toHaveAttribute('href', '/nosotros/');
+  await expect(page.locator('.superior a[hreflang=es]')).toHaveAttribute('href', '/nosotros/');
 });
 
 test('la sección activa se marca con aria-current en ambos idiomas', async ({ page }) => {
@@ -45,7 +45,10 @@ test('la sección activa se marca con aria-current en ambos idiomas', async ({ p
   await page.goto('/en/about/');
   await expect(page.locator('#nav-principal a[aria-current=page]')).toHaveAttribute('href', '/en/about/');
   await page.goto('/');
-  await expect(page.locator('#nav-principal a[aria-current]')).toHaveCount(0);
+  await expect(page.locator('#nav-principal a[aria-current=page]')).toHaveAttribute('href', '/');
+  // Noticias pertenece a Con quién lo hacemos (plan V).
+  await page.goto('/noticias/');
+  await expect(page.locator('#nav-principal a[aria-current=page]')).toHaveAttribute('href', '/red/');
 });
 
 test('con zoom del 200 % a 1366 px (683 px útiles) se usa el menú móvil', async ({ page }) => {

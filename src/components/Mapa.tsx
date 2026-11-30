@@ -304,7 +304,7 @@ export default function Mapa({ lang, paises, obras, sedes, visibles, activo, alE
         )}
       </div>
       <figcaption className="mapa-leyenda voz-datos">
-        <span className="ley-punto">{t(lang, 'proyectos')}</span>
+        <span className="ley-punto">{t(lang, 'losProyectos')}</span>
         {interactivo && <span className="ley-grupo">{t(lang, 'grupoLeyenda')}</span>}
         <span className="ley-sede">{t(lang, 'sedes')}</span>
         {sinUbicacion > 0 && <span className="ley-sin">{t(lang, 'sinUbicacion').replace('{n}', String(sinUbicacion))}</span>}

@@ -133,6 +133,8 @@ const sitio = defineCollection({
     paises: z.array(z.string().length(2)).min(1),
     // Video del Home (guía v2.0 §9): rutas bajo public/. Sin video, el hero muestra el póster provisional.
     video: z.object({ mp4: z.string(), webm: z.string().optional() }).optional(),
+    // Textos del flujograma v8 (plan V, V-2): `provisional` mientras rige la opción A; `aprobados` tras la hoja de decisión.
+    textos: z.enum(['provisional', 'aprobados']).default('provisional'),
     redes: z.array(z.object({ red: z.string(), url: z.url() })),
     asociadas: z.array(z.object({ nombre: z.string(), logo: image().optional(), area: texto.optional(), descripcion: texto.optional(), aprobada: z.boolean() })).optional(),
     clientes: z.array(z.object({ nombre: z.string().optional(), logo: image() })).default([]),
@@ -151,7 +153,7 @@ const sitio = defineCollection({
 const paginas = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/paginas', generateId: porArchivo }),
   schema: ({ image }) => z.object({
-    pagina: z.enum(['nosotros', 'hse', 'datos', 'terminos', 'acreedores']),
+    pagina: z.enum(['nosotros', 'hse', 'red', 'datos', 'terminos', 'acreedores']),
     lang: z.enum(['es', 'en']),
     titulo: z.string(),
     descripcion: z.string(),

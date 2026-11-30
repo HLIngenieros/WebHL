@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { PIE, ruta } from '../src/i18n/rutas';
+import { MENU, PIE, ruta } from '../src/i18n/rutas';
 
 // Pie del acta: oficina principal y teléfono, enlaces complementarios, sellos ISO y redes. Nada más.
 for (const lang of ['es', 'en'] as const) {
@@ -11,7 +11,7 @@ for (const lang of ['es', 'en'] as const) {
     await expect(pie.locator('a[href^="tel:"]')).toHaveCount(1);
     await expect(pie.locator('.sellos li')).toHaveCount(3);
     await expect(pie.locator('a[href*="linkedin"]')).toHaveCount(1);
-    await expect(pie.locator('a')).toHaveCount(PIE.length + 3); // + marca, teléfono y LinkedIn
+    await expect(pie.locator('a')).toHaveCount(MENU.length + PIE.length + 3); // navegación, Con HL, marca, teléfono y LinkedIn
   });
 }
 

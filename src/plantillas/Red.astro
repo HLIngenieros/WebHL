@@ -1,0 +1,72 @@
+---
+// Con quién lo hacemos (flujograma v8, lámina 47; plan V0.1): por ahora encabezado (ficha 5.1) y Noticias como
+// sección con las 3 más recientes. Clientes, empresas del grupo, aliados y nuestra gente llegan en V6.
+import Base from '../layouts/Base.astro';
+import Pod from '../components/Pod.astro';
+import TarjetaNoticia from '../components/noticias/TarjetaNoticia.astro';
+import { cargar } from '../lib/datos';
+import { noticiasDe } from '../lib/noticias';
+import { RUTAS, ruta, type Lang } from '../i18n/rutas';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang; alterno: string }
+const { lang, alterno } = Astro.props;
+const { datos } = await cargar();
+const pagina = (datos.paginas.find((p) => p.data.pagina === 'red' && p.data.lang === lang)
+  ?? datos.paginas.find((p) => p.data.pagina === 'red' && p.data.lang === 'es'))!.data;
+const [t1, ...t2] = pagina.titulo.split(' ');
+const lista = noticiasDe(datos.noticias, lang);
+const recientes = lista.slice(0, 3).map((x, i) => ({
+  codigo: `N-${String(lista.length - i).padStart(2, '0')}`, url: `${RUTAS.noticias[lang]}${x.data.slug}/`, titulo: x.data.titulo,
+  resumen: x.data.resumen, fecha: x.data.fecha, tipo: x.data.tipo, foto: x.data.foto, etiqueta: x.data.etiqueta, muestra: x.data.muestra,
+}));
+const T = {
+  es: { noticias: 'Lo que pasa en obra', todas: 'Ver todas las noticias' },
+  en: { noticias: "What's happening on site", todas: 'See all news' },
+}[lang];
+---
+<Base titulo={t(lang, 'red')} descripcion={pagina.descripcion} lang={lang} alterno={alterno}>
+  <section class="wrap red">
+    <header class="cab">
+      <div>
+        <Pod forma="rotulo" codigo="L-05" nombre={t(lang, 'red')} />
+        <h1><span class="l"><span>{t1}</span></span> <span class="l"><span>{t2.join(' ')}</span></span></h1>
+      </div>
+      <p class="lead aparece" style="--i:2">{pagina.descripcion}</p>
+    </header>
+
+    {recientes.length > 0 && (
+      <section class="bloque" aria-labelledby="red-noticias">
+        <div class="bloque-cab">
+          <h2 id="red-noticias" class="h2-barra">{T.noticias}</h2>
+          <a class="todas" href={ruta('noticias', lang)}>{T.todas} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="rejilla revela">
+          {recientes.map((x, i) => <TarjetaNoticia lang={lang} {...x} i={i} />)}
+        </div>
+      </section>
+    )}
+  </section>
+</Base>
+
+<style>
+  .red { padding-block: var(--s5) var(--s7); }
+  .cab { display: grid; gap: var(--s4); align-items: end; margin-bottom: var(--s6); }
+  h1 { margin: var(--s3) 0 0; font-size: var(--fs-h1); line-height: var(--lh-display); }
+  h1 .l { display: block; overflow: hidden; padding-bottom: .06em; }
+  h1 .l > span { display: block; animation: linea var(--t-izaje) var(--ease-izaje) both; }
+  h1 .l + .l > span { font-weight: var(--fw-fina); color: var(--accent); animation-delay: 120ms; }
+  @keyframes linea { from { transform: translateY(105%); } }
+  .lead { margin: 0; color: var(--muted); }
+  .bloque-cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
+  .bloque-cab h2 { margin: 0; }
+  .todas { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; color: var(--accent); font-family: var(--f-titulo); font-weight: var(--fw-fina); text-decoration: none; }
+  .todas:hover span { transform: translateX(3px); }
+  .todas span { transition: transform var(--t-rapido) var(--ease-izaje); }
+  .rejilla { display: grid; gap: var(--s3); }
+  @media (min-width: 900px) {
+    .cab { grid-template-columns: 7fr 5fr; gap: var(--s5); }
+    .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { h1 .l > span { animation: none; } .todas span { transition: none; } }
+</style>

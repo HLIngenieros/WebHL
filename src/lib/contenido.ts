@@ -37,7 +37,7 @@ interface Sede { nombre: Texto; buzon?: string; confirmar?: string[] }
 interface Certificacion { norma: Texto; vence?: Date; pdf?: string; confirmar?: string[] }
 interface Hito extends ConIdiomas { anio?: number; foto?: unknown }
 interface Testimonio { autorizado: boolean; cargo: Texto; cita: Texto }
-interface Sitio { paises?: string[]; asociadas?: { nombre?: string; aprobada?: boolean }[]; clientes?: { nombre?: string }[]; video?: object; confirmar?: string[] }
+interface Sitio { paises?: string[]; asociadas?: { nombre?: string; aprobada?: boolean }[]; clientes?: { nombre?: string }[]; video?: object; textos?: 'provisional' | 'aprobados'; confirmar?: string[] }
 interface Pagina { pagina: string; lang: Lang; revisionJuridica?: boolean; confirmar?: string[] }
 interface Noticia { lang: Lang; muestra?: boolean }
 
@@ -190,10 +190,11 @@ export function auditar(datos: Datos, opciones: { modo: 'desarrollo' | 'lanzamie
   // La década es el dato real de cada hito (guía §12.3); lo que falta son las fotos en alta resolución.
   if (datos.historia?.length) add('historia', 'todas', 'fotos', 'aviso', false, 'fotos de archivo en alta resolución (las actuales son copias web de 2020) y una foto actual para "Hoy"');
   ingles('historia', datos.historia);
-  // Testimonios y empresas asociadas no se publican (Plan R, R-7): sus datos quedan en el repo sin pendientes.
+  // Testimonios y empresas del grupo vuelven en Con quién lo hacemos (plan V, V-4); sus pendientes llegan con V6.
   for (const { id, data } of datos.sitio ?? []) {
     const sinNombre = data.clientes?.filter((c) => !c.nombre).length;
     if (sinNombre) add('sitio', id, 'clientes', 'insumo', true, `${sinNombre} logos sin nombre`);
+    if (data.textos !== 'aprobados') add('sitio', id, 'textos', 'confirmar', true, 'textos del flujograma v8 con la opción A provisional: elegir cada ficha en la hoja de decisión (y su traducción final)');
     if (!data.video) add('sitio', id, 'video', 'insumo', true, 'video de obra para el Home (20-30 s, MP4 + WebM, ≤ 6 MB) y su póster; hoy, póster provisional de Columbus');
     dudas('sitio', id, data.confirmar);
   }

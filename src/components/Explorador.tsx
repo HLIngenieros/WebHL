@@ -234,7 +234,7 @@ export default function Explorador({ lang, tarjetas, opciones, mapa, ruta }: Pro
               <button type="button" className="ver-n" onClick={() => cambiar({})}>{t(lang, 'quitarFiltros')}</button>
             </div>
           )}
-          <h2 className="sr-only">{t(lang, 'proyectos')}</h2>
+          <h2 className="sr-only">{t(lang, 'losProyectos')}</h2>
           <div className="tarjetas-cont lista-explorador" ref={lista}
             onFocusIn={anticipar}
             onMouseOver={(e) => { anticipar(e); const id = (e.target as Element).closest<HTMLElement>('.tarjeta')?.dataset.id ?? null; if (id !== resaltado) setResaltado(id); }}

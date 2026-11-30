@@ -1,20 +1,35 @@
 ---
-// Cabecera (guía §7, maqueta design/maquetas/rediseno.html): logo, menú de 6 pestañas, ES/EN y tema, en azul
-// noche en los dos temas. Sobre el hero del inicio es transparente hasta que se baja. La pestaña activa y el
-// hover se marcan con una línea naranja de 2 px que se mide de izquierda a derecha. Bajo 1100 px, botón "Menú"
+// Cabecera (guía §7, maqueta design/maquetas/rediseno.html; flujograma v8, plan V0.2): barra superior (Únete ·
+// Proveedores · Buzón ético · teléfono · ES/EN) y debajo logo, menú de 6 pestañas y tema, en azul noche en los dos
+// temas. La barra superior se va con el scroll (sticky con top negativo) y solo existe desde 1200 px (--top-h). Sobre el hero del inicio es transparente hasta que se baja. La pestaña activa y el
+// hover se marcan con una línea naranja de 2 px que se mide de izquierda a derecha. Bajo 1200 px, botón "Menú"
 // que abre un panel nativo (popover: funciona sin JavaScript) con barrido.
-import { MENU, ruta, par, seccionDe, type Lang } from '../i18n/rutas';
+import { MENU, SUPERIOR, ruta, par, seccionDe, type Lang } from '../i18n/rutas';
 import { t } from '../i18n/ui';
+import { cargar } from '../lib/datos';
 import Marca from './Marca.astro';
 
 interface Props { lang: Lang; alterno?: string; inmersa?: boolean }
 const { lang, alterno, inmersa = false } = Astro.props;
 const otro: Lang = lang === 'es' ? 'en' : 'es';
 const hrefOtro = alterno ?? par(Astro.url.pathname);
-const activa = seccionDe(Astro.url.pathname);
+const activa = seccionDe(Astro.url.pathname) ?? (Astro.url.pathname === ruta('inicio', lang) ? 'inicio' : undefined);
+const { datos } = await cargar();
+const telefono = datos.sedes.find((s) => s.id === 'bogota')?.data.telefono ?? '';
+const tel = `tel:${telefono.replace(/[^\d+]/g, '')}`;
 const actual = (k: string) => (k === activa ? 'page' : undefined);
 ---
 <header class:list={['barra', { inmersa }]} data-inmersa={inmersa ? '' : undefined} transition:name="barra" transition:animate="none">
+  <div class="superior">
+    <div class="superior-in">
+      <nav aria-label={t(lang, 'superior')}>
+        <ul>{SUPERIOR.map((k) => <li><a href={ruta(k, lang)} aria-current={Astro.url.pathname === ruta(k, lang) ? 'page' : undefined}>{t(lang, k)}</a></li>)}</ul>
+      </nav>
+      <a class="tel" href={tel}><span class="sr-only">{t(lang, 'telefono')}: </span>{telefono}</a>
+      <span class="idioma"><b aria-hidden="true">{lang.toUpperCase()}</b><span aria-hidden="true"> · </span><a href={hrefOtro} hreflang={otro} lang={otro}>{otro.toUpperCase()}<span class="sr-only"> · {t(lang, 'idioma')}</span></a></span>
+    </div>
+  </div>
+
   <div class="barra-in">
     <a class="logo" href={ruta('inicio', lang)} aria-label="Grupo HL, inicio">
       <Marca tono="blanco" />
@@ -27,7 +42,6 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
     </nav>
 
     <div class="herramientas">
-      <span class="idioma"><b aria-hidden="true">{lang.toUpperCase()}</b><span aria-hidden="true"> · </span><a href={hrefOtro} hreflang={otro} lang={otro}>{otro.toUpperCase()}<span class="sr-only"> · {t(lang, 'idioma')}</span></a></span>
       <button id="boton-tema" class="tema" type="button" aria-label={t(lang, 'tema')}>
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" /></svg>
       </button>
@@ -47,6 +61,10 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
         ))}
       </ul>
     </nav>
+    <ul class="menu-sec" aria-label={t(lang, 'superior')}>
+      {SUPERIOR.map((k) => <li><a href={ruta(k, lang)}>{t(lang, k)}</a></li>)}
+      <li><a href={tel}>{telefono}</a></li>
+    </ul>
     <div class="menu-pie">
       <a href={hrefOtro} hreflang={otro} lang={otro}>{t(lang, 'idioma')}</a>
       <button type="button" data-tema>{t(lang, 'tema')}</button>
@@ -114,18 +132,33 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
 <style>
   /* Primitivos de marca: la cabecera es azul noche en los dos temas. */
   .barra {
-    position: sticky; top: 0; z-index: 50; color: var(--hl-blanco); background: var(--azul-900);
+    position: sticky; top: calc(-1 * var(--top-h)); z-index: 50; color: var(--hl-blanco); background: var(--azul-900);
     transition: background-color var(--t-aparece) ease, box-shadow var(--t-aparece) ease;
   }
   .barra:not(.inmersa) { box-shadow: 0 8px 24px -14px rgba(0, 0, 0, .6); }
+
+  /* Barra superior: franja azul 950 de --top-h con accesos, teléfono e idioma, alineados a la derecha. */
+  .superior { display: none; background: var(--azul-950); border-bottom: var(--border) solid color-mix(in srgb, var(--hl-blanco) 8%, transparent); transition: background-color var(--t-aparece) ease; }
+  .superior-in {
+    max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); box-sizing: content-box;
+    height: calc(var(--top-h) - var(--border)); display: flex; align-items: center; justify-content: flex-end; gap: var(--s4);
+    font-family: var(--f-titulo); font-weight: var(--fw-fina); font-size: var(--fs-xs); line-height: 1;
+  }
+  .superior ul { display: flex; gap: var(--s4); list-style: none; margin: 0; padding: 0; }
+  .superior a { display: inline-flex; align-items: center; min-height: 24px; color: var(--noche-tenue); text-decoration: none; transition: color var(--t-rapido) ease; }
+  .superior a:is(:hover, [aria-current='page']) { color: var(--hl-blanco); }
+  .superior a:focus-visible { outline: 2px solid var(--hl-naranja); outline-offset: 2px; }
+  .superior .tel { padding-left: var(--s4); border-left: var(--border) solid color-mix(in srgb, var(--hl-blanco) 16%, transparent); font-variant-numeric: tabular-nums; }
+  .barra.inmersa .superior { background: transparent; }
   .barra-in {
     max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); box-sizing: content-box;
     height: var(--bar-h); display: flex; align-items: center; gap: var(--s5);
   }
   .logo { display: flex; align-items: center; color: var(--hl-blanco); text-decoration: none; margin-right: auto; }
 
-  /* Solo el inicio: fija y transparente sobre el hero */
-  .barra[data-inmersa] { position: fixed; left: 0; right: 0; }
+  /* Solo el inicio: fija y transparente sobre el hero; al bajar, sube --top-h y queda solo la barra principal. */
+  .barra[data-inmersa] { position: fixed; top: 0; left: 0; right: 0; transition: background-color var(--t-aparece) ease, box-shadow var(--t-aparece) ease, transform var(--t-aparece) var(--ease-plano); }
+  .barra[data-inmersa]:not(.inmersa) { transform: translateY(calc(-1 * var(--top-h))); }
   .barra.inmersa { background: transparent; }
 
   #nav-principal { display: none; }
@@ -143,9 +176,9 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
   #nav-principal a:focus-visible { outline: 2px solid var(--hl-naranja); outline-offset: 4px; }
 
   .herramientas { display: flex; align-items: center; gap: var(--s2); }
-  .idioma { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--noche-tenue); font-family: var(--f-titulo); font-weight: var(--fw-fina); font-size: var(--fs-sm); }
+  .idioma { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding-left: var(--s4); border-left: var(--border) solid color-mix(in srgb, var(--hl-blanco) 16%, transparent); color: var(--noche-tenue); font-family: var(--f-titulo); font-weight: var(--fw-fina); font-size: var(--fs-sm); }
   .idioma b { color: var(--hl-blanco); font-weight: var(--fw-fina); }
-  .idioma a { color: inherit; text-decoration: none; padding: var(--s2) 2px; }
+  .idioma a { color: inherit; text-decoration: none; padding: 2px; }
   .idioma a:hover { color: var(--hl-blanco); }
   .tema {
     display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
@@ -158,8 +191,8 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
     border: var(--border) solid color-mix(in srgb, var(--hl-blanco) 40%, transparent); border-radius: var(--radius);
     font-family: var(--f-mono); font-weight: var(--fw-data); font-size: var(--fs-data); letter-spacing: var(--ls-data); text-transform: uppercase;
   }
-  @media (max-width: 1099.98px) { .idioma { display: none; } }
-  @media (min-width: 1100px) {
+  @media (min-width: 1200px) {
+    .superior { display: block; }
     #nav-principal { display: block; }
     .boton-menu { display: none; }
   }
@@ -177,20 +210,23 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
     height: var(--bar-h); display: flex; align-items: center; justify-content: space-between;
     padding-inline: var(--gutter); border-bottom: var(--border) solid color-mix(in srgb, var(--hl-blanco) 12%, transparent);
   }
-  #menu-movil ul { list-style: none; margin: 0; padding: var(--s4) var(--gutter); }
-  #menu-movil li { border-bottom: var(--border) solid color-mix(in srgb, var(--hl-blanco) 10%, transparent); }
-  #menu-movil li a {
+  #menu-movil nav ul { list-style: none; margin: 0; padding: var(--s4) var(--gutter); }
+  #menu-movil nav li { border-bottom: var(--border) solid color-mix(in srgb, var(--hl-blanco) 10%, transparent); }
+  #menu-movil nav li a {
     position: relative; display: flex; align-items: center; padding: var(--s3) 0; color: var(--hl-blanco); text-decoration: none;
     font-size: var(--fs-h2); font-family: var(--f-titulo); font-weight: var(--fw-title); line-height: var(--lh-title);
   }
-  #menu-movil li a[aria-current='page'] { color: var(--hl-naranja); }
-  #menu-movil:popover-open li { animation: izaje-menu var(--t-izaje) var(--ease-izaje) both; animation-delay: calc(var(--i) * 40ms + .15s); }
+  #menu-movil nav li a[aria-current='page'] { color: var(--hl-naranja); }
+  #menu-movil:popover-open nav li { animation: izaje-menu var(--t-izaje) var(--ease-izaje) both; animation-delay: calc(var(--i) * 40ms + .15s); }
   @keyframes izaje-menu { from { opacity: 0; transform: translateY(12px); } }
+  .menu-sec { list-style: none; margin: 0; padding: 0 var(--gutter) var(--s3); display: grid; gap: 0; }
+  .menu-sec a { display: flex; align-items: center; min-height: 44px; color: var(--noche-tenue); text-decoration: none; font-family: var(--f-titulo); font-weight: var(--fw-fina); font-size: var(--fs-boton); }
+  .menu-sec a:hover { color: var(--hl-blanco); }
   .menu-pie { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--gutter); }
   .menu-pie a { min-height: 44px; display: inline-flex; align-items: center; color: var(--hl-trazo); }
   @media (prefers-reduced-motion: reduce) {
-    #nav-principal a::after, .barra { transition: none; }
+    #nav-principal a::after, .barra, .barra[data-inmersa], .superior { transition: none; }
     #menu-movil { transition: none; }
-    #menu-movil:popover-open li { animation: none; }
+    #menu-movil:popover-open nav li { animation: none; }
   }
 </style>
