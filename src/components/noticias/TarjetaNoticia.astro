@@ -18,7 +18,7 @@ const H = grande ? 'h2' : 'h3';
 ---
 <article class:list={['noti', { grande }]} data-tipo={tipo} style={`--i:${i}`}>
   <div class="lam">
-    {foto ? <Foto src={foto} alt="" sizes={grande ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} /> : <span class="sin-foto"><Ilustracion sector="industria" /></span>}
+    {foto ? <Foto src={foto} alt="" sizes={grande ? '(min-width: 960px) 66vw, 100vw' : '(min-width: 960px) 33vw, 100vw'} /> : <span class="sin-foto"><Ilustracion sector="industria" /></span>}
     <span class="sello" aria-hidden="true"><small class="voz-datos">{t(lang, 'recibido')}</small><b>{sello}</b></span>
     {tipo === 'adjudicacion' && <span class="p3 voz-datos"><i aria-hidden="true"></i><span>{t(lang, 'adjudicacion')}</span></span>}
   </div>

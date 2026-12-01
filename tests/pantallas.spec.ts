@@ -26,3 +26,17 @@ for (const [w, h] of PANTALLAS) {
     });
   }
 }
+
+// Modo oscuro: los chips de aviso con texto fijo oscuro (--hl-tinta) sobre --signal-soft quedaban ilegibles (1,1:1).
+for (const [w, h] of [[390, 844], [1280, 800]]) {
+  for (const ruta of PAGINAS) {
+    test(`${ruta} en oscuro a ${w}×${h}: sin violaciones de accesibilidad`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+      await page.goto(ruta);
+      await page.addStyleTag({ content: '* { content-visibility: visible !important; }' });
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+}

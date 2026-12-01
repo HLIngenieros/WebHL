@@ -91,6 +91,10 @@ const agente: DatosAgente = {
   @media (max-width: 759.98px) {
     :global(.ag) { z-index: 60; inset: 0 0 var(--bar-h) 0; width: auto; height: auto; border: 0; border-bottom: var(--stroke-thin) solid var(--ink); }
   }
+  /* Pantalla baja con botón flotante (horizontal desde 760 px): el panel usa todo el alto libre sobre el botón */
+  @media (min-width: 760px) and (max-height: 559.98px) {
+    :global(.ag) { z-index: 60; top: var(--s2); height: auto; }
+  }
   :global(.ag-cab) { display: grid; grid-template-columns: 1fr auto; border-bottom: var(--stroke-thin) solid var(--ink); position: relative; }
   :global(.ag-cab::after) { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: repeating-linear-gradient(-45deg, var(--signal) 0 8px, var(--ink) 8px 16px); transform-origin: left; transform: scaleX(0); }
   :global(.ag-abierto .ag-cab::after) { animation: cota var(--t-cota) var(--ease-plano) both .15s; }

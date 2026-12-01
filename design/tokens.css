@@ -167,6 +167,10 @@
     --marca-mono: 44px; --fs-marca-nombre: 23px; --fs-boton: 16px; --fs-cta: 15px; --fs-chip: 15px; --fs-cota: 13px;
   }
 }
+/* Pantallas bajas (celular en horizontal): cabecera y barra "Hablar con HL" se comían el 43 % del alto */
+@media (max-height: 499.98px) {
+  :root { --bar-h: 56px; }
+}
 
 /* ---- Roles de color · modo oscuro ---- */
 @media (prefers-color-scheme: dark) {

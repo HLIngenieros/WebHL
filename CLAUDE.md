@@ -383,6 +383,11 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     cantidades con el mismo tamaño (antes la última, más ancha, salía más grande), botón de pausa del video sobre «Hablar con
     HL», lema del Inicio a 32 px en 320 px (sin «Trans-formamos») y pestañas con el ícono arriba < 400 px. `pantallas.spec`
     suma 320×640 y desactiva `content-visibility` antes de axe (daba un falso contraste). 444 pruebas.
+    **Modo oscuro y celular en horizontal (1-dic):** los chips de aviso (por recibir, foto provisional ×2, fin de la ruta
+    crítica) usaban `--hl-tinta` sobre `--signal-soft`: ilegibles en oscuro (1,1:1); ahora `--ink` (regla de F4: `--hl-tinta`
+    solo sobre naranja pleno). En pantallas bajas (< 500 px de alto) `--bar-h` baja a 56 px (cabecera y barra ocupaban el 43 %)
+    y el panel del agente usa todo el alto libre (era de 190 px a 844×390). Fotos de noticias con `sizes` desde 960 px (en Con
+    quién se estiraban ×2,9 entre 900 y 959 px). `pantallas.spec` suma axe en oscuro (390 y 1280 px). 478 pruebas.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
