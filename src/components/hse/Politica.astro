@@ -60,6 +60,7 @@ const rotulos = { cubierta: t(lang, 'hseCubierta'), cimiento: t(lang, 'hseCimien
   .estructura:active { cursor: grabbing; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .ayuda { position: absolute; left: var(--s3); bottom: var(--s2); color: var(--noche-tenue); }
+  @media (max-width: 559.98px) { .ayuda { display: none; } }
   :global(html:not(.js)) .estructura { display: none; }
   .compromisos { display: grid; gap: var(--s2); }
   .compromisos button {

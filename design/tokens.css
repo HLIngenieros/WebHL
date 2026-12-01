@@ -65,7 +65,7 @@
 
   /* tamaños */
   --fs-h1: clamp(36px, 5.2vw, 56px);
-  --fs-lema: clamp(38px, 5.6vw, 76px);       /* H1 del Home sobre el video: el slogan en tres frases (plan V3) */
+  --fs-lema: max(clamp(32px, 9vw, 38px), min(5.6vw, 76px));       /* H1 del Home sobre el video: el slogan en tres frases (plan V3) */
   --fs-lema-datos: clamp(20px, 2.3vw, 30px); /* segunda línea del lema ("con gente que cumple, desde 1968.") */
   --fs-anio-tira: clamp(72px, 12vw, 190px);  /* año de la línea del tiempo */
   --fs-h2: clamp(28px, 3.4vw, 40px);

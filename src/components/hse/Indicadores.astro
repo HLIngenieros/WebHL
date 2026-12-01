@@ -63,7 +63,8 @@ const unidad = (u: string) => (u ? (u === '%' ? ' %' : ` ${u}`) : '');
   .tit { margin: 0; color: var(--hl-blanco); }
   .tit span { display: block; font-weight: var(--fw-fina); color: var(--azul-50); }
   .fuente-cab, .fuente { color: var(--noche-tenue); }
-  .celdas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) 0; }
+  .celdas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) 0; }
+  @media (min-width: 480px) { .celdas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .celdas li {
     position: relative; display: grid; gap: var(--s1); align-content: start; padding: var(--s3) var(--s4) var(--s1);
     border-left: var(--border) solid color-mix(in srgb, var(--hl-blanco) 18%, transparent);

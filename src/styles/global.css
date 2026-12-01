@@ -119,7 +119,7 @@
 @layer components {
   /* P1 · Rótulo: identifica la página o la sección a la que enlaza una tarjeta */
   .pod-rotulo {
-    display: inline-grid; grid-template-columns: 6px auto auto; width: max-content; max-width: 100%;
+    display: inline-grid; grid-template-columns: 6px auto auto; width: fit-content; max-width: 100%;
     border: var(--border) solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg);
   }
   .pod-rotulo::before { content: ''; background: var(--signal); }

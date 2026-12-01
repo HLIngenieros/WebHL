@@ -120,11 +120,12 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
   @keyframes lema-iza { from { transform: translateY(105%); } }
 
   .hero-pausa {
-    position: absolute; right: var(--gutter); bottom: var(--s5); width: 44px; height: 44px; border-radius: 50%;
+    position: absolute; right: var(--gutter); bottom: calc(var(--s4) + 48px + var(--s3)); width: 44px; height: 44px; border-radius: 50%;
     display: grid; place-items: center; cursor: pointer; color: var(--hl-blanco);
     border: var(--border) solid color-mix(in srgb, var(--hl-blanco) 50%, transparent);
     background: color-mix(in srgb, var(--azul-900) 50%, transparent);
   }
+  @media (max-width: 759.98px) { .hero-pausa { bottom: calc(var(--bar-h) + var(--s3)); } }
   .hero-pausa svg { width: 14px; height: 14px; fill: currentColor; }
   .hero-pausa .i-play, .hero.pausado .hero-pausa .i-pausa { display: none; }
   .hero.pausado .hero-pausa .i-play { display: inline; }

@@ -20,16 +20,16 @@ const partes = (v: string) => { const [num, ...resto] = v.split(' '); return { 
     margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     border-block: var(--border) solid var(--line);
   }
-  .cifras > div { position: relative; container-type: inline-size; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s1); padding: var(--s4) var(--s3); border-left: var(--border) solid var(--line-soft); }
+  .cifras > div { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s1); padding: var(--s4) var(--s3); border-left: var(--border) solid var(--line-soft); }
   .cifras > div:nth-child(2n + 1) { border-left: 0; }
   /* La última cifra llega al final de la fila: con 1 o 3 no queda un tramo vacío */
   .cifras > div:last-child:nth-child(odd) { grid-column: span 2; }
   dd {
     /* la cifra nunca se sale de su celda: se ajusta al ancho disponible, con el tamaño de la guía como tope */
-    margin: 0; color: var(--accent); font-size: min(var(--fs-stat), 15cqi); font-family: var(--f-titulo);
+    margin: 0; color: var(--accent); font-size: min(var(--fs-stat), 7.5cqi); font-family: var(--f-titulo);
     font-weight: var(--fw-title); line-height: 1;
   }
-  dt { color: var(--muted); }
+  dt { color: var(--muted); hyphens: auto; overflow-wrap: anywhere; }
   .unidad { font-size: .42em; letter-spacing: var(--ls-data); }
   .regla { position: absolute; left: var(--s3); right: var(--s3); bottom: -1px; height: 2px; background: var(--accent); transform-origin: left; }
   :global(html.js) .cota:not(.visible) .regla { transform: scaleX(0); }
@@ -39,6 +39,8 @@ const partes = (v: string) => { const [num, ...resto] = v.split(' '); return { 
   @media (prefers-reduced-motion: reduce) { :global(html.js) .regla { transition: none; } }
   @container (min-width: 720px) {
     .cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    dd { font-size: min(var(--fs-stat), 3.75cqi); }
+    dt { hyphens: manual; }
     .cifras > div:nth-child(2n + 1) { border-left: var(--border) solid var(--line-soft); }
     .cifras > div:first-child { border-left: 0; }
     .cifras > div:last-child:nth-child(odd) { grid-column: auto; }

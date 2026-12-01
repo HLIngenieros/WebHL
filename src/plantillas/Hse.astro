@@ -205,7 +205,7 @@ const ANILLOS = [
   .certificaciones { padding-block: var(--s7); background: var(--bg); }
   .cert-docs { display: inline-flex; gap: var(--s2); margin-top: var(--s4); color: var(--accent); font-weight: var(--fw-boton); text-decoration: none; border-bottom: var(--border) solid currentColor; }
   .cert-docs:hover span { display: inline-block; transform: translateY(3px); transition: transform var(--t-rapido) var(--ease-izaje); }
-  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
   .cert {
     position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s2); padding: var(--s4); overflow: hidden;
     background: var(--paper); border: var(--border-strong) solid var(--ink); border-radius: var(--r-card); transition: transform var(--t-rapido) var(--ease-izaje);
@@ -226,7 +226,7 @@ const ANILLOS = [
   :global(html.js) .certs .sello { transition: transform var(--t-trazo) var(--ease-izaje), opacity var(--t-aparece) ease; transition-delay: calc(250ms + var(--i) * 120ms); }
   :global(html.js) .certs:global(.visible) .cert:hover .sello { transition-delay: 0s; }
   :global(html.sin-revela) .certs .cert, :global(html.sin-revela) .certs .sello { opacity: 1; transform: none; }
-  @media (min-width: 900px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 560px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* 6 · PIENSA® */
   .piensa { padding-block: var(--s7); background: var(--bg); border-top: var(--border) solid var(--line); }
@@ -244,11 +244,19 @@ const ANILLOS = [
   .persona { display: flex; align-items: center; gap: var(--s3); margin: var(--s4) 0 0; padding: var(--s3) var(--s4); border: var(--border-strong) solid var(--ink); border-radius: var(--r-card); background: var(--paper); }
   .persona .pic { width: 40px; height: 40px; flex: none; color: var(--accent); }
   .pic path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 559.98px) {
+    .eje { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+    .eje::before { left: 20px; right: auto; top: 21px; bottom: 21px; width: 1.5px; height: auto; transform-origin: top; }
+    :global(html.js) .eje:not(:global(.visible))::before { transform: scaleY(0); }
+    .eje li { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: var(--s3); align-items: start; }
+    .eje .bur { grid-row: span 2; margin-bottom: 0; }
+  }
   @media (min-width: 900px) { .piensa-g { grid-template-columns: 5fr 7fr; gap: var(--s6); } }
 
   /* 6 · Herramientas */
   .herramientas { padding-block: var(--s7); background: var(--paper); }
-  .mods { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mods { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 560px) { .mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 900px) { .mods { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .mod {
     position: relative; display: grid; gap: var(--s2); align-content: start; padding: var(--s4); overflow: hidden;

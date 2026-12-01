@@ -100,6 +100,7 @@ const ICONOS: Record<CifraInicio['clave'], string> = {
   p { margin: var(--s2) 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
   .clave p { color: var(--azul-100); }
   @media (max-width: 899.98px) { .ci-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 399.98px) { .ci-lista { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 479.98px) { .ci-cifra { padding: var(--s3); } .ci-icono { width: 36px; height: 36px; } .ci-icono svg { width: 20px; height: 20px; } }
   @media (prefers-reduced-motion: reduce) { .ci-cifra:hover { transform: none; } }
   @media print { :global(html.js) .ci-cifra .ci-cota::before { transform: none; } :global(html.js) .ci-cifra .ci-cota::after { opacity: 1; } }

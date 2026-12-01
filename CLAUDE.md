@@ -376,6 +376,13 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     **V8 · Cierre del Plan V (1-dic):** inglés de V0-V7 revisado; 427 pruebas, presupuesto OK, Lighthouse móvil 98-99
     (Inicio LCP 2,2 s y Qué hacemos 2,1 s: se revisan en F6), `unslop` sin señales; confirmación sin JS con el texto 6.7;
     guía visual y especificación v3.0. Impeccable actualizado a v4.12.1.
+    **Recorrido visual (1-dic):** 29 páginas ES/EN × 6 anchos (320-1920) en busca de desbordes, cruces, tamaños y toque.
+    Corregido: desborde de Acreedores a 320 px (`.pod-rotulo` con `fit-content`), panel del agente bajo la barra en móvil
+    (z 60), PIENSA en columna, certificaciones, indicadores, herramientas y cifras del Inicio a 1 columna en pantallas
+    angostas, ayuda de la estructura 3D oculta < 560 px, datos de la ficha a 1 columna en contenedor < 360 px, cifras de
+    cantidades con el mismo tamaño (antes la última, más ancha, salía más grande), botón de pausa del video sobre «Hablar con
+    HL», lema del Inicio a 32 px en 320 px (sin «Trans-formamos») y pestañas con el ícono arriba < 400 px. `pantallas.spec`
+    suma 320×640 y desactiva `content-visibility` antes de axe (daba un falso contraste). 444 pruebas.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

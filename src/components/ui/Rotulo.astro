@@ -31,6 +31,10 @@ const { celdas, titulo } = Astro.props;
   dt { color: var(--muted); }
   dd a { color: var(--accent); }
   dd { margin: 2px 0 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  @container (max-width: 359.98px) {
+    .rotulo { grid-template-columns: minmax(0, 1fr); }
+    .rotulo > div:last-child:nth-child(odd) { grid-column: auto; }
+  }
   @container (min-width: 640px) {
     .rotulo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .rotulo > div:last-child:nth-child(odd) { grid-column: auto; }
