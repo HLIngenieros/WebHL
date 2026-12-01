@@ -97,13 +97,13 @@ export const FORMULARIOS: DefFormulario[] = [
     icono: 'M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9zM14 20l4 4 8-8',
     intro: {
       es: 'Un canal para reportar conductas contrarias a la ética, la ley o nuestras políticas.',
-      en: 'A channel to report conduct contrary to ethics, the law or our policies.',
+      en: 'A channel to report conduct that goes against ethics, the law or our policies.',
     },
     garantias: [
       [{ es: 'Confidencial', en: 'Confidential' }, { es: 'Solo lo revisa el comité de ética.', en: 'Only the ethics committee reviews it.' }],
       [{ es: 'Anónimo', en: 'Anonymous' }, { es: 'Puede reportar sin dar su nombre.', en: 'You can report without giving your name.' }],
       [{ es: 'Sin represalias', en: 'No retaliation' }, { es: 'Protegemos a quien reporta de buena fe.', en: 'We protect anyone who reports in good faith.' }],
-      [{ es: 'Con radicado', en: 'With a reference' }, { es: 'Siga su caso con un número.', en: 'Follow your case with a number.' }],
+      [{ es: 'Con radicado', en: 'Case number' }, { es: 'Siga su caso con un número.', en: 'Follow your case with a number.' }],
     ],
     mensaje: { es: 'Describa lo ocurrido: qué, cuándo y dónde', en: 'Describe what happened: what, when and where' },
     respuesta: { es: 'Su reporte va directo al comité de ética, sin pasar por el asistente ni por el registro comercial. Guarde el radicado para consultar su estado.', en: 'Your report goes straight to the ethics committee, bypassing the assistant and sales records. Keep the reference number to check its status.' },

@@ -1,8 +1,9 @@
 # Especificación del sitio nuevo del Grupo HL
 
-Versión 2.0 · 2026-11-12 · Aprobada por secciones con Juan David Urbina (1.1: D2, Inicio, Nosotros y F3;
-1.2: menú con submenú en Proyectos, prevalencia de Cemento y Minería, explorador con mapa vivo; **2.0:
-Plan R, orden de contenido del acta GHL-WEB-001 del área comercial, ver [plan-r.md](plan-r.md)**).
+Versión 3.0 · 2026-12-01 · Aprobada por secciones con Juan David Urbina (1.1: D2, Inicio, Nosotros y F3;
+1.2: menú con submenú en Proyectos, prevalencia de Cemento y Minería, explorador con mapa vivo; 2.0:
+Plan R, identidad y orden del acta GHL-WEB-001, ver [plan-r.md](plan-r.md); **3.0: Plan V, estructura del
+flujograma v8 del 30-nov, ver [plan-v.md](plan-v.md); manda sobre el acta donde la contradiga**).
 Complementa a [guia-visual.md](guia-visual.md) (identidad), [../design/tokens.css](../design/tokens.css)
 (valores) y [../contenido/](../contenido/) (contenido extraído). Si algo aquí contradice la propuesta
 Rev. 0, manda este documento.
@@ -32,48 +33,45 @@ S.A.** que muestre su experiencia con datos verificables.
 | D1 | **Cambio 20-oct:** el sitio es del **Grupo HL** (mismo logo; HL Ingenieros es el nombre anterior, que aún usan los clientes antiguos). La razón social y las menciones legales siguen como HL Ingenieros S.A. Las empresas del grupo (por definir cuáles) van en Nosotros. |
 | D4 | **Sin CMS.** El contenido vive en el repo como colecciones de Astro; no se agregan servicios de terceros ni credenciales. |
 | D5 | Hosting actual (Apache + PHP 8.3). Despliegue manual: compilar y subir `dist/`. |
-| D2 | Lema: **"Construimos la industria con gente que cumple, desde 1968."** (EN cerrado en F5, 20-oct: "Building industry with people who deliver, since 1968."). Guía §2.3. |
+| D2 | **En revisión (V-6, 30-nov).** El H1 del Inicio es el slogan del equipo (opción A): "Integramos proyectos. Construimos confianza. Transformamos industrias." El lema anterior ("Construimos la industria con gente que cumple, desde 1968.") ya no se publica. |
 | D6 | Los casos sensibles se publican con `visibilidad: discreta`. |
 | — | Stack: Astro + Tailwind (con los tokens) + islas Preact solo donde haga falta. |
 
-D3 y D7 se decidieron el 20-oct (ver Formularios y Hablar con HL). Siguen abiertas D8 (equipo; por ahora,
-interno) y, de D1, qué empresas asociadas se muestran.
+D3 y D7 se decidieron el 20-oct (ver Formularios y Hablar con HL). Sigue abierta D8 (equipo; por ahora,
+interno). Las empresas del grupo que se muestran son HL Ingenieros, HL Infraestructura y ECOHL (V-4).
+**Textos:** se usa la opción A (v7) de cada ficha del flujograma como provisional hasta que el comité
+llene la hoja de decisión; `textos: provisional` en `sitio.yaml` bloquea el lanzamiento (V-2).
 
 ## 3. Arquitectura de información
 
-**Menú de 6 pestañas** (Plan R, acta del 10-nov): Quiénes somos · Proyectos · Servicios · Gestión
-integral · Noticias · Contacto · ES/EN. Sin submenú ni botón de cotizar. El logo lleva al Home y "Hablar
-con HL" sigue flotante. **Cada página lleva exactamente el contenido que define el acta** (guía §10).
+**Menú de 6 pestañas** (flujograma v8, opción A): Inicio · Quiénes somos · Qué hacemos · Cómo lo hacemos ·
+Con quién lo hacemos · Contáctanos. Encima, una **barra superior** con Únete a nuestro equipo · Proveedores ·
+Buzón ético · teléfono · ES/EN. Sin botón de cotizar; "Hablar con HL" sigue flotante. **Las rutas son
+estables** (V-1): las etiquetas viven solo en `src/i18n/ui.ts`. Cada página lleva lo que dice su lámina de flujo.
 
-| ES | EN | Contenido (acta) |
+| ES | EN | Contenido (flujograma) |
 |---|---|---|
-| `/` | `/en/` | Video de fondo con el título, cifras relevantes y clientes |
-| `/nosotros` | `/en/about` | Quiénes somos: slogan, línea del tiempo, misión, visión y valores, presencia por países (sin direcciones) |
-| `/proyectos` | `/en/projects` | Minería, cemento y otros proyectos: mapa, filtros (sector · especialidad · país) |
-| `/proyectos/[slug]` | `/en/projects/[slug]` | Ficha 3.1: datos generales, fotos, cantidades (~22 fichas) |
-| `/servicios` | `/en/services` | Las 3 especialidades con 3 proyectos cada una |
-| `/servicios/[s]` | `/en/services/[s]` | Especialidad y sus 3 proyectos, que llevan a la ficha |
-| `/gestion-integral` | `/en/integrated-management` | Certificados, indicadores de seguridad, política SGI, Reglas de Oro, PIENSA®, herramientas |
-| `/noticias`, `/noticias/[slug]` | `/en/news/...` | Blog con adjudicaciones, iniciativas y eventos |
-| `/contacto` | `/en/contact` | Solo formularios en pestañas: cotizar, proveedores, buzón ético, trabaja con HL (sin sedes) |
-| `/proveedores`, `/trabaje-con-nosotros`, `/buzon-etico` | `/en/suppliers`, `/en/careers`, `/en/ethics-line` | Plantilla de Contacto con esa pestaña abierta |
-| `/vacantes` | `/en/jobs` | Complementaria: tablero de vacantes |
+| `/` | `/en/` | Hero con video (slogan, subtítulo, 2 botones), cifras, tipos de proyecto, clientes por industria |
+| `/nosotros` | `/en/about` | Quiénes somos: propuesta de valor, línea del tiempo con «Hoy», misión y 6 valores, presencia regional (sin Visión) |
+| `/proyectos` | `/en/projects` | Qué hacemos: tipos de proyecto, industrias, procura + 4 disciplinas, explorador (filtros tipo · industria · capacidad · país en la URL) |
+| `/proyectos/[slug]` | `/en/projects/[slug]` | Ficha: datos generales con tipo y capacidades, horas hombre, reto · resultado, fotos, cantidades (~22 fichas) |
+| `/gestion-integral` | `/en/integrated-management` | Cómo lo hacemos: modelo ready-to-build (ruta crítica), certificados, indicadores, política, Reglas de Oro, PIENSA®, herramientas |
+| `/red` | `/en/network` | Con quién lo hacemos: clientes por industria con testimonios, empresas del grupo, aliados y proveedores, nuestra gente, noticias |
+| `/contacto` | `/en/contact` | Contáctanos: encabezado único y 4 pestañas (cotizar · ser proveedor · buzón ético · únete), cada una con el texto de su buzón |
+| `/proveedores`, `/buzon-etico`, `/trabaje-con-nosotros` | `/en/suppliers`, `/en/ethics-line`, `/en/careers` | Contáctanos con esa pestaña abierta |
+| `/vacantes` | `/en/jobs` | Únete a nuestro equipo: tablero (filtro por área, vacantes desplegables), proceso de selección en 4 pasos |
+| `/noticias`, `/noticias/[slug]` | `/en/news/...` | Blog con adjudicaciones, iniciativas y eventos; fuera del menú, enlazado desde Con quién lo hacemos |
 | `/acreedores`, `/documentos` | `/en/creditors`, `/en/documents` | Complementaria: una plantilla con dos pestañas |
 | `/legal/datos` | `/en/legal/privacy` | Complementaria: tratamiento de datos (Ley 1581) |
 | `/legal/terminos` | `/en/legal/terms` | Complementaria: términos y condiciones |
 
-**Servicios** (de 7 a 3 especialidades, en este orden):
+**Sin páginas de servicio ni de sector** (V-3). Las capacidades (Procura · Obra civil · Montaje mecánico y
+tubería · Montaje eléctrico · Instrumentación y control) y las industrias (Minería · Cemento · Otros
+sectores) son secciones de Qué hacemos que filtran el explorador. `/servicios/*` y las páginas de sector
+salen con 301 al explorador filtrado (`?capacidad=`, `?industria=`); `/hse` → `/gestion-integral`.
 
-| ES | EN | Absorbe (301) |
-|---|---|---|
-| `montaje-mecanico` (y tubería) | `mechanical-installation` | `fabricacion`, `mantenimiento` |
-| `obras-civiles` | `civil-works` | — |
-| `montaje-electrico` (e instrumentación) | `electrical-installation` | — |
-
-`epc-llave-en-mano` → `/servicios/` y `gerencia-de-proyectos` → `/nosotros/`, con 301.
-
-**Sectores:** ya no tienen página. Quedan como 3 categorías de filtro: **Minería · Cemento · Otros
-proyectos**. Las 6 páginas actuales y su índice salen con 301 al explorador filtrado. `/hse` → `/gestion-integral` con 301.
+**Prevalencia:** el tipo de proyecto (construcción nueva · ampliación · repotenciación) es la categoría
+grande; dentro de Industria, Minería y Cemento van primero.
 
 **Además:** página 404, `sitemap.xml`, `robots.txt` y `.htaccess` con las 301/410 de
 [inventario.csv](../contenido/inventario.csv). Los slugs en inglés van
@@ -89,19 +87,20 @@ Las colecciones de Astro se validan con esquema al compilar.
 
 | Colección | Unidad | Campos |
 |---|---|---|
-| proyectos | proyecto | slug es/en, cliente, dueño final, rol de HL (contratista, subcontratista o consorcio + nombre), país, ciudad, coordenadas, año de inicio y fin, meses, HH, sector, servicios[], cifras destacadas (3-4: valor, unidad, etiqueta), cantidades[], fotos[] (archivo, pie), `visibilidad` (destacado, normal o discreta); textos: título, resumen, descripción, reto o resultado |
-| servicios | especialidad (3) | orden, slug es/en, 3 proyectos (referencias, en orden); textos: nombre, resumen corto |
-| sectores | categoría de filtro (3: minería, cemento, otros) | orden; textos: nombre. Sin página propia |
+| proyectos | proyecto | slug es/en, cliente, dueño final, rol de HL (contratista, subcontratista o consorcio + nombre), país, ciudad, coordenadas, año de inicio y fin, meses, HH, sector (industria), `tipo` (nueva · ampliacion · repotenciacion), `capacidades[]`, cifras destacadas (3-4: valor, unidad, etiqueta), cantidades[], fotos[] (hasta 5, archivo y pie), `visibilidad` (destacado, normal o discreta); textos: título, resumen, descripción, reto, resultado |
+| tipos | tipo de proyecto (3) | orden, slug es/en, foto, proyecto de ejemplo; textos: nombre, corto (Inicio), resumen (Qué hacemos) |
+| capacidades | capacidad (5: procura + 4 disciplinas) | orden, slug es/en, normas; textos: nombre, resumen. Sin página propia |
+| sectores | industria (3: minería, cemento, otros sectores) | orden; textos: nombre, corto, resumen (retos). Sin página propia |
 | noticias | noticia × idioma | fecha, tipo (noticia o adjudicado), proyecto relacionado, par en el otro idioma, cuerpo |
 | sedes | sede | nombre, ciudad, país, dirección, teléfono, horario, buzón, coordenadas |
 | certificaciones | certificado | norma, ente, vence, PDF (aviso al compilar si está vencido) |
 | historia | hito | año (de la década si no hay exacto), década, foto (archivo), pie verificable (opcional); textos: título, texto. "Hoy" no se guarda: se arma con el año actual |
 | testimonios | persona | nombre, cargo, foto, `autorizado`, años en la casa (opcional, solo si la cita lo dice); textos: cita completa y fragmento (palabras textuales, omisiones con "[…]") |
-| sitio | único | año de fundación (la edad se calcula), lema, países con obra (7, con código), cifras de portada, redes, empresas asociadas (logo, área, descripción opcional) |
+| sitio | único | año de fundación (la edad se calcula), países con obra (7, con código), cifras del Inicio, clientes (con industria), redes, teléfono, buzones, bandera `textos` (provisional · aprobados) |
 
 **Reglas**
-- **Relaciones derivadas.** Una página de servicio o de sector no tiene su propia lista de proyectos:
-  la obtiene de los proyectos que la mencionan. Las fichas discretas nunca aparecen en esas listas, ni en
+- **Relaciones derivadas.** Un tipo, una capacidad o una industria no tiene su propia lista de proyectos:
+  la obtiene de las fichas que lo mencionan. Las fichas discretas nunca aparecen en esas listas, ni en
   la portada, ni en los destacados, ni en los logos de clientes. Sí tienen ficha propia, aparecen al
   final del explorador y se indexan.
 - **Validación en dos modos.** En desarrollo, lo faltante (año, rol, fotos) solo genera advertencias y
@@ -112,26 +111,31 @@ Las colecciones de Astro se validan con esquema al compilar.
 
 ## 5. Plantillas
 
-Cada plantilla lleva solo el contenido del acta (guía §10); movimiento según guía §8.
+Cada plantilla lleva solo el contenido de su lámina de flujo (guía §10); movimiento según guía §8.
 
-- **Home** (maqueta aprobada `design/maquetas/rediseno.html`): video de fondo con el H1 del lema (sin
-  gráficas encima, capa `--velo-video`, pausa); cifras relevantes (años calculados, 7 países, 9.470.000
-  HH de Columbus, −64 % de accidentes), escritas en el HTML; clientes en dos cintas de logos.
-- **Quiénes somos:** slogan; línea del tiempo (tira de negativos); misión, visión y valores; presencia
-  por países en el mapa propio, sin direcciones.
-- **Proyectos:** la lista completa se escribe en el HTML. Una isla Preact agrega los filtros (sector:
-  Minería · Cemento · Otros; especialidad: las 3; país), con el estado en la URL, y el mapa vivo sobre el
-  SVG propio. Sin JavaScript la lista funciona igual.
-- **Ficha 3.1:** a) datos generales (cliente, rol de HL, ubicación, años de ejecución, duración, sector,
-  especialidades), b) fotos con pie, c) cantidades de obra.
-- **Servicios / servicio:** la especialidad y sus 3 proyectos, que llevan a su ficha.
-- **Gestión integral:** certificados (ISO 9001, 14001, 45001, SGS, con número y PDF), indicadores de
-  seguridad, política SGI, Reglas de Oro, PIENSA® y herramientas tecnológicas de gestión.
+- **Inicio:** video de fondo (póster provisional) con el slogan, subtítulo y 2 botones; cifras 1.5
+  escritas en el HTML; tríptico de tipos de proyecto; clientes agrupados por industria.
+- **Quiénes somos:** H1 «Desarrollador regional de proyectos ready-to-build», propuesta de valor; línea
+  del tiempo (tira de negativos) con «Hoy · Integrador especializado»; misión y 6 valores; presencia
+  regional en el mapa propio, sin direcciones.
+- **Qué hacemos:** tipos de proyecto en grande, industrias, procura y 4 disciplinas; el explorador escribe
+  la lista completa en el HTML y una isla Preact agrega los filtros (tipo · industria · capacidad · país,
+  con el estado en la URL) y el mapa vivo sobre el SVG propio. Sin JavaScript la lista funciona igual.
+- **Ficha:** datos generales (cliente, rol de HL, ubicación, años, duración, industria, tipo y
+  capacidades enlazados al explorador), horas hombre, reto · resultado, fotos con pie, cantidades de obra.
+- **Cómo lo hacemos:** modelo ready-to-build con la ruta crítica (planear · comprar · construir · entregar),
+  certificados (anillos ISO 9001, 14001, 45001), indicadores de seguridad, política SGI, Reglas de Oro,
+  PIENSA® y herramientas tecnológicas.
+- **Con quién lo hacemos:** clientes por industria con un testimonio por industria (bloquea el lanzamiento
+  hasta tener autorización), empresas del grupo, categorías de compra, nuestra gente y las 3 últimas noticias.
 - **Noticias:** blog filtrable por adjudicaciones, iniciativas y eventos.
-- **Contacto:** los 4 formularios en pestañas, sin sedes.
-- **Complementarias:** plantilla de texto (términos, datos); vacantes (tablero); acreedores y documentos
-  públicos (pestañas).
-- **Formularios** (cotización, proveedores, trabaje con nosotros, buzón ético):
+- **Contáctanos:** encabezado único (6.1), 4 pestañas y, sobre cada formulario, el texto de su buzón
+  (garantías en el ético); confirmación con radicado (6.7).
+- **Complementarias:** Únete a nuestro equipo (tablero de vacantes y proceso de selección), plantilla de
+  texto (términos, datos), acreedores y documentos públicos (pestañas).
+- **Formularios** (cotización, proveedores, buzón ético, únete), con los campos de la lámina 54: cotizar
+  (contacto, industria, tipo de proyecto, país, adjunto), proveedor (razón social, NIT, categoría de compra,
+  productos, portafolio), ético (tipo de reporte, anónimo) y únete (área, hoja de vida):
   - **dinámicos y animados (20-oct):** isla Preact por pasos (intención → datos → mensaje → autorización),
     campos que cambian según intención y país, validación en vivo y firma de movimiento propia; sin JS
     sigue siendo un formulario HTML que envía (mejora progresiva). Envía a un script PHP en el mismo hosting;
@@ -145,9 +149,10 @@ Cada plantilla lleva solo el contenido del acta (guía §10); movimiento según 
 - **Hablar con HL (D3, 20-oct):** sin asesores en vivo. Un solo agente IA que conversa y, según lo
   aprendido en la conversación, deriva a WhatsApp, a un correo por función o a un teléfono. Agente propio
   (`agente.php` → modelo de IA directo), según [plan-agente.md](plan-agente.md) Rev. 2.
-- **Vacantes (20-oct):** Trabaje con nosotros muestra las vacantes abiertas, leídas al abrir la página de
+- **Vacantes (20-oct):** `/vacantes` muestra las vacantes abiertas, leídas al abrir la página de
   `/api/vacantes.json`, que publica Power Automate desde una lista de SharePoint de Talento Humano
-  (contrato en [plan-f4.md](plan-f4.md)). "Postularme" lleva la vacante al formulario F-04.
+  (contrato en [plan-f4.md](plan-f4.md); `funciones` es opcional). "Postularme" lleva la vacante al
+  formulario F-04 de Contáctanos.
 - **Buzones (D7, 20-oct):** direcciones por función en un solo archivo de configuración, marcadas como
   pendientes en `/pendientes/` hasta confirmarlas.
 
@@ -161,7 +166,7 @@ Las reglas detalladas están en la guía visual §5 y §9. Lo esencial:
 | LCP / CLS / INP | < 2,0 s / < 0,05 / < 200 ms |
 | JavaScript por página | ≤ 30 KB gz (explorador ≤ 100 KB) |
 
-- **Identidad (guía v2.0):** azul `#003399` + naranja `#FF6633`; las secciones se distinguen por su
+- **Identidad (guía v3.0, la misma de la v2.0):** azul `#003399` + naranja `#FF6633`; las secciones se distinguen por su
   firma de movimiento, no por color. Video del Home ≤ 6 MB con póster como LCP, sin precarga.
 - **Recursos:** Poppins, Open Sans e IBM Plex Mono reducidas y alojadas en el servidor. Imágenes
   AVIF/WebP responsivas con dimensiones fijas. Mapa en SVG propio, sin terceros. Compresión y caché en
@@ -187,6 +192,7 @@ commit, Lighthouse y capturas en la matriz de pantallas (Playwright).
 | F4 · Contacto | 4 formularios + PHP + radicado; Hablar con HL | Contacto de punta a punta (probado con `php -S` de un PHP portátil; hoy no hay PHP instalado) |
 | F5 · Inglés | Traducción con el glosario, pares de páginas y `hreflang` | Sitio bilingüe |
 | Plan R · Rediseño comercial | R0-R6 de [plan-r.md](plan-r.md): identidad, armazón, Home y Quiénes somos, Proyectos y Servicios, Gestión integral y demás, cierre | Sitio con la identidad y el orden del acta |
+| Plan V · Nueva estructura | V0-V8 de [plan-v.md](plan-v.md): base y rutas, datos (tipos, capacidades), Qué hacemos, Inicio, Quiénes somos, Cómo lo hacemos, Con quién lo hacemos, Contáctanos, cierre | Sitio con la estructura del flujograma v8 |
 | F6 · Lanzamiento | En espera de la aprobación oficial: acceso al hosting, `.htaccess` 301/410, sitemap, GA4 y Search Console, control de calidad final, respaldo de WordPress, cambio y seguimiento por 2 semanas. Recompilar y publicar después de cada 1 de enero (el año del pie se fija al compilar) | Producción |
 
 **En paralelo:** redacción en español durante F1-F3 a partir de lo extraído; el inglés se traduce sobre

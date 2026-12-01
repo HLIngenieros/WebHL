@@ -373,7 +373,11 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     **V7 cerrado (1-dic):** Contáctanos con encabezado único (6.1), texto de cada buzón (6.2-6.5, garantías 6.4) y campos de la
     lámina 54 (industria y tipo en Cotizar; categorías de compra 5.6 en Proveedor; sin «Inicio estimado» ni servicio); 6.6-6.8;
     `/vacantes` con C.1, proceso de selección C.3 y funciones (C.2); entradas C.7/C.8.
-  - **Siguiente paso:** V8 · Cierre (inglés, suite completa, Lighthouse, revisión de formularios, docs v3.0). F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
+    **V8 · Cierre del Plan V (1-dic):** inglés de V0-V7 revisado; 427 pruebas, presupuesto OK, Lighthouse móvil 98-99
+    (Inicio LCP 2,2 s y Qué hacemos 2,1 s: se revisan en F6), `unslop` sin señales; confirmación sin JS con el texto 6.7;
+    guía visual y especificación v3.0. Impeccable actualizado a v4.12.1.
+  - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
+    editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
     en el hosting al desplegar en F6 (decisión 13-nov; vigilar el orden entre `mod_rewrite` y `mod_alias`: `http://www…` a
     una URL vieja debe llegar a `https://hlingenieros.com/<destino>` en un salto, o máximo dos). El proveedor de producción (`anthropic` con clave,

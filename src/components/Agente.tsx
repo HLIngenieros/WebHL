@@ -54,7 +54,7 @@ const T = {
     hola: "Hi, I'm the HL assistant. I can help you find the right team or answer questions about projects, services or job openings. What do you need?",
     escriba: 'Type your question…', enviar: 'Send', nota: 'AI answers based on what we publish · check the source',
     buscando: 'Searching the site and documents', fuentes: 'Sources', recomiendo: 'I recommend', obien: 'Or:', porConfirmar: 'number to be confirmed',
-    sugerencias: ['I want a quote for a project', 'I want to be a supplier', "I'm looking for a job"],
+    sugerencias: ["I'd like a quote for a project", "I'd like to become a supplier", "I'm looking for a job"],
     etico: 'This assistant does not take ethics reports. For your peace of mind, they are handled only through the Ethics line: it is confidential, goes straight to the Ethics Committee and may be anonymous.',
     sinIa: 'Your message was not sent to the AI',
     falla: 'The assistant is not available right now. You can write or call us and we will get back to you.',

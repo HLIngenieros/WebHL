@@ -1,14 +1,15 @@
 # Guía visual · Grupo HL
 
-Versión 2.0 · 2026-11-12 (Plan R)
+Versión 3.0 · 2026-12-01 (Plan V: nueva estructura; la identidad es la de la v2.0)
 
 Cómo se ve y cómo se mueve el sitio del Grupo HL. Es la referencia obligatoria durante el desarrollo:
 si un componente nuevo no encaja en estas reglas, primero se ajusta la guía y luego el código.
 
-- **Origen:** acta GHL-WEB-001 de la reunión de inicio con el área comercial (10-nov-2026), su anexo
-  "Parámetros de diseño" y la maqueta aprobada [design/maquetas/rediseno.html](../design/maquetas/rediseno.html)
-  (12-nov). Plan y decisiones: [plan-r.md](plan-r.md). La v1.5 (Archivo, acentos por sección, radio 0)
-  queda en el historial de git.
+- **Origen:** identidad del acta GHL-WEB-001 (10-nov-2026), su anexo "Parámetros de diseño" y la maqueta
+  aprobada [design/maquetas/rediseno.html](../design/maquetas/rediseno.html) (12-nov; [plan-r.md](plan-r.md)).
+  **v3.0 (1-dic):** estructura y contenido del flujograma v8 (30-nov, [plan-v.md](plan-v.md)) y su maqueta
+  [design/maquetas/plan-v.html](../design/maquetas/plan-v.html); colores, tipos, formas y movimiento no cambian.
+  La v1.5 (Archivo, acentos por sección, radio 0) queda en el historial de git.
 - **Valores:** [design/tokens.css](../design/tokens.css) es la única fuente de verdad. Esta guía nombra
   tokens y no repite valores salvo como referencia.
 - **Contraste:** `python design/contraste.py` cada vez que cambia un color; debe terminar en OK.
@@ -23,8 +24,8 @@ como adorno.
 
 **Principios**
 
-1. **Cada página lleva exactamente lo que define el acta** (§10). Nada de bloques, datos ni gráficas
-   que no estén ahí.
+1. **Cada página lleva exactamente lo que define su lámina de flujo** (flujograma v8, §10). Nada de
+   bloques, datos ni gráficas que no estén ahí.
 2. **La evidencia manda.** Cifras de obra, años, toneladas y horas hombre antes que adjetivos.
 3. **Un azul que hace casi todo; un naranja puntual.** La escala azul resuelve fondos, texto, acción y
    bandas oscuras; el naranja marca un dato, una cota o un punto activo (≤ 5 % de la pantalla).
@@ -193,10 +194,13 @@ Nunca sobre el video del Home.
 
 ## 7. Componentes
 
-- **Cabecera:** logo, menú de 6 pestañas (Quiénes somos · Proyectos · Servicios · Gestión integral ·
-  Noticias · Contacto) y ES/EN. Sobre el video del Home es transparente; al bajar, o en las demás
-  páginas, es azul 900. La pestaña activa y el hover se marcan con una línea naranja de 2 px que se mide
-  de izquierda a derecha. Sin botón de cotizar. En móvil: logo + botón "Menú" (panel con barrido).
+- **Barra superior (v3.0):** franja azul noche sobre la cabecera con Únete a nuestro equipo · Proveedores ·
+  Buzón ético · teléfono · ES/EN; se va al bajar. En móvil vive dentro del panel del menú.
+- **Cabecera:** logo y menú de 6 pestañas (Inicio · Quiénes somos · Qué hacemos · Cómo lo hacemos · Con
+  quién lo hacemos · Contáctanos); las etiquetas viven en `ui.ts` y las rutas no cambian con ellas. Sobre
+  el video del Home es transparente; al bajar, o en las demás páginas, es azul 900. La pestaña activa y el
+  hover se marcan con una línea naranja de 2 px que se mide de izquierda a derecha. Sin botón de cotizar.
+  Menú completo desde 1200 px; por debajo, logo + botón "Menú" (`popover` con barrido).
 - **Botones:** primario `--accent` con texto `--accent-ink`; sobre azul noche, relleno naranja con
   `--hl-tinta` o borde blanco. Poppins 600, radio 4 px, flecha que avanza 5 px al pasar el cursor.
 - **Chips y filtros:** radio 22 px, fondo `--paper`; activo en `--accent` con `--accent-ink`.
@@ -205,8 +209,11 @@ Nunca sobre el video del Home.
 - **Cifra:** cota encima, número en `--accent` (Poppins 700, tabular), unidad en Poppins 600, línea en
   `--muted`. Si la cifra es una reducción, el signo va en naranja.
 - **Campo de formulario:** etiqueta siempre visible; foco con anillo azul de 2 px (`--focus-ring`).
-- **Pie (todas las páginas):** azul 950. Oficina principal y teléfono, enlaces complementarios
-  (términos, datos, vacantes, acreedores, documentos públicos), sellos ISO y redes. Nada más.
+- **Pie (todas las páginas):** azul 950. Oficina principal y teléfono; Navegación (las 6 pestañas); "Con
+  HL" (Únete · Proveedores · Buzón ético · Información para acreedores · Documentos públicos · Tratamiento
+  de datos · Términos); sellos ISO y redes. Nada más.
+- **Pasos numerados (v3.0):** burbujas de eje de 32 px con su número, unidas por un eje que se traza al
+  entrar en pantalla (proceso de selección, ruta crítica). El número solo va cuando el orden importa.
 - **"Hablar con HL":** se mantiene como botón flotante que abre el agente.
 
 ---
@@ -229,20 +236,20 @@ pantalla; `prefers-reduced-motion` pone las duraciones en 0 y muestra el estado 
 | **Barrido entre páginas** | La página entrante se descubre de derecha a izquierda (View Transitions) | `--ease-barrido` | `--t-vista` |
 | **Escalonado** | Listas y grillas entran en cascada | `--ease-izaje` | `--t-escalon` por elemento, máx. 6 |
 
-**Firma por página** (sobre el contenido del acta, sin agregar contenido):
+**Firma por página** (sobre el contenido del flujograma, sin agregar contenido):
 
 | Página | Firma |
 |---|---|
-| Home | Video de fondo en bucle con botón de pausa (póster en móvil y con movimiento reducido); el lema se iza; las cifras se miden y cuentan; dos cintas de logos en sentidos opuestos |
+| Inicio | Video de fondo en bucle con botón de pausa (póster en móvil y con movimiento reducido); el slogan se iza; las cifras se miden y cuentan; el tríptico de tipos de proyecto se dibuja (trazo) |
 | Quiénes somos | Línea del tiempo como tira de negativos: el año corre con dígitos rodantes y el hito se revela; recorrido automático con pausa. Mapa de presencia con pulso en el país activo |
-| Proyectos | En el mapa, los puntos caen como estacas de topografía; al filtrar, las tarjetas se reacomodan (FLIP); la ficha 3.1 sube como panel y las cantidades se miden con su cota |
-| Servicios | Al elegir una especialidad, sus 3 proyectos entran en cascada |
-| Gestión integral | La estructura 3D de la política; las Reglas de Oro se encienden en secuencia; las letras de PIENSA® responden al elegirlas; los indicadores cuentan |
-| Noticias | Al filtrar por categoría, las notas entran en cascada |
-| Contacto | Formularios por hojas animados (isla actual) |
+| Qué hacemos | Los tipos de proyecto se dibujan; en el mapa, los puntos caen como estacas de topografía; al filtrar, las tarjetas se reacomodan (FLIP); la ficha sube como panel y las cantidades se miden con su cota |
+| Cómo lo hacemos | Ruta crítica del modelo ready-to-build: el marcador avanza por planear · comprar · construir · entregar con su avance y cronograma; anillos ISO; la estructura 3D de la política; las Reglas de Oro se encienden en secuencia; las letras de PIENSA® responden al elegirlas; los indicadores cuentan |
+| Con quién lo hacemos | Clientes por industria en columnas; las noticias entran en cascada |
+| Contáctanos | Formularios por hojas animados; el radicado cae como tablero de aeropuerto |
+| Únete a nuestro equipo | Tablero de vacantes con conteo, filtros que reacomodan y órdenes que se despliegan; el eje del proceso de selección se traza |
 
-Bucles permitidos: el video del Home, las cintas de logos, el pulso del mapa, la estructura 3D de
-Gestión integral y el punto de "Hablar con HL". Todo bucle se detiene fuera de pantalla y con la
+Bucles permitidos: el video del Home, las cintas de logos, el pulso del mapa, la estructura 3D de la
+política y el punto de "Hablar con HL". Todo bucle se detiene fuera de pantalla y con la
 pestaña oculta.
 
 ---
@@ -264,19 +271,18 @@ pestaña oculta.
 
 ---
 
-## 10. Contenido por página (acta, exacto)
+## 10. Contenido por página (flujograma v8, exacto)
 
 | Página | Contenido |
 |---|---|
-| 1 · Home | Video de fondo con el texto (solo el título), cifras relevantes y sección de clientes |
-| 2 · Quiénes somos | Slogan, línea del tiempo, misión, visión y valores, presencia por países (sin direcciones) |
-| 3 · Proyectos | Minería, cemento y otros proyectos; mapa, filtros y ficha 3.1 (datos generales, fotos, cantidades) |
-| 4 · Servicios | Mecánico, civil, eléctrico e instrumentación; 3 proyectos por servicio que filtran hacia la ficha |
-| 5 · Gestión integral | Certificados, indicadores de seguridad, política SGI, Reglas de Oro, PIENSA®, herramientas |
-| 6 · Noticias | Blog con adjudicaciones, iniciativas y eventos |
-| 7 · Contacto | Solo formularios: cotizar, proveedores, buzón ético, trabaja con HL (sin sedes) |
-| Pie (todas) | Oficina principal, teléfono, redes, sellos ISO y enlaces complementarios |
-| Complementarias | Términos y condiciones, tratamiento de datos, vacantes, acreedores y documentos públicos |
+| Inicio | Hero con video (slogan, subtítulo, 2 botones) · cifras · tipos de proyecto · para quién lo hacemos (clientes por industria) |
+| Quiénes somos | Propuesta de valor · línea del tiempo (con «Hoy») · misión y 6 valores · presencia regional |
+| Qué hacemos | Encabezado · tipos de proyecto (prevalencia) · industrias (Minería y Cemento primero) · procura + 4 disciplinas · explorador (mapa y filtros) · ficha |
+| Cómo lo hacemos | Modelo ready-to-build · certificados · indicadores · política · Reglas de Oro · PIENSA® · herramientas |
+| Con quién lo hacemos | Clientes por industria con testimonios · empresas del grupo · aliados y proveedores · nuestra gente · noticias |
+| Contáctanos | Encabezado · 4 pestañas (cotizar · ser proveedor · buzón ético · únete) · confirmación con radicado · Agente HL |
+| Pie (todas) | Oficina principal, Navegación, Con HL, sellos ISO y redes |
+| Complementarias | Únete a nuestro equipo (vacantes y proceso de selección), términos, tratamiento de datos, acreedores y documentos públicos; Noticias como blog |
 
 Las complementarias usan la plantilla de texto: H1, índice cuando el texto es largo y contenido.
 

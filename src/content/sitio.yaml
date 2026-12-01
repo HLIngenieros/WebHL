@@ -42,7 +42,7 @@
     - clave: otros
       valor: 11
       etiqueta: { es: Proyectos en otros sectores, en: Projects in other sectors }
-      texto: { es: "Energía, agua, petróleo y gas e industria, con el mismo rigor técnico.", en: "Energy, water, oil and gas and industry, with the same technical rigor." }
+      texto: { es: "Energía, agua, petróleo y gas e industria, con el mismo rigor técnico.", en: "Energy, water, oil and gas, and industry, with the same technical rigor." }
     - clave: horas
       valor: 14859207
       destacada: true

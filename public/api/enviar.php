@@ -13,7 +13,7 @@ $json = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 $lang = ($_POST['lang'] ?? '') === 'en' ? 'en' : 'es';
 
 function responder(int $codigo, array $datos): never {
-  global $json, $lang;
+  global $json, $lang, $config, $etico;
   http_response_code($codigo);
   if ($json) {
     header('Content-Type: application/json; charset=utf-8');
@@ -24,8 +24,14 @@ function responder(int $codigo, array $datos): never {
   $es = $lang === 'es';
   $volver = $es ? '/contacto/' : '/en/contact/';
   $titulo = $datos['ok'] ? ($es ? 'Solicitud recibida' : 'Request received') : ($es ? 'No se pudo enviar' : 'Could not send');
+  // Sin JavaScript, la misma confirmación que la isla (6.7); el ético solo da el radicado (puede ser anónimo).
+  $rad = '<b>' . htmlspecialchars($datos['radicado'] ?? '') . '</b>';
+  $plazo = (int) ($config['plazo'] ?? 2);
   $cuerpo = $datos['ok']
-    ? ($es ? 'Su radicado es' : 'Your reference number is') . ' <b>' . htmlspecialchars($datos['radicado']) . '</b>.'
+    ? (!empty($etico)
+      ? ($es ? "Su radicado es $rad. Guárdelo para consultar el estado de su reporte." : "Your case number is $rad. Keep it to check the status of your report.")
+      : ($es ? "Gracias. Recibimos su mensaje con el radicado $rad. El equipo indicado le responderá en un plazo de $plazo días hábiles al correo que registró."
+        : "Thank you. We received your message under reference $rad. The right team will reply within $plazo business days to the email you provided."))
     : htmlspecialchars($datos['error']) . ' ' . ($es ? 'Vuelva atrás y revise los datos.' : 'Go back and check your details.');
   echo "<!doctype html><html lang=\"$lang\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
     . "<title>$titulo · Grupo HL</title><body style=\"font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem\">"

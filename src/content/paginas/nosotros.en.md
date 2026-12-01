@@ -28,7 +28,7 @@ presencia:
   texto: As a regional developer, we take specialized teams, processes and lessons learned from Colombia to Central America, the Caribbean and the Andean region.
 bloques:
   cabecera: { titulo: Regional developer, linea: of ready-to-build projects }
-  historia: { titulo: From 1968 to the region }
+  historia: { titulo: "Since 1968, across the region" }
   hoy: { titulo: Specialized integrator, lead: "More than 650 projects in 7 countries and a deliberate decision: to focus on mission-critical ready-to-build projects for mining and cement." }
   mision: { titulo: What drives us, linea: Mission }
   presencia: { titulo: Presence across the region, linea: See the projects on the map }
