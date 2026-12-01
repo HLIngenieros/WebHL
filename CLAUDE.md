@@ -370,8 +370,10 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     H1 4.1 y ruta crítica dinámica aprobada); anillos ISO en Certificaciones; títulos de la lámina 39 y textos 4.4-4.9.
     **V6 cerrado (30-nov):** Con quién lo hacemos (`/red`) completa según la maqueta 4A; testimonios de clientes (5.4) como
     espacios «por recibir» que bloquean el lanzamiento; empresas del grupo y categorías de compra en `paginas/red.*.md`.
-  - **Siguiente paso:** V7 · Contáctanos y complementarias (campos nuevos de Cotizar, Proveedor y Únete; `/vacantes` con
-    filtro por área y proceso de selección). F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
+    **V7 cerrado (1-dic):** Contáctanos con encabezado único (6.1), texto de cada buzón (6.2-6.5, garantías 6.4) y campos de la
+    lámina 54 (industria y tipo en Cotizar; categorías de compra 5.6 en Proveedor; sin «Inicio estimado» ni servicio); 6.6-6.8;
+    `/vacantes` con C.1, proceso de selección C.3 y funciones (C.2); entradas C.7/C.8.
+  - **Siguiente paso:** V8 · Cierre (inglés, suite completa, Lighthouse, revisión de formularios, docs v3.0). F6 · Lanzamiento después (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
     en el hosting al desplegar en F6 (decisión 13-nov; vigilar el orden entre `mod_rewrite` y `mod_alias`: `http://www…` a
     una URL vieja debe llegar a `https://hlingenieros.com/<destino>` en un salto, o máximo dos). El proveedor de producción (`anthropic` con clave,

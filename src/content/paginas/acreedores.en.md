@@ -2,7 +2,7 @@
 pagina: acreedores
 lang: en
 titulo: Creditor information
-descripcion: HL Ingenieros S.A. notices and meeting calls for its creditors, under Colombian Law 1116 of 2006.
+descripcion: In compliance with Colombian Law 1116 of 2006, we publish, in chronological order, the notices and communications addressed to the creditors of HL Ingenieros S.A.
 revisionJuridica: false
 # Traducción de acreedores.es.md (F5). Los PDF están en español.
 documentos:

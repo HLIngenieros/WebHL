@@ -9,13 +9,15 @@ import './vacantes.css';
 export interface Vacante {
   id: string; titulo: string; area: string; sede: string; pais: string; modalidad: string; contrato: string;
   publicada: string; cierre: string; resumen: string; requisitos: string[];
+  /** C.2: 4 a 6 responsabilidades principales (opcional en el contrato de Power Automate). */
+  funciones?: string[];
 }
 
 const T = {
   es: {
     abiertas: 'Vacantes abiertas', abierta: 'Vacante abierta', vivo: 'Actualizado por Talento Humano', area: 'Área', sede: 'Sede', todas: 'Todas',
     nueva: 'Nueva', hace: (d: number) => (d === 0 ? 'Publicada hoy' : d === 1 ? 'Publicada ayer' : `Publicada hace ${d} días`),
-    cierra: 'Cierra', en: (d: number) => (d === 0 ? 'hoy' : d === 1 ? 'mañana' : `en ${d} días`), laVacante: 'La vacante', requisitos: 'Requisitos',
+    cierra: 'Cierra', en: (d: number) => (d === 0 ? 'hoy' : d === 1 ? 'mañana' : `en ${d} días`), laVacante: 'La vacante', funciones: 'Funciones', requisitos: 'Requisitos',
     postular: 'Postularme a esta vacante', copiar: 'Copiar enlace', copiado: 'Enlace copiado ✓',
     vacioFiltro: 'Sin vacantes con este filtro', vacio: 'Hoy no hay vacantes abiertas', vacioTxt: 'Déjenos su hoja de vida abajo: la tendremos en cuenta en las próximas convocatorias.',
     cargando: 'Cargando vacantes…', sinJs: 'Las vacantes se muestran con JavaScript activo. Puede dejar su hoja de vida en el formulario.',
@@ -23,7 +25,7 @@ const T = {
   en: {
     abiertas: 'Open positions', abierta: 'Open position', vivo: 'Updated by HR', area: 'Area', sede: 'Location', todas: 'All',
     nueva: 'New', hace: (d: number) => (d === 0 ? 'Posted today' : d === 1 ? 'Posted yesterday' : `Posted ${d} days ago`),
-    cierra: 'Closes', en: (d: number) => (d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`), laVacante: 'The role', requisitos: 'Requirements',
+    cierra: 'Closes', en: (d: number) => (d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`), laVacante: 'The role', funciones: 'Responsibilities', requisitos: 'Requirements',
     postular: 'Apply for this position', copiar: 'Copy link', copiado: 'Link copied ✓',
     vacioFiltro: 'No positions match this filter', vacio: 'No open positions today', vacioTxt: 'Leave your résumé below: we will consider it for upcoming openings.',
     cargando: 'Loading positions…', sinJs: 'Positions are shown with JavaScript enabled. You can leave your résumé in the form.',
@@ -139,7 +141,10 @@ export default function Vacantes({ lang, fuente, formulario }: { lang: Lang; fue
               </button>
               <div class="vc-detalle" id={`vc-${v.id}`} role="region" aria-label={v.titulo} inert={!abre}>
                 <div><div class="vc-cuerpo">
-                  <div><h3 class="voz-datos">{t.laVacante}</h3><p>{v.resumen}</p></div>
+                  <div><h3 class="voz-datos">{t.laVacante}</h3><p>{v.resumen}</p>
+                    {!!v.funciones?.length && (<><h3 class="voz-datos vc-sub">{t.funciones}</h3>
+                      <ul class="vc-fun">{v.funciones.map((f) => <li key={f}>{f}</li>)}</ul></>)}
+                  </div>
                   <div><h3 class="voz-datos">{t.requisitos}</h3>
                     <ul class="vc-req">{v.requisitos.map((r, j) => <li key={r} style={`--j:${j}`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l4 4 8-8" /></svg>{r}</li>)}</ul>
                   </div>

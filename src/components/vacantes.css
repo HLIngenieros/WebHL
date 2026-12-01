@@ -66,6 +66,9 @@
 @container (max-width: 640px) { .vc-cuerpo { grid-template-columns: 1fr; padding-left: var(--s3); } }
 .vc-cuerpo h3 { margin: 0 0 var(--s2); color: var(--muted); }
 .vc-cuerpo p { margin: 0; font-size: var(--fs-sm); }
+.vc-cuerpo .vc-sub { margin-top: var(--s3); }
+.vc-fun { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s1); font-size: var(--fs-sm); }
+.vc-fun li::marker { color: var(--hl-naranja); }
 .vc-req { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); font-size: var(--fs-sm); }
 .vc-req li { display: grid; grid-template-columns: 18px 1fr; gap: var(--s2); }
 .vc-req svg { width: 16px; height: 16px; margin-top: 4px; fill: none; stroke: var(--good); stroke-width: 2; }

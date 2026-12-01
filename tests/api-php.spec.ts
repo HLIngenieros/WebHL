@@ -77,7 +77,7 @@ test.describe('enviar.php (adjuntos)', () => {
   const proveedor = (archivos: [string, Blob, string][] = []) => {
     const fd = new FormData();
     for (const [k, v] of Object.entries({ intencion: 'proveedor', lang: 'es', t: '0', ley: 'si', empresa: 'Demo S.A.S.', nit: '900', nombre: 'Ana',
-      correo: 'ana@demo.com', pais: 'Colombia', categoria: 'Materiales', mensaje: 'Suministro de acero estructural certificado.' })) fd.append(k, v);
+      correo: 'ana@demo.com', categoria: 'Materiales', mensaje: 'Suministro de acero estructural certificado.' })) fd.append(k, v);
     for (const [k, b, n] of archivos) fd.append(k, b, n);
     return fetch(`${BASE}/api/enviar.php`, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
   };
@@ -102,7 +102,7 @@ test.describe('enviar.php (adjuntos)', () => {
   test('en un reporte ético anónimo el adjunto pierde su nombre original', async () => {
     const { readdirSync, statSync, readFileSync } = await import('node:fs');
     const fd = new FormData();
-    for (const [k, v] of Object.entries({ intencion: 'etico', lang: 'es', t: '0', ley: 'si', anonimo: 'si', pais: 'Colombia', tipo: 'Otra',
+    for (const [k, v] of Object.entries({ intencion: 'etico', lang: 'es', t: '0', ley: 'si', anonimo: 'si', tipo: 'Otra',
       mensaje: 'Reporte de prueba con soporte adjunto para el comité.' })) fd.append(k, v);
     fd.append('adjunto', pdf(), 'Ana_Perez_soporte.pdf');
     const antes = Date.now();

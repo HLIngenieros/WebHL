@@ -31,7 +31,8 @@ test('las hojas no avanzan sin datos válidos y el error queda enlazado al campo
 test('las 4 pestañas del acta llevan a su URL con su formulario abierto y sin sedes', async ({ page }) => {
   await page.goto('/contacto/');
   const pestanas = page.locator('.pestanas a');
-  await expect(pestanas).toHaveText([/Cotizar/, /proveedor/, /Buzón ético/, /Trabajar con HL/]);
+  await expect(pestanas).toHaveText([/Cotizar/, /proveedor/, /Buzón ético/, /Únete/]);
+  await expect(page.locator('h1')).toHaveText(/Hablemos de\s+su proyecto/);
   await expect(pestanas.first()).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.sedes')).toHaveCount(0);
   await pestanas.nth(2).click();
@@ -40,12 +41,22 @@ test('las 4 pestañas del acta llevan a su URL con su formulario abierto y sin s
   await expect(page.locator('#nav-principal a[aria-current=page]')).toHaveText('Contáctanos');
   await expect(page.locator('.fm-cod')).toHaveText('F-03');
   await expect(page.locator('#fm-adjunto')).toHaveAttribute('accept', /pdf/);
+  // V7: el encabezado es el mismo en las 4 pestañas y el ético muestra sus 4 garantías (6.4).
+  await expect(page.locator('h1')).toHaveText(/Hablemos de\s+su proyecto/);
+  await expect(page.locator('.garantias dt')).toHaveText(['Confidencial', 'Anónimo', 'Sin represalias', 'Con radicado']);
+});
+
+test('Cotizar pide industria y tipo de proyecto (6.2) y Proveedor usa las categorías de compra (5.6)', async ({ page }) => {
+  await page.goto('/contacto/');
+  await expect(page.locator('#fm-industria option')).toHaveText(['Seleccione…', 'Minería', 'Cemento', 'Otros sectores']);
+  await expect(page.locator('#fm-tipo option')).toHaveText(['Seleccione…', 'Construcción nueva', 'Ampliación', 'Repotenciación', 'Otro']);
+  await page.goto('/proveedores/');
+  await expect(page.locator('#fm-categoria option').nth(1)).toHaveText('Materiales');
 });
 
 test('no se envía sin la autorización de datos', async ({ page }) => {
   await page.goto('/proveedores/');
   for (const [id, v] of [['empresa', 'Demo'], ['nit', '900'], ['nombre', 'Ana'], ['correo', 'ana@demo.com']]) await page.fill(`#fm-${id}`, v);
-  await page.selectOption('#fm-pais', { index: 1 });
   await page.selectOption('#fm-categoria', { index: 1 });
   const seguir = page.locator('.fm-pie .fm-primario');
   await seguir.click();
@@ -80,6 +91,12 @@ test('las vacantes se filtran y "Postularme" lleva la vacante al formulario de T
   await vacantes.first().getByRole('link', { name: 'Postularme a esta vacante' }).click();
   await expect(page).toHaveURL(/\/trabaje-con-nosotros\/\?vacante=V-\d+/);
   await expect(page.locator('.fm-vacante strong')).toContainText(/^V-\d+/);
+});
+
+test('Únete a nuestro equipo muestra C.1 y el proceso de selección en 4 pasos', async ({ page }) => {
+  await page.goto('/vacantes/');
+  await expect(page.locator('h1')).toHaveText(/Construya\s+con nosotros/);
+  await expect(page.locator('.pasos h3')).toHaveText(['Postulación', 'Revisión', 'Entrevista y pruebas', 'Vinculación']);
 });
 
 test('el ícono y el punto de "Hablar con HL" usan el color del botón (sin choques de clases globales)', async ({ page }) => {

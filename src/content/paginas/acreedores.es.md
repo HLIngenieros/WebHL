@@ -2,7 +2,7 @@
 pagina: acreedores
 lang: es
 titulo: Información para acreedores
-descripcion: Convocatorias y avisos de HL Ingenieros S.A. para sus acreedores, en el marco de la Ley 1116 de 2006.
+descripcion: En cumplimiento de la Ley 1116 de 2006 publicamos, en orden cronológico, los avisos y comunicaciones dirigidos a los acreedores de HL Ingenieros S.A.
 revisionJuridica: false
 # Los 3 PDF que publica el sitio actual (descargados a public/documentos/). Estado por confirmar con HL.
 documentos:

@@ -60,7 +60,6 @@
 .fm-medidor { height: var(--stroke-mid); background: var(--line-soft); position: relative; overflow: hidden; }
 .fm-medidor i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transition: transform var(--t-rapido); }
 .fm-medidor-txt { display: flex; justify-content: space-between; color: var(--muted); }
-.fm-etica { border-left: var(--stroke-heavy) solid var(--good); padding: var(--s2) var(--s3); margin: 0 0 var(--s3); font-size: var(--fs-sm); color: var(--muted); }
 .fm-anon { display: flex; gap: var(--s2); align-items: center; padding: var(--s2) var(--s3); border: var(--stroke-thin) dashed var(--line); margin-bottom: var(--s3); cursor: pointer; }
 .fm-anon input, .fm-ley input { accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
 .fm-ley a, .fm-fallo a { color: var(--accent); }

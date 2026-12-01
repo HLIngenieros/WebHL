@@ -33,10 +33,11 @@ const ESPERA_MS = 35_000;
 const T = {
   es: {
     titulo: 'Asistente HL', ia: 'IA · responde con lo publicado', cerrar: 'Cerrar',
-    hola: 'Hola, soy el asistente del Grupo HL. Respondo con lo publicado en este sitio y le indico con quién hablar. No cotizo ni comprometo plazos.',
+    // 6.8 (flujograma v8, opción A provisional).
+    hola: 'Hola, soy el asistente de HL. Le ayudo a encontrar el área correcta o a resolver dudas sobre proyectos, servicios o vacantes. ¿Qué necesita?',
     escriba: 'Escriba su pregunta…', enviar: 'Enviar', nota: 'Respuestas con IA a partir de lo publicado · verifique en la fuente',
     buscando: 'Buscando en el sitio y los documentos', fuentes: 'Fuentes', recomiendo: 'Le recomiendo', obien: 'O bien:', porConfirmar: 'número por confirmar',
-    sugerencias: ['Quiero cotizar', '¿Tienen certificación ISO 45001?', 'Proyectos de cemento', 'Soy proveedor', 'Busco empleo'],
+    sugerencias: ['Quiero cotizar un proyecto', 'Quiero ser proveedor', 'Busco empleo'],
     etico: 'Este asistente no recibe reportes éticos. Para su tranquilidad, se atienden solo por el Buzón ético: es confidencial, llega directo al Comité de Ética y puede ser anónimo.',
     sinIa: 'Su mensaje no se envió a la IA',
     falla: 'El asistente no está disponible en este momento. Puede escribirnos o llamarnos y le respondemos.',
@@ -50,10 +51,10 @@ const T = {
   },
   en: {
     titulo: 'HL Assistant', ia: 'AI · answers from what we publish', cerrar: 'Close',
-    hola: "Hi, I'm the Grupo HL assistant. I answer from what is published on this site and point you to the right contact. I don't quote prices or commit to schedules.",
+    hola: "Hi, I'm the HL assistant. I can help you find the right team or answer questions about projects, services or job openings. What do you need?",
     escriba: 'Type your question…', enviar: 'Send', nota: 'AI answers based on what we publish · check the source',
     buscando: 'Searching the site and documents', fuentes: 'Sources', recomiendo: 'I recommend', obien: 'Or:', porConfirmar: 'number to be confirmed',
-    sugerencias: ['Request a quote', 'Are you ISO 45001 certified?', 'Cement projects', "I'm a supplier", "I'm looking for a job"],
+    sugerencias: ['I want a quote for a project', 'I want to be a supplier', "I'm looking for a job"],
     etico: 'This assistant does not take ethics reports. For your peace of mind, they are handled only through the Ethics line: it is confidential, goes straight to the Ethics Committee and may be anonymous.',
     sinIa: 'Your message was not sent to the AI',
     falla: 'The assistant is not available right now. You can write or call us and we will get back to you.',

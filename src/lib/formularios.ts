@@ -1,10 +1,11 @@
-// Formularios por intención (especificación §5, D7), en el orden de las pestañas del acta (R5). Una sola definición alimenta la isla, las páginas y,
+// Formularios por intención (especificación §5, D7), en el orden de las pestañas de Contáctanos. Una sola definición alimenta la isla, las páginas y,
 // por /api/config.json, al PHP que valida (mismos ids y obligatorios en los dos lados).
+// V7 (flujograma v8, lámina 54): cada buzón pide solo lo que dice su lámina; textos 6.1-6.7, opción A provisional.
 import type { ClaveRuta, Lang } from '../i18n/rutas';
 
 type T = Record<Lang, string>;
 export type Intencion = 'cotizacion' | 'proveedor' | 'empleo' | 'etico';
-export type TipoCampo = 'text' | 'email' | 'tel' | 'pais' | 'servicio' | 'sector' | 'opciones' | 'file';
+export type TipoCampo = 'text' | 'email' | 'tel' | 'pais' | 'categoria' | 'opciones' | 'file';
 
 export interface Campo {
   id: string;
@@ -25,8 +26,13 @@ export interface DefFormulario {
   nombre: T;
   desc: T;
   icono: string;
+  /** Texto del buzón sobre su formulario (fichas 6.2-6.5). */
+  intro: T;
+  /** Garantías del buzón ético (6.4): [título, texto]. */
+  garantias?: [T, T][];
   mensaje: T;
-  respuesta: T;
+  /** Confirmación propia; sin ella va la general con radicado (6.7). */
+  respuesta?: T;
   campos: Campo[];
 }
 
@@ -37,43 +43,51 @@ const tel: Campo = { id: 'telefono', label: { es: 'Teléfono', en: 'Phone' }, ti
 const adjunto = (es: string, en: string): Campo => ({ id: 'adjunto', label: { es: `${es} (PDF, máx. 5 MB)`, en: `${en} (PDF, max. 5 MB)` }, tipo: 'file', opcional: true, ancho: true });
 const op = (...xs: [string, string][]): T[] => xs.map(([es, en]) => ({ es, en }));
 
+/** Plazo de respuesta de 6.2 y 6.7 ("[2] días hábiles", por confirmar con Comercial). */
+export const PLAZO_DIAS = 2;
+
 export const FORMULARIOS: DefFormulario[] = [
   {
     id: 'cotizacion', codigo: 'F-01', ruta: 'contacto',
     nombre: { es: 'Cotizar un proyecto', en: 'Request a quote' },
-    desc: { es: 'Montaje mecánico, obra civil, eléctrico e instrumentación', en: 'Mechanical, civil, electrical and instrumentation' },
+    desc: { es: 'Construcción nueva, ampliación o repotenciación', en: 'New build, expansion or upgrade' },
     icono: 'M6 34h28M10 34V14l10-8 10 8v20M16 34v-9h8v9',
-    mensaje: { es: 'Alcance del proyecto: qué, dónde y para cuándo', en: 'Project scope: what, where and when' },
-    respuesta: { es: 'El equipo comercial le responde en un máximo de 2 días hábiles.', en: 'Our sales team will reply within 2 business days.' },
+    intro: {
+      es: `Cuéntenos qué necesita construir, ampliar o repotenciar. Analizaremos su proyecto desde la ejecución y le responderemos en ${PLAZO_DIAS} días hábiles.`,
+      en: `Tell us what you need to build, expand or upgrade. We will review your project from an execution standpoint and reply within ${PLAZO_DIAS} business days.`,
+    },
+    mensaje: { es: 'Descripción del proyecto: alcance, ubicación y plazo', en: 'Project description: scope, location and timing' },
     campos: [
       nombre,
       { id: 'empresa', label: { es: 'Empresa', en: 'Company' }, tipo: 'text', auto: 'organization' },
       { ...correo, label: { es: 'Correo corporativo', en: 'Business email' } },
       tel,
+      { id: 'industria', label: { es: 'Industria', en: 'Industry' }, tipo: 'opciones',
+        opciones: op(['Minería', 'Mining'], ['Cemento', 'Cement'], ['Otros sectores', 'Other sectors']) },
+      { id: 'tipo', label: { es: 'Tipo de proyecto', en: 'Project type' }, tipo: 'opciones',
+        opciones: op(['Construcción nueva', 'New build'], ['Ampliación', 'Expansion'], ['Repotenciación', 'Upgrade'], ['Otro', 'Other']) },
       { id: 'pais', label: { es: 'País de la obra', en: 'Project country' }, tipo: 'pais' },
-      { id: 'servicio', label: { es: 'Servicio', en: 'Service' }, tipo: 'servicio' },
-      { id: 'sector', label: { es: 'Sector', en: 'Sector' }, tipo: 'sector' },
-      { id: 'inicio', label: { es: 'Inicio estimado', en: 'Expected start' }, tipo: 'opciones',
-        opciones: op(['Este trimestre', 'This quarter'], ['Este año', 'This year'], ['Próximo año', 'Next year'], ['En estudio', 'Under study']) },
       adjunto('Pliego o alcance', 'Scope or bid documents'),
     ],
   },
   {
     id: 'proveedor', codigo: 'F-02', ruta: 'proveedores',
     nombre: { es: 'Ser proveedor', en: 'Become a supplier' },
-    desc: { es: 'Inscripción y precalificación', en: 'Registration and prequalification' },
+    desc: { es: 'Inscripción en la base de proveedores', en: 'Registration in our supplier base' },
     icono: 'M4 28h22V12H4zM26 18h6l4 5v5H26M10 32a3 3 0 1 0 0-.1M30 32a3 3 0 1 0 0-.1',
+    intro: {
+      es: 'Inscriba su empresa en nuestra base de proveedores. Compras revisa cada inscripción y le contactará cuando haya una necesidad de su categoría.',
+      en: 'Register your company in our supplier base. Procurement reviews every registration and will contact you when there is a need in your category.',
+    },
     mensaje: { es: 'Productos o servicios que ofrece', en: 'Products or services you offer' },
-    respuesta: { es: 'Compras revisa su inscripción y le escribe en un máximo de 5 días hábiles.', en: 'Procurement will review your registration and reply within 5 business days.' },
     campos: [
       { id: 'empresa', label: { es: 'Razón social', en: 'Company name' }, tipo: 'text', auto: 'organization' },
       { id: 'nit', label: { es: 'NIT / RUC', en: 'Tax ID' }, tipo: 'text' },
       { ...nombre, label: { es: 'Persona de contacto', en: 'Contact person' } },
       correo,
-      { id: 'pais', label: { es: 'País', en: 'Country' }, tipo: 'pais' },
-      { id: 'categoria', label: { es: 'Categoría', en: 'Category' }, tipo: 'opciones',
-        opciones: op(['Materiales', 'Materials'], ['Equipos y alquiler', 'Equipment and rental'], ['Subcontrato de obra', 'Construction subcontract'], ['Transporte', 'Transport'], ['Servicios profesionales', 'Professional services']) },
-      adjunto('Presentación de la empresa', 'Company profile'),
+      // Las categorías de compra de Con quién lo hacemos (5.6): una sola fuente, `paginas/red.*.md`.
+      { id: 'categoria', label: { es: 'Categoría', en: 'Category' }, tipo: 'categoria' },
+      adjunto('Portafolio', 'Company portfolio'),
     ],
   },
   {
@@ -81,27 +95,38 @@ export const FORMULARIOS: DefFormulario[] = [
     nombre: { es: 'Buzón ético', en: 'Ethics line' },
     desc: { es: 'Confidencial, puede ser anónimo', en: 'Confidential, may be anonymous' },
     icono: 'M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9zM14 20l4 4 8-8',
+    intro: {
+      es: 'Un canal para reportar conductas contrarias a la ética, la ley o nuestras políticas.',
+      en: 'A channel to report conduct contrary to ethics, the law or our policies.',
+    },
+    garantias: [
+      [{ es: 'Confidencial', en: 'Confidential' }, { es: 'Solo lo revisa el comité de ética.', en: 'Only the ethics committee reviews it.' }],
+      [{ es: 'Anónimo', en: 'Anonymous' }, { es: 'Puede reportar sin dar su nombre.', en: 'You can report without giving your name.' }],
+      [{ es: 'Sin represalias', en: 'No retaliation' }, { es: 'Protegemos a quien reporta de buena fe.', en: 'We protect anyone who reports in good faith.' }],
+      [{ es: 'Con radicado', en: 'With a reference' }, { es: 'Siga su caso con un número.', en: 'Follow your case with a number.' }],
+    ],
     mensaje: { es: 'Describa lo ocurrido: qué, cuándo y dónde', en: 'Describe what happened: what, when and where' },
-    respuesta: { es: 'Su reporte va directo al Comité de Ética, sin pasar por el asistente ni por el registro comercial. Guarde el radicado para consultar su estado.', en: 'Your report goes straight to the Ethics Committee, bypassing the assistant and sales records. Keep the reference number to check its status.' },
+    respuesta: { es: 'Su reporte va directo al comité de ética, sin pasar por el asistente ni por el registro comercial. Guarde el radicado para consultar su estado.', en: 'Your report goes straight to the ethics committee, bypassing the assistant and sales records. Keep the reference number to check its status.' },
     campos: [
       { ...nombre, identifica: true },
       { ...correo, label: { es: 'Correo para seguimiento', en: 'Email for follow-up' }, identifica: true },
-      { id: 'pais', label: { es: 'País', en: 'Country' }, tipo: 'pais' },
-      { id: 'tipo', label: { es: 'Tipo de situación', en: 'Type of concern' }, tipo: 'opciones',
+      { id: 'tipo', label: { es: 'Tipo de reporte', en: 'Type of report' }, tipo: 'opciones',
         opciones: op(['Conflicto de interés', 'Conflict of interest'], ['Fraude o soborno', 'Fraud or bribery'], ['Acoso', 'Harassment'], ['Seguridad y salud', 'Health and safety'], ['Otra', 'Other']) },
       adjunto('Soporte', 'Supporting document'),
     ],
   },
   {
     id: 'empleo', codigo: 'F-04', ruta: 'trabaje',
-    nombre: { es: 'Trabajar con HL', en: 'Work with HL' },
+    nombre: { es: 'Únete a nuestro equipo', en: 'Join our team' },
     desc: { es: 'Hoja de vida para obra u oficina', en: 'Résumé for site or office roles' },
     icono: 'M8 18a12 10 0 0 1 24 0zM6 18h28M20 8v-2M14 26h12v8H14z',
+    intro: {
+      es: '¿Quiere construir con nosotros? Consulte las vacantes abiertas o déjenos su hoja de vida para futuros procesos en obra y oficina.',
+      en: 'Want to build with us? See our open positions or leave your résumé for future openings on site and in the office.',
+    },
     mensaje: { es: 'Experiencia y cargo al que aspira', en: 'Experience and the role you are seeking' },
-    respuesta: { es: 'Si su perfil coincide con una vacante, Talento Humano lo contactará.', en: 'If your profile matches an opening, our HR team will contact you.' },
     campos: [
       nombre, correo, tel,
-      { id: 'pais', label: { es: 'País de residencia', en: 'Country of residence' }, tipo: 'pais' },
       { id: 'area', label: { es: 'Área', en: 'Area' }, tipo: 'opciones',
         opciones: op(['Obra', 'Site'], ['Ingeniería', 'Engineering'], ['HSE', 'HSE'], ['Administración', 'Administration']) },
       { id: 'cv', label: { es: 'Hoja de vida (PDF, máx. 5 MB)', en: 'Résumé (PDF, max. 5 MB)' }, tipo: 'file', ancho: true },
@@ -131,10 +156,12 @@ export const TEXTOS = {
     pistas: ['Los campos se revisan al salir de cada uno', 'Sea concreto: alcance, lugar y plazo', 'Falta la autorización de datos', 'Listo para enviar'],
     obligatorio: 'Este campo es obligatorio.', correoMal: 'Revise el correo (ejemplo: nombre@empresa.com).', pdfMal: 'Adjunte un PDF de máximo 5 MB.',
     minimo: 'Mínimo', faltan: 'Faltan', caracteres: 'caracteres', suficiente: 'Suficiente', escriba: 'Escriba al menos',
-    ley1: 'Autorizo a Grupo HL (HL Ingenieros S.A., HL Infraestructura S.A.S. y ECOHL S.A.S.) a tratar mis datos personales para atender esta solicitud, según la', ley2: 'política de tratamiento de datos', ley3: '(Ley 1581 de 2012).',
+    // 6.6 (texto legal, lo valida Jurídica). El correo de datos personales está por definir: se remite a la política.
+    ley1: 'Autorizo a HL Ingenieros S.A. y a las empresas del Grupo HL a tratar mis datos personales para atender esta solicitud, conforme a la', ley2: 'Política de Tratamiento de Datos Personales M-TI-001', ley3: 'y a la Ley 1581 de 2012. Puedo conocer, actualizar, rectificar o suprimir mis datos por los canales de esa política.',
     anonimo: 'Enviar de forma anónima (sin nombre ni correo)', anonimoSi: 'Anónimo', identidad: 'Identidad',
-    etica: 'Canal confidencial. HL no toma represalias contra quien reporta de buena fe.',
     recibida: 'Solicitud recibida', radicado: 'Radicado', buzon: 'Buzón', otraVez: 'Enviar otra solicitud',
+    // 6.7
+    gracias: (r: string) => `Gracias. Recibimos su mensaje con el radicado ${r}. El equipo indicado le responderá en un plazo de ${PLAZO_DIAS} días hábiles al correo que registró.`,
     postulacion: 'Postulación a', quitar: 'Quitar ×', vacante: 'Vacante',
     fallo: 'No se pudo enviar. Revise su conexión e intente de nuevo, o escriba a', otro: 'Otro',
   },
@@ -145,35 +172,27 @@ export const TEXTOS = {
     pistas: ['Fields are checked as you leave each one', 'Be specific: scope, location and timing', 'Data authorization is missing', 'Ready to send'],
     obligatorio: 'This field is required.', correoMal: 'Check the email (e.g. name@company.com).', pdfMal: 'Attach a PDF of up to 5 MB.',
     minimo: 'Minimum', faltan: '', caracteres: 'characters left', suficiente: 'Enough', escriba: 'Write at least',
-    ley1: 'I authorize Grupo HL (HL Ingenieros S.A., HL Infraestructura S.A.S. and ECOHL S.A.S.) to process my personal data to handle this request, under its', ley2: 'data processing policy', ley3: '(Colombian Law 1581 of 2012).',
+    ley1: 'I authorize HL Ingenieros S.A. and the Grupo HL companies to process my personal data to handle this request, under the', ley2: 'Personal Data Processing Policy M-TI-001', ley3: 'and Colombian Law 1581 of 2012. I can access, update, correct or delete my data through the channels in that policy.',
     anonimo: 'Send anonymously (no name or email)', anonimoSi: 'Anonymous', identidad: 'Identity',
-    etica: 'Confidential channel. HL does not retaliate against anyone reporting in good faith.',
     recibida: 'Request received', radicado: 'Reference', buzon: 'Inbox', otraVez: 'Send another request',
+    gracias: (r: string) => `Thank you. We received your message under reference ${r}. The right team will reply within ${PLAZO_DIAS} business days to the email you provided.`,
     postulacion: 'Applying for', quitar: 'Remove ×', vacante: 'Position',
     fallo: 'The request could not be sent. Check your connection and try again, or write to', otro: 'Other',
   },
 } as const;
 
-/** Textos de cada página de formulario (título del documento, H1 en dos líneas y entrada). */
-export const PAGINAS: Record<Intencion, { titulo: T; h1: [T, T]; lead: T }> = {
-  cotizacion: {
-    titulo: { es: 'Contacto', en: 'Contact' },
-    h1: [{ es: 'Hablemos de', en: "Let's talk about" }, { es: 'su proyecto', en: 'your project' }],
-    lead: { es: 'Escríbanos por el motivo que corresponda: cada solicitud llega al equipo indicado y recibe un radicado.', en: 'Write to us for the right reason: each request reaches the right team and gets a reference number.' },
-  },
-  proveedor: {
-    titulo: { es: 'Proveedores', en: 'Suppliers' },
-    h1: [{ es: 'Sea proveedor', en: 'Become a' }, { es: 'de HL', en: 'HL supplier' }],
-    lead: { es: 'Inscriba su empresa para participar en nuestras compras y subcontratos. Compras revisa cada inscripción.', en: 'Register your company to take part in our purchasing and subcontracting. Procurement reviews every registration.' },
-  },
-  empleo: {
-    titulo: { es: 'Trabaje con nosotros', en: 'Careers' },
-    h1: [{ es: 'Construya', en: 'Build your' }, { es: 'con nosotros', en: 'career with us' }],
-    lead: { es: 'Buscamos gente que cumple, en obra y en oficina. Déjenos su hoja de vida y la tendremos en cuenta en las vacantes que se abran.', en: 'We look for people who deliver, on site and in the office. Leave us your résumé and we will consider it for upcoming openings.' },
-  },
-  etico: {
-    titulo: { es: 'Buzón ético', en: 'Ethics line' },
-    h1: [{ es: 'Reporte', en: 'Report' }, { es: 'con confianza', en: 'with confidence' }],
-    lead: { es: 'Un canal confidencial para reportar conductas contrarias a la ética, la ley o nuestras políticas. Puede hacerlo de forma anónima.', en: 'A confidential channel to report conduct contrary to ethics, the law or our policies. You may do so anonymously.' },
-  },
+/** Encabezado único de Contáctanos (6.1) para las 4 pestañas; cada URL conserva su título de documento. */
+export const ENCABEZADO = {
+  h1: [{ es: 'Hablemos de', en: "Let's talk about" }, { es: 'su proyecto', en: 'your project' }] as [T, T],
+  lead: {
+    es: 'Elija el motivo de su mensaje y lo recibirá el equipo indicado. Cada solicitud recibe un radicado: transparencia y seguimiento desde el primer contacto.',
+    en: 'Choose the reason for your message and the right team will receive it. Every request gets a reference number: transparency and follow-up from the first contact.',
+  } as T,
+};
+export const TITULOS: Record<Intencion, T> = {
+  cotizacion: { es: 'Contáctanos', en: 'Contact us' },
+  proveedor: { es: 'Proveedores', en: 'Suppliers' },
+  // /vacantes ya se titula «Únete a nuestro equipo»: esta pestaña no repite el título.
+  empleo: { es: 'Envíe su hoja de vida', en: 'Send your résumé' },
+  etico: { es: 'Buzón ético', en: 'Ethics line' },
 };

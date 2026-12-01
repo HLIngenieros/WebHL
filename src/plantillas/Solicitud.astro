@@ -1,16 +1,16 @@
 ---
-// Contacto (acta, R5): solo los 4 formularios, en pestañas y sin sedes. Cada pestaña es un enlace a su URL
-// (Contacto, Proveedores, Buzón ético, Trabaje con nosotros), así funciona sin JS y cada una tiene su título.
-// Con `vacantes`, es la página /vacantes del pie (R-9; ajuste 13-nov): sin pestañas ni formulario, el tablero a todo
-// el ancho y un enlace a Trabaje con HL; "Postularme" lleva allá la vacante en la URL (el flujo sigue congelado).
+// Contáctanos (flujograma v8, lámina 54): encabezado único (6.1), 4 pestañas y, sobre cada formulario, el texto de su
+// buzón (6.2-6.5; garantías 6.4 en el ético). Cada pestaña es un enlace a su URL (Contacto, Proveedores, Buzón ético,
+// Trabaje con nosotros), así funciona sin JS y cada una tiene su título de documento.
+// Con `vacantes`, es Únete a nuestro equipo (/vacantes, lámina 60): encabezado C.1, tablero (filtro por área y vacantes
+// desplegables), proceso de selección C.3 y postulación en Trabaje con HL con la vacante en la URL (el flujo sigue congelado).
 import Base from '../layouts/Base.astro';
 import Pod from '../components/Pod.astro';
 import Pestanas from '../components/Pestanas.astro';
 import Formulario from '../components/Formulario';
 import Vacantes from '../components/Vacantes';
 import { cargar } from '../lib/datos';
-import { bloque } from '../lib/contenido';
-import { FORMULARIOS, PAGINAS, formulario, type Intencion } from '../lib/formularios';
+import { FORMULARIOS, ENCABEZADO, TITULOS, formulario, type Intencion } from '../lib/formularios';
 import { ruta, type Lang } from '../i18n/rutas';
 import { PAISES } from '../i18n/ui';
 
@@ -19,59 +19,89 @@ const { lang, alterno, intencion, vacantes = false } = Astro.props;
 const { datos } = await cargar();
 const sitio = datos.sitio[0].data;
 const def = formulario(intencion);
+const red = (datos.paginas.find((p) => p.data.pagina === 'red' && p.data.lang === lang)
+  ?? datos.paginas.find((p) => p.data.pagina === 'red' && p.data.lang === 'es'))!.data;
+
+// C.1 y C.3, opción A provisional.
 const VACANTES = {
-  titulo: { es: 'Vacantes', en: 'Jobs' },
-  h1: [{ es: 'Vacantes', en: 'Open' }, { es: 'abiertas', en: 'positions' }],
-  lead: { es: 'Cargos abiertos hoy en obra y en oficina. Elija uno y postúlese con su hoja de vida.', en: 'Positions open today on site and in the office. Pick one and apply with your résumé.' },
+  titulo: { es: 'Únete a nuestro equipo', en: 'Join our team' },
+  h1: [{ es: 'Construya', en: 'Build' }, { es: 'con nosotros', en: 'with us' }],
+  lead: { es: 'Buscamos gente que cumple para proyectos de misión crítica en minería y cemento. Consulte las vacantes abiertas en obra y oficina en toda la región.', en: 'We look for people who deliver on mission-critical mining and cement projects. See our open positions on site and in the office across the region.' },
+  proceso: { es: 'Proceso de selección', en: 'Selection process' },
+  pasos: [
+    [{ es: 'Postulación', en: 'Application' }, { es: 'Envíe su hoja de vida en la vacante.', en: 'Send your résumé through the position.' }],
+    [{ es: 'Revisión', en: 'Review' }, { es: 'Talento Humano revisa su perfil y le contacta.', en: 'HR reviews your profile and contacts you.' }],
+    [{ es: 'Entrevista y pruebas', en: 'Interview and tests' }, { es: 'Evaluamos con usted sus competencias técnicas.', en: 'We assess your technical skills together.' }],
+    [{ es: 'Vinculación', en: 'Onboarding' }, { es: 'Exámenes médicos, documentos y bienvenida al equipo.', en: 'Medical exams, paperwork and welcome to the team.' }],
+  ],
 };
-const pagina = vacantes ? VACANTES : PAGINAS[intencion];
-const porOrden = <X extends { data: { orden: number } }>(xs: X[]) => [...xs].sort((a, b) => a.data.orden - b.data.orden);
+const titulo = vacantes ? VACANTES.titulo : TITULOS[intencion];
+const h1 = vacantes ? VACANTES.h1 : ENCABEZADO.h1;
 
 const opciones = {
   pais: Object.entries(PAISES).map(([c, n]) => [c, n[lang]] as [string, string]),
-  // R-5: EPC ya no es especialidad, pero el proyecto completo se sigue cotizando.
-  servicio: [lang === 'es' ? 'Proyecto completo (EPC / llave en mano)' : 'Full project (EPC / turnkey)', ...porOrden(datos.capacidades).map((s) => bloque(s.data, lang).nombre)],
-  // "Otros proyectos" es una categoría del explorador: el formulario ya ofrece "Otro".
-  sector: porOrden(datos.sectores).filter((s) => s.id !== 'otros').map((s) => bloque(s.data, lang).nombre),
+  // Ser proveedor usa las categorías de compra de Con quién lo hacemos (5.6).
+  categoria: red.categorias ?? [],
 };
 const enlaces = Object.fromEntries(FORMULARIOS.map((f) => [f.id, ruta(f.ruta, lang)])) as Record<Intencion, string>;
 const buzones = sitio.contacto.buzones;
 ---
-<Base titulo={pagina.titulo[lang]} descripcion={pagina.lead[lang]} lang={lang} alterno={alterno}>
+<Base titulo={titulo[lang]} descripcion={vacantes ? VACANTES.lead[lang] : def.intro[lang]} lang={lang} alterno={alterno}>
   {vacantes ? (
   <section class="wrap vac">
     <header class="vac-cab">
       <div>
-        <Pod forma="rotulo" codigo={def.codigo} nombre={pagina.titulo[lang]} />
-        <h1><span class="l"><span>{pagina.h1[0][lang]}</span></span> <span class="l"><span>{pagina.h1[1][lang]}</span></span></h1>
+        <Pod forma="rotulo" codigo={def.codigo} nombre={titulo[lang]} />
+        <h1><span class="l"><span>{h1[0][lang]}</span></span> <span class="l"><span>{h1[1][lang]}</span></span></h1>
       </div>
       <div class="vac-txt">
-        <p class="lead aparece" style="--i:2">{pagina.lead[lang]}</p>
+        <p class="lead aparece" style="--i:2">{VACANTES.lead[lang]}</p>
         <a class="ver-vac aparece" style="--i:3" href={`${enlaces.empleo}#formulario`}>{lang === 'es' ? 'Enviar mi hoja de vida sin una vacante' : 'Send my résumé without a position'} <span aria-hidden="true">→</span></a>
       </div>
     </header>
     <div class="tablero-vacantes" id="vacantes">
       <Vacantes client:load lang={lang} fuente="/api/vacantes.json" formulario={enlaces.empleo} />
     </div>
+    <section class="proceso" aria-labelledby="proceso-t">
+      <h2 class="h2-barra" id="proceso-t">{VACANTES.proceso[lang]}</h2>
+      <ol class="pasos revela">
+        {VACANTES.pasos.map(([t, d], i) => (
+          <li style={`--i:${i}`}>
+            <span class="paso-n voz-datos" aria-hidden="true">{i + 1}</span>
+            <h3>{t[lang]}</h3>
+            <p>{d[lang]}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   </section>
   ) : (
   <section class="wrap solicitud">
     <header class="cab">
-      <Pod forma="rotulo" codigo={def.codigo} nombre={pagina.titulo[lang]} />
-      <h1><span class="l"><span>{pagina.h1[0][lang]}</span></span> <span class="l"><span>{pagina.h1[1][lang]}</span></span></h1>
-      <p class="lead aparece" style="--i:2">{pagina.lead[lang]}</p>
-      <p class="buzon voz-datos aparece" style="--i:3">
-        <span>{lang === 'es' ? 'Llega a' : 'Goes to'}</span> <a href={`mailto:${buzones[intencion]}`}>{buzones[intencion]}</a>
-      </p>
-      {intencion === 'empleo' && (
-        <a class="ver-vac aparece" style="--i:4" href={ruta('vacantes', lang)}>{lang === 'es' ? 'Ver vacantes abiertas' : 'See open positions'} <span aria-hidden="true">→</span></a>
-      )}
+      <Pod forma="rotulo" codigo={def.codigo} nombre={titulo[lang]} />
+      <h1><span class="l"><span>{h1[0][lang]}</span></span> <span class="l"><span>{h1[1][lang]}</span></span></h1>
+      <p class="lead aparece" style="--i:2">{ENCABEZADO.lead[lang]}</p>
     </header>
 
     <div class="lado">
       <Pestanas etiqueta={lang === 'es' ? 'Formularios' : 'Forms'} items={FORMULARIOS.map((f) => ({
         href: enlaces[f.id], nombre: f.nombre[lang], desc: f.desc[lang], icono: f.icono, actual: f.id === intencion, punteada: f.id === 'etico',
       }))} />
+
+      <div class="buzon-intro">
+        <p class="intro">{def.intro[lang]}</p>
+        {def.garantias && (
+          <dl class="garantias">
+            {def.garantias.map(([t, d]) => <div><dt>{t[lang]}</dt><dd>{d[lang]}</dd></div>)}
+          </dl>
+        )}
+        <p class="buzon voz-datos">
+          <span>{lang === 'es' ? 'Llega a' : 'Goes to'}</span> <a href={`mailto:${buzones[intencion]}`}>{buzones[intencion]}</a>
+        </p>
+        {intencion === 'empleo' && (
+          <a class="ver-vac" href={ruta('vacantes', lang)}>{lang === 'es' ? 'Ver vacantes abiertas' : 'See open positions'} <span aria-hidden="true">→</span></a>
+        )}
+      </div>
 
       <div class="caja-form" id="formulario" transition:name="formulario">
         <Formulario client:load lang={lang} accion="/api/enviar.php" politica={ruta('datos', lang)}
@@ -89,20 +119,66 @@ const buzones = sitio.contacto.buzones;
   @media (min-width: 960px) { .cab { position: sticky; top: calc(var(--bar-h) + var(--s4)); } }
   h1 { margin: 0; }
   .lead { margin: 0; }
-  .buzon { margin: 0; padding: var(--s2) var(--s3); border-left: var(--stroke-heavy) solid var(--accent); color: var(--muted); }
-  .buzon a { color: var(--accent); text-decoration: none; }
-  .buzon a:hover { text-decoration: underline; }
   .lado { display: grid; gap: var(--s4); min-width: 0; }
   .caja-form { scroll-margin-top: calc(var(--bar-h) + var(--s3)); }
+
+  /* Texto del buzón: una entrada corta, las garantías del ético en una regla de cuatro y el buzón de destino. */
+  .buzon-intro { display: grid; gap: var(--s3); justify-items: start; }
+  .intro { margin: 0; max-width: var(--measure); font-size: var(--fs-lead); line-height: var(--lh-text); }
+  .garantias { margin: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--stroke-mid) solid var(--good); }
+  .garantias > div { padding: var(--s2) var(--s3) 0 0; }
+  .garantias > div + div { padding-left: var(--s3); border-left: var(--stroke-thin) solid var(--line); }
+  .garantias dt { font-weight: var(--fw-strong); color: var(--ink); }
+  .garantias dd { margin: var(--s1) 0 0; font-size: var(--fs-sm); color: var(--muted); }
+  @media (max-width: 719.98px) {
+    .garantias { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s3); }
+    .garantias > div + div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  }
+  .buzon { margin: 0; color: var(--muted); }
+  .buzon a { color: var(--accent); text-decoration: none; }
+  .buzon a:hover { text-decoration: underline; }
 
   .ver-vac { justify-self: start; color: var(--accent); font-weight: var(--fw-strong); text-decoration: none; }
   .ver-vac span { display: inline-block; transition: transform var(--t-rapido) var(--ease-izaje); }
   .ver-vac:hover span { transform: translateX(4px); }
-  /* Vacantes: cabecera en dos columnas y el tablero a todo el ancho. */
+  /* Vacantes: cabecera en dos columnas, el tablero a todo el ancho y el proceso de selección al final. */
   .vac { display: grid; gap: var(--s5); padding-block: var(--s6); }
   .vac-cab { display: grid; gap: var(--s4); align-items: end; }
   .vac-cab > div:first-child { display: grid; gap: var(--s3); }
   .vac-txt { display: grid; gap: var(--s3); justify-items: start; }
   @media (min-width: 960px) { .vac-cab { grid-template-columns: 7fr 5fr; gap: var(--s6); } }
   .tablero-vacantes { min-width: 0; }
+
+  /* Proceso de selección (C.3): cuatro estaciones sobre un eje que se traza al entrar en pantalla (firma Trazo). */
+  .proceso { display: grid; gap: var(--s4); padding-top: var(--s4); }
+  .pasos { --eje: 32px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+  /* El eje va del centro de la burbuja 1 al de la 4: tres columnas y tres separaciones. */
+  .pasos::before, .pasos::after { width: calc(3 * ((100% - 3 * var(--s4)) / 4 + var(--s4))); }
+  .pasos::before { content: ''; position: absolute; left: calc(var(--eje) / 2); top: calc(var(--eje) / 2); height: var(--stroke-mid); background: var(--line);
+    transform-origin: left; transform: scaleX(1); }
+  .pasos::after { content: ''; position: absolute; left: calc(var(--eje) / 2); top: calc(var(--eje) / 2); height: var(--stroke-mid); background: var(--hl-naranja);
+    transform-origin: left; transform: scaleX(0); transition: transform var(--t-trazo) var(--ease-plano); }
+  .pasos li { position: relative; z-index: 1; display: grid; gap: var(--s1); align-content: start; }
+  .paso-n { width: var(--eje); height: var(--eje); border-radius: 50%; display: grid; place-items: center; letter-spacing: 0;
+    background: var(--bg); border: var(--stroke-mid) solid var(--accent); color: var(--accent); margin-bottom: var(--s2);
+    transition: background var(--t-rapido) var(--ease-izaje), color var(--t-rapido) var(--ease-izaje); transition-delay: calc(var(--i) * 180ms); }
+  .pasos h3 { margin: 0; font-size: var(--fs-h3); }
+  .pasos p { margin: 0; color: var(--muted); max-width: 28ch; }
+  /* Sin JS o con movimiento reducido, todo queda encendido. */
+  :global(html:not(.js)) .pasos::after, .pasos:global(.visible)::after { transform: scaleX(1); }
+  .pasos:global(.visible) .paso-n { background: var(--accent); color: var(--accent-ink); }
+  @media (max-width: 719.98px) {
+    .pasos { grid-template-columns: 1fr; gap: var(--s3); }
+    .pasos::before, .pasos::after { left: calc(var(--eje) / 2 - 1px); right: auto; top: calc(var(--eje) / 2); bottom: calc(var(--eje) / 2); width: var(--stroke-mid); height: auto; transform-origin: top; }
+    .pasos::after { transform: scaleY(0); }
+    :global(html:not(.js)) .pasos::after, .pasos:global(.visible)::after { transform: scaleY(1); }
+    .pasos li { grid-template-columns: var(--eje) 1fr; column-gap: var(--s3); }
+    .paso-n { grid-row: span 2; margin: 0; }
+    /* El eje termina en la burbuja 4: el último paso tapa el resto con el fondo. */
+    .pasos li:last-child { background: var(--bg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pasos::after { transform: none !important; transition: none; }
+    .paso-n { transition: none; background: var(--accent); color: var(--accent-ink); }
+  }
 </style>

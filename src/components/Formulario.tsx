@@ -13,7 +13,7 @@ interface Props {
   /** La pestaña abierta (R5): el motivo lo elige la página, no el formulario. */
   inicial: Intencion;
   buzones: Record<Intencion, string>;
-  opciones: { pais: [string, string][]; servicio: string[]; sector: string[] };
+  opciones: { pais: [string, string][]; categoria: string[] };
 }
 
 type Estado = 'editando' | 'enviando' | 'ok' | 'error';
@@ -106,8 +106,8 @@ export default function Formulario({ lang, accion, politica, inicial, buzones, o
       'aria-describedby': err[c.id] ? `fm-e-${c.id}` : undefined,
       onBlur: (e: Event) => marcar(c.id, revisar(c, (e.target as HTMLInputElement).value)),
     };
-    const lista = c.tipo === 'pais' ? [...opciones.pais.map(([, n]) => n), tx.otro] : c.tipo === 'servicio' ? opciones.servicio
-      : c.tipo === 'sector' ? [...opciones.sector, tx.otro] : c.opciones?.map((o) => o[lang]);
+    const lista = c.tipo === 'pais' ? [...opciones.pais.map(([, n]) => n), tx.otro]
+      : c.tipo === 'categoria' ? [...opciones.categoria, tx.otro] : c.opciones?.map((o) => o[lang]);
     if (lista) return (
       <select {...props} value={val[c.id] ?? ''} onChange={(e) => poner(c, (e.target as HTMLSelectElement).value)}>
         <option value="">{tx.seleccione}</option>
@@ -133,10 +133,7 @@ export default function Formulario({ lang, accion, politica, inicial, buzones, o
   const hojaDatos = (
     <>
       {def.id === 'etico' && (
-        <>
-          <p class="fm-etica">{tx.etica}</p>
-          <label class="fm-anon"><input type="checkbox" name="anonimo" value="si" checked={anon} onChange={(e) => setAnon((e.target as HTMLInputElement).checked)} /> <span>{tx.anonimo}</span></label>
-        </>
+        <label class="fm-anon"><input type="checkbox" name="anonimo" value="si" checked={anon} onChange={(e) => setAnon((e.target as HTMLInputElement).checked)} /> <span>{tx.anonimo}</span></label>
       )}
       <div class="fm-campos">{visibles.map(campo)}</div>
     </>
@@ -233,7 +230,7 @@ export default function Formulario({ lang, accion, politica, inicial, buzones, o
             <p class="voz-datos fm-recibida" ref={titulo as never} tabIndex={-1}>{tx.recibida}</p>
             <div class="fm-sello voz-datos">{tx.radicado}<Rodillo texto={radicado} /></div>
             <div class="fm-traza" aria-hidden="true" />
-            <p>{def.respuesta[lang]}</p>
+            <p>{def.respuesta?.[lang] ?? tx.gracias(radicado)}</p>
             <p class="voz-datos">{tx.buzon}: {buzones[def.id]}</p>
             <button type="button" class="fm-btn" onClick={reiniciar}>{tx.otraVez}</button>
           </div>

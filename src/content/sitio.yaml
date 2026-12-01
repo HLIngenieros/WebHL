@@ -81,6 +81,8 @@
     - "Cifras del Inicio (1.5): proyectos en cemento, minería y otros sectores y horas hombre totales; hoy son provisionales (fichas publicadas). Gerencia completa con el registro de proyectos."
     - "Logos de clientes que pide el flujograma (1.9) y faltan, con autorización: Cementos Diamante, thyssenkrupp Polysius y Aguas de Aburrá."
     - "D7: confirmar que existen los buzones cotizaciones@, proveedores@, talento@ y buzonetico@ (o indicar los reales)."
+    - "Contáctanos (6.2 y 6.7): plazo de respuesta de 2 días hábiles por confirmar con Comercial (constante PLAZO_DIAS en src/lib/formularios.ts)."
+    - "Autorización de datos (6.6): correo de datos personales para la frase final; mientras tanto remite a la política M-TI-001. Lo valida Jurídica."
     - "Vacantes (congelado por decisión de Juan David, 21-oct; sigue con Power Automate): crear la lista \"Vacantes\" en SharePoint y el flujo de Power Automate que publica /api/vacantes.json en el hosting (requiere acceso FTP/SFTP)."
     - "Remitente no-reply@hlingenieros.com autorizado en SPF/DKIM y prueba de envío (mail) en el hosting."
     - "Agente (D3): proveedor de IA de producción (Gerencia y TI: Claude en Microsoft Foundry o Azure OpenAI; comparativo en la guía del agente §3) y su clave en el .env del hosting (hl-privado/, fuera de public_html)."
