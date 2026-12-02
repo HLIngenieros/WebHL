@@ -397,6 +397,13 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     HL" en minúsculas y blanco sobre el hero (`html.barra-inmersa`); `.voz-etiqueta` para etiquetas de campo y metadatos (la mono
     queda para datos y para las placas del tablero de vacantes). 478 pruebas, presupuesto OK, Lighthouse móvil: Inicio 99 (LCP 2,1 s),
     Quiénes somos 100 (LCP 1,1 s).
+  - **LCP y PDF (2-dic):** Lighthouse con red real (`--throttling-method=devtools`) mostró el problema que la simulación
+    escondía: en Qué hacemos el LCP de texto esperaba al cambio de fuente (3,4 s). `Base.astro` precarga Poppins 700 y Open Sans
+    salvo en el Home (barra inmersa), y el póster del Home sirve en celulares (< 600 px) un recorte vertical 400 × 800 del tercio
+    visible (29 KB, antes 47 KB, y más nítido). Simulado: Inicio 1,9 s, Qué hacemos 1,7 s; red real: Qué hacemos 2,2 s. Incrustar el
+    CSS (`inlineStylesheets`) se probó y no ayuda. `design/documentos.mjs` rehecho con la estructura del Plan V y la identidad v3
+    (portada como el hero B, eslogan del Inicio en lugar del lema D2, sin Visión; «Líneas de servicio» pasa a «Qué hacemos»:
+    tipos, industrias y capacidades) y con salida en los mismos nombres que `public/documentos/` (aprobar = copiar).
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
@@ -418,8 +425,8 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
   - **Ojo F4:** el PHP se prueba con un PHP portátil (`HL_FORM_PRUEBA=1 php -S 127.0.0.1:8080 -t dist`;
     escribe los correos en el temporal en vez de enviarlos). En el hosting, el remitente
     `no-reply@hlingenieros.com` debe quedar autorizado en SPF/DKIM o los correos caerán en spam.
-  - **Decisiones de F3 con efecto visible:** sin precarga de fuente (primera visita: un instante con el
-    respaldo); indicadores de la visión con reglas a ancho completo (mezclan días y %); logos de asociadas
+  - **Decisiones de F3 con efecto visible:** ~~sin precarga de fuente~~ (cambiado el 2-dic: se precargan Poppins 700 y Open
+    Sans fuera del Home); indicadores de la visión con reglas a ancho completo (mezclan días y %); logos de asociadas
     sobre placa blanca (modo oscuro); sedes con su ciudad real (Santo Domingo).
   - **Ojo en desarrollo:** tras cambiar integraciones o dependencias, reiniciar `npm run dev` (Astro 7
     admite un solo servidor de desarrollo y uno de vista previa a la vez; las pruebas usan la vista previa en

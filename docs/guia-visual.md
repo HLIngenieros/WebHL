@@ -302,7 +302,9 @@ Las complementarias usan la plantilla de texto: H1, índice cuando el texto es l
 
 Presupuesto vigente (CLAUDE.md): Lighthouse ≥ 95 en móvil, LCP < 2,0 s, CLS < 0,05, INP < 200 ms, JS ≤ 30
 KB gz por página (explorador ≤ 100 KB). Tres familias reducidas y un video: el LCP del Home lo pone el
-póster, el video no se precarga y las fuentes no bloquean el pintado.
+póster (en celulares vertical, un recorte de 400 × 800 del tercio visible), el video no se precarga y las fuentes no
+bloquean el pintado. Fuera del Home se precargan Poppins 700 y Open Sans (H1 y entradilla: el LCP de texto esperaba al
+cambio de fuente); el Home no, porque le quitaban ancho de banda al póster (2-dic).
 
 ## 13. Pendientes que completan esta guía
 

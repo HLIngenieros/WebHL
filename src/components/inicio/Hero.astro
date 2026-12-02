@@ -3,7 +3,7 @@
 // abajo para que el video mande. Una cota de plano encima; a la izquierda el slogan en tres frases (la última en naranja), a la
 // derecha el subtítulo y los dos botones (Qué hacemos · Cotizar). Capa --velo-hero (densa abajo, franja arriba para el menú). El póster es el LCP; el video (sitio.video) se agrega después del evento load, solo en escritorio,
 // sin movimiento reducido ni ahorro de datos. Sin video, el póster hace un acercamiento lento.
-import { Picture } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import poster from '../../assets/proyectos/planta-columbus/1.jpg';
 import { frases } from '../../lib/inicio';
 import type { Lang } from '../../i18n/rutas';
@@ -14,12 +14,22 @@ interface Props { lang: Lang; titulo: string; subtitulo: string; botones: [Boton
 const { lang, titulo, subtitulo, botones, video } = Astro.props;
 const lineas = frases(titulo);
 const flecha = 'M5 12h14M13 6l6 6-6 6';
+// Póster (LCP). En un celular vertical el hero recorta la foto por el alto y solo se ve el tercio central: se sirve ese
+// recorte (400 × 800) a resolución completa; pesa la mitad y se ve más nítido que la de 960 px estirada (LCP, 2-dic).
+const formatos = ['avif', 'webp'] as const;
+const vertical = await Promise.all(formatos.map((format) => getImage({ src: poster, width: 400, height: 800, fit: 'cover', format })));
+const ancha = await Promise.all(formatos.map((format) => getImage({ src: poster, widths: [640, 960, 1200], sizes: '100vw', format })));
+const jpg = await getImage({ src: poster, widths: [640, 960, 1200], sizes: '100vw', format: 'jpg' });
 ---
 <section class="hero" aria-labelledby="lema" data-video={video ? JSON.stringify(video) : undefined}>
-  <Picture
-    src={poster} alt="" widths={[640, 960, 1200]} sizes="100vw" formats={['avif', 'webp']}
-    loading="eager" fetchpriority="high" class="hero-poster"
-  />
+  <picture>
+    {vertical.map((v, i) => <source media="(max-width: 599px)" srcset={v.src} type={`image/${formatos[i]}`} />)}
+    {ancha.map((v, i) => <source srcset={v.srcSet.attribute} sizes="100vw" type={`image/${formatos[i]}`} />)}
+    <img
+      src={jpg.src} srcset={jpg.srcSet.attribute} sizes="100vw" alt="" width={poster.width} height={poster.height}
+      loading="eager" fetchpriority="high" decoding="async" class="hero-poster"
+    />
+  </picture>
   <div class="hero-velo" aria-hidden="true"></div>
   <span class="hero-umbral" aria-hidden="true"></span>
   <div class="hero-txt">

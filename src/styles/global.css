@@ -4,7 +4,8 @@
 @import "tailwindcss";
 
 /* Fuentes reducidas por design/fuente.py (Latin-1 y tipografía; Plex Mono solo mayúsculas, cifras y signos)
-   a partir de Fontsource 5.2.6. Sin precarga: el respaldo con métricas ajustadas evita saltos. */
+   a partir de Fontsource 5.2.6. El respaldo con métricas ajustadas evita saltos; Base.astro precarga Poppins 700 y Open Sans
+   fuera del Home (2-dic: el LCP de texto esperaba al cambio de fuente). */
 @font-face { font-family: "Poppins"; font-display: swap; font-weight: 500; src: url("/fonts/poppins-500.woff2") format("woff2"); }
 @font-face { font-family: "Poppins"; font-display: swap; font-weight: 600; src: url("/fonts/poppins-600.woff2") format("woff2"); }
 @font-face { font-family: "Poppins"; font-display: swap; font-weight: 700; src: url("/fonts/poppins-700.woff2") format("woff2"); }
