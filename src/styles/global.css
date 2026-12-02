@@ -420,7 +420,7 @@
     position: fixed; inset: auto 0 0; margin: 0 auto; padding: 0; width: min(1240px, 100%); max-width: none;
     height: calc(100dvh - var(--s5)); max-height: none; overflow: auto; overscroll-behavior: contain;
     background: var(--bg); color: var(--ink); border: var(--border) solid var(--line); border-bottom: 0;
-    border-top: 3px solid var(--hl-naranja); border-radius: var(--r-card) var(--r-card) 0 0;
+    border-top: 0; border-radius: var(--r-card) var(--r-card) 0 0;
     box-shadow: var(--sombra-card);
   }
   .panel-ficha::backdrop { background: color-mix(in srgb, var(--azul-950) 70%, transparent); }
@@ -428,6 +428,9 @@
   .panel-barra {
     position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: var(--s2) var(--s3);
     background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: var(--border) solid var(--line);
+    /* Línea naranja del panel como franja interior: el radio del panel la recorta pareja (como borde superior grueso se
+       adelgazaba en las esquinas redondeadas, 2-dic). */
+    box-shadow: inset 0 3px 0 var(--hl-naranja);
   }
   .panel-cerrar {
     min-height: 44px; padding: 0 var(--s3); display: inline-flex; align-items: center; gap: var(--s2);
