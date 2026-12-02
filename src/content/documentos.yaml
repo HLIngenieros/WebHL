@@ -6,37 +6,37 @@
   carpeta: portafolio
   titulo: { es: "Portafolio de proyectos", en: "Project portfolio" }
   descripcion:
-    es: "20 proyectos seleccionados con cliente, lugar, servicios y cifras"
-    en: "20 selected projects with client, location, services and figures"
+    es: "20 proyectos con cliente, lugar, tipo, capacidades y cifras"
+    en: "20 projects with client, location, type, capabilities and figures"
   pdf: { es: portafolio/hl-portafolio-de-proyectos.pdf, en: portafolio/hl-portafolio-de-proyectos-en.pdf }
   area: Comercial
   emisor: Grupo HL
-  actualizado: '2026-10-21'
-  datosClave: "20 proyectos seleccionados con cliente, lugar, servicios y cifras"
+  actualizado: '2026-12-02'
+  datosClave: "20 proyectos con cliente, lugar, tipo, capacidades y cifras"
 - id: brochure
   orden: 2
   carpeta: brochures
   titulo: { es: "Brochure corporativo", en: "Company profile" }
   descripcion:
-    es: "Quiénes somos, valores, líneas de servicio, sectores, certificaciones y presencia"
-    en: "Who we are, values, service lines, sectors, certifications and presence"
+    es: "Quiénes somos, misión, valores, qué hacemos, certificaciones y presencia"
+    en: "Who we are, mission, values, what we do, certifications and presence"
   pdf: { es: brochures/hl-brochure-corporativo.pdf, en: brochures/hl-brochure-corporativo-en.pdf }
   area: Comunicaciones
   emisor: Grupo HL
-  actualizado: '2026-10-21'
-  datosClave: "Quiénes somos, valores, líneas de servicio, sectores, certificaciones y presencia"
-- id: lineas-de-servicio
+  actualizado: '2026-12-02'
+  datosClave: "Quiénes somos, misión, valores, qué hacemos, certificaciones y presencia"
+- id: que-hacemos
   orden: 3
   carpeta: brochures
-  titulo: { es: "Líneas de servicio", en: "Service lines" }
+  titulo: { es: "Qué hacemos", en: "What we do" }
   descripcion:
-    es: "Las 7 líneas: alcance, recursos, normas y proyectos de referencia"
-    en: "The 7 lines: scope, resources, standards and reference projects"
-  pdf: { es: brochures/hl-lineas-de-servicio.pdf, en: brochures/hl-lineas-de-servicio-en.pdf }
+    es: "Tipos de proyecto, industrias y capacidades, con sus proyectos de referencia"
+    en: "Project types, industries and capabilities, with their reference projects"
+  pdf: { es: brochures/hl-que-hacemos.pdf, en: brochures/hl-que-hacemos-en.pdf }
   area: Comercial
   emisor: Grupo HL
-  actualizado: '2026-10-21'
-  datosClave: "Las 7 líneas: alcance, recursos, normas y proyectos de referencia"
+  actualizado: '2026-12-02'
+  datosClave: "Tipos de proyecto, industrias y capacidades, con sus proyectos de referencia"
 - id: politica-gestion-integral
   orden: 4
   carpeta: politicas
@@ -47,20 +47,20 @@
   pdf: { es: politicas/hl-politica-de-gestion-integral.pdf, en: politicas/hl-politica-de-gestion-integral-en.pdf }
   area: Calidad
   emisor: Grupo HL
-  actualizado: '2026-10-21'
+  actualizado: '2026-12-02'
   datosClave: "Compromisos con clientes, gente, comunidades y grupo; base de valores y sistema de gestión"
 - id: reglas-de-oro
   orden: 5
   carpeta: politicas
   titulo: { es: "Reglas de Oro HSE y PIENSA®", en: "HSE Golden Rules and PIENSA®" }
   descripcion:
-    es: "Las 10 Reglas de Oro, la metodología PIENSA® y las prácticas de la cultura de seguridad"
-    en: "The 10 Golden Rules, the PIENSA® method and safety culture practices"
+    es: "Las 10 Reglas de Oro y la metodología PIENSA®"
+    en: "The 10 Golden Rules and the PIENSA® method"
   pdf: { es: politicas/hl-reglas-de-oro-hse.pdf, en: politicas/hl-reglas-de-oro-hse-en.pdf }
   area: HSE
   emisor: Grupo HL
-  actualizado: '2026-10-21'
-  datosClave: "Las 10 Reglas de Oro, la metodología PIENSA® y las prácticas de la cultura de seguridad"
+  actualizado: '2026-12-02'
+  datosClave: "Las 10 Reglas de Oro y la metodología PIENSA®"
 - id: sedes-y-contacto
   orden: 7
   carpeta: directorio
@@ -71,7 +71,7 @@
   pdf: { es: directorio/hl-sedes-y-contacto.pdf, en: directorio/hl-sedes-y-contacto-en.pdf }
   area: Comunicaciones
   emisor: Grupo HL
-  actualizado: '2026-10-21'
+  actualizado: '2026-12-02'
   datosClave: "Las 4 sedes con dirección y teléfono, y los canales en línea por tipo de solicitud"
 - id: politica-datos
   orden: 6

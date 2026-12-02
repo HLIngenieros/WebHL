@@ -404,6 +404,7 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     CSS (`inlineStylesheets`) se probó y no ayuda. `design/documentos.mjs` rehecho con la estructura del Plan V y la identidad v3
     (portada como el hero B, eslogan del Inicio en lugar del lema D2, sin Visión; «Líneas de servicio» pasa a «Qué hacemos»:
     tipos, industrias y capacidades) y con salida en los mismos nombres que `public/documentos/` (aprobar = copiar).
+    Juan David los aprobó: publicados los 12 PDF y `documentos.yaml` al día (`que-hacemos` reemplaza a `lineas-de-servicio`).
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
