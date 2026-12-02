@@ -1,0 +1,346 @@
+<!-- Maqueta (2-dic-2026): hero del Inicio con menos saturación y mejor jerarquía, y desproporciones del resto del sitio.
+     1 · Hero: Hoy (referencia) y tres direcciones A · B · C, cada una en escritorio (1440) y celular (390).
+     2 · Escala tipográfica: hoy vs. propuesta.
+     3 · Desproporciones encontradas en el recorrido (capturas a 1440 px) y su ajuste.
+     Mismo contenido, misma foto del póster (el video la reemplaza), identidad v3.0 (azul #003399 + naranja #FF6633).
+     Abrir con doble clic. -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero y proporciones · maqueta</title>
+<style>
+@font-face{font-family:"Poppins";font-weight:500;src:url("../../public/fonts/poppins-500.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;src:url("../../public/fonts/poppins-600.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-weight:700;src:url("../../public/fonts/poppins-700.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:300 800;src:url("../../public/fonts/open-sans-var.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url("../../public/fonts/plex-mono-500.woff2") format("woff2")}
+:root{
+  --a50:#EEF2FB;--a100:#D9E2F6;--a200:#B3C5EC;--a300:#8FB0F0;--a600:#003399;--a800:#00226A;--a900:#071A40;--a950:#040F26;
+  --naranja:#FF6633;--tinta:#14181C;--ink:#14181C;--muted:#56606A;--line:#D5DBE3;--paper:#EEF2FB;
+  --f-tit:"Poppins",system-ui,sans-serif;--f-txt:"Open Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+::selection{background:var(--a200);color:var(--ink)}
+body{margin:0;background:#E4E8EF;color:var(--ink);font:400 17px/1.6 var(--f-txt)}
+h1,h2,h3{margin:0;font-family:var(--f-tit);text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1480px;margin:0 auto;padding:0 32px}
+.doc-cab{padding:56px 0 24px}
+.doc-cab h1{font-size:36px;line-height:1.15;letter-spacing:-.02em}
+.doc-cab p{max-width:72ch;color:var(--muted);margin-top:12px}
+.sec{padding:48px 0 24px}
+.sec>h2{font-size:28px;letter-spacing:-.02em;line-height:1.2}
+.sec>h2::before{content:"";display:block;width:48px;height:4px;background:var(--naranja);margin-bottom:16px}
+.sec>p{color:var(--muted);max-width:72ch;margin-top:8px}
+
+/* ---------- Opción ---------- */
+.opcion{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px}
+.opcion-cab{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.opcion-cab h3{font-size:22px;letter-spacing:-.01em}
+.opcion-cab .tag{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--a600);border:1px solid var(--a200);padding:6px 8px;border-radius:4px}
+.opcion-cab .tag.rec{background:var(--a600);color:#fff;border-color:var(--a600)}
+.opcion-cab p{flex-basis:100%;color:var(--muted);max-width:90ch;font-size:16px}
+.marcos{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:start}
+@media (max-width:1100px){.marcos{grid-template-columns:1fr}}
+.marco{container-type:inline-size;position:relative;overflow:hidden;border-radius:4px;background:var(--a950)}
+.marco.esc{aspect-ratio:1440/860}
+.marco.cel{width:330px;height:690px;justify-self:center}
+.leyenda{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.notas{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;font-size:15px;line-height:1.5}
+.notas div{border-top:1px solid var(--line);padding-top:10px}
+.notas b{font-family:var(--f-tit);font-weight:600;display:block;margin-bottom:2px}
+
+/* ---------- Hero (común) ---------- */
+.hero{position:absolute;inset:0;color:#fff;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform-origin:60% 50%;animation:acercar 26s ease-in-out infinite alternate}
+@keyframes acercar{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+.velo{position:absolute;inset:0;z-index:-1}
+/* cabecera */
+.top{position:absolute;left:0;right:0;top:0;height:2.5cqi;display:flex;justify-content:flex-end;align-items:center;gap:1.7cqi;padding:0 8.3cqi;font:500 max(9px,.9cqi)/1 var(--f-tit);color:var(--a100);border-bottom:1px solid rgba(255,255,255,.12)}
+.nav{position:absolute;left:0;right:0;top:2.5cqi;height:5.6cqi;display:flex;align-items:center;justify-content:space-between;padding:0 8.3cqi}
+.logo{display:flex;align-items:center;gap:.6cqi;font:700 max(12px,1.45cqi)/1 var(--f-tit);letter-spacing:-.01em}
+.logo i{width:2.8cqi;height:2.8cqi;border-radius:50%;background:#fff;color:var(--a600);display:grid;place-items:center;font:700 max(10px,1.2cqi)/1 var(--f-tit);font-style:normal}
+.menu{display:flex;gap:2.1cqi;font:600 max(9px,1.05cqi)/1 var(--f-tit)}
+.menu span:first-child{box-shadow:0 .25cqi 0 -.05cqi var(--naranja);padding-bottom:.4cqi}
+.btn-menu{display:none}
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:4px;font:600 15px/1 var(--f-tit);white-space:nowrap}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.btn.pri{background:var(--naranja);color:var(--tinta)}
+.btn.sec{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.btn.enlace{padding:0 4px;color:#fff;height:48px;box-shadow:inset 0 -1px 0 rgba(255,255,255,.45);border-radius:0}
+.pausa{position:absolute;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.45);background:rgba(7,26,64,.4)}
+.pausa svg{width:12px;height:12px;fill:#fff}
+/* Hablar con HL */
+.hablar{position:absolute;right:6cqi;bottom:2cqi;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:4px;font:700 14px/1 var(--f-tit);letter-spacing:.12em;text-transform:uppercase;background:var(--a600);color:#fff}
+.hablar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75}
+.hablar.nuevo{letter-spacing:0;text-transform:none;font-weight:600;font-size:15px;background:#fff;color:var(--a800)}
+.hablar.nuevo::after{content:"";width:8px;height:8px;border-radius:50%;background:#2B714E}
+
+/* celular: cabecera corta */
+@container (max-width:600px){
+  .top{display:none}
+  .nav{top:0;height:64px;padding:0 20px}
+  .logo{font-size:17px;gap:8px}.logo i{width:34px;height:34px;font-size:14px}
+  .menu{display:none}
+  .btn-menu{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.12em;border:1px solid rgba(255,255,255,.5);padding:12px 12px;border-radius:4px}
+  .hablar,.hablar.nuevo{left:0;right:0;bottom:0;height:56px;border-radius:0;justify-content:center}
+}
+
+/* ---------- HOY (referencia) ---------- */
+.hoy .velo{background:linear-gradient(90deg,rgba(4,15,38,.88) 0%,rgba(4,15,38,.78) 50%,rgba(4,15,38,.62) 100%)}
+.hoy .txt{position:absolute;left:8.3cqi;right:8.3cqi;top:16cqi}
+.hoy h1{font:700 min(5.3cqi,76px)/1.04 var(--f-tit);letter-spacing:-.02em}
+.hoy h1 span{display:block}
+.hoy h1 span:last-child{text-decoration:underline .06em var(--naranja);text-underline-offset:.16em}
+.hoy .sub{margin-top:1.7cqi;max-width:46ch;color:var(--a50);font:500 min(2.1cqi,30px)/1.4 var(--f-tit)}
+.hoy .acc{display:flex;gap:8px;margin-top:2.8cqi}
+.hoy .pausa{right:2.2cqi;bottom:6.5cqi}
+@container (max-width:600px){
+  .hoy .txt{left:20px;right:20px;top:96px}
+  .hoy h1{font-size:32px}.hoy .sub{font-size:19px;margin-top:16px}
+  .hoy .acc{flex-direction:column;align-items:flex-start;margin-top:24px}
+  .hoy .pausa{right:20px;bottom:76px}
+}
+
+/* ---------- A · Jerarquía en tres tiempos ---------- */
+.a .velo{background:linear-gradient(90deg,rgba(4,15,38,.86) 0%,rgba(4,15,38,.62) 42%,rgba(4,15,38,.12) 100%),linear-gradient(0deg,rgba(4,15,38,.5) 0%,rgba(4,15,38,0) 35%)}
+.a .txt{position:absolute;left:8.3cqi;width:min(48cqi,700px);top:50%;transform:translateY(-38%)}
+.a .regla{display:block;width:48px;height:4px;background:var(--naranja);margin-bottom:max(20px,1.7cqi)}
+.a h1{font:500 clamp(30px,3.9cqi,56px)/1.1 var(--f-tit);letter-spacing:-.02em;color:var(--a100)}
+.a h1 span{display:block}
+.a h1 span:last-child{font-weight:700;color:#fff}
+.a .sub{margin-top:max(20px,1.7cqi);max-width:44ch;color:#C9D5EE;font:400 clamp(16px,1.3cqi,19px)/1.6 var(--f-txt)}
+.a .acc{display:flex;gap:20px;align-items:center;margin-top:max(28px,2.8cqi);flex-wrap:wrap}
+.a .pausa{right:6cqi;bottom:6.4cqi}
+@container (max-width:600px){
+  .a .velo{background:linear-gradient(0deg,rgba(4,15,38,.92) 0%,rgba(4,15,38,.7) 55%,rgba(4,15,38,.35) 100%)}
+  .a .txt{left:20px;right:20px;width:auto;top:auto;bottom:84px;transform:none}
+  .a h1{font-size:30px}
+  .a .acc{gap:12px}
+  .a .pausa{right:20px;top:76px;bottom:auto}
+}
+
+/* ---------- B · Anclado abajo, el video manda ---------- */
+.b .velo{background:linear-gradient(0deg,rgba(4,15,38,.94) 0%,rgba(4,15,38,.78) 30%,rgba(4,15,38,.2) 62%,rgba(4,15,38,0) 75%),linear-gradient(180deg,rgba(4,15,38,.55) 0%,rgba(4,15,38,0) 22%)}
+.b .txt{position:absolute;left:8.3cqi;right:8.3cqi;bottom:7.2cqi;display:grid;grid-template-columns:7fr 5fr;gap:4cqi;align-items:end}
+.b h1{font:600 clamp(30px,3.6cqi,52px)/1.1 var(--f-tit);letter-spacing:-.02em}
+.b h1 span{display:block}
+.b h1 span:last-child{color:var(--naranja)}
+.b .der{padding-left:2.2cqi;border-left:1px solid rgba(255,255,255,.22)}
+.b .sub{max-width:40ch;color:#C9D5EE;font:400 clamp(15px,1.2cqi,18px)/1.6 var(--f-txt)}
+.b .acc{display:flex;gap:20px;align-items:center;margin-top:max(20px,2cqi);flex-wrap:wrap}
+.b .pausa{right:8.3cqi;top:10.5cqi}
+.b .cota{position:absolute;left:8.3cqi;right:8.3cqi;bottom:3.4cqi;height:9px;border-left:1px solid rgba(255,255,255,.4);border-right:1px solid rgba(255,255,255,.4)}
+.b .cota::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid rgba(255,255,255,.28);transform-origin:left;animation:trazo 1.4s var(--ease) .3s both}
+@keyframes trazo{from{transform:scaleX(0)}}
+@container (max-width:600px){
+  .b .velo{background:linear-gradient(0deg,rgba(4,15,38,.95) 0%,rgba(4,15,38,.86) 58%,rgba(4,15,38,.35) 88%),linear-gradient(180deg,rgba(4,15,38,.55) 0%,rgba(4,15,38,0) 18%)}
+  .b .txt{left:20px;right:20px;bottom:88px;grid-template-columns:1fr;gap:20px}
+  .b h1{font-size:30px}
+  .b .der{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.22);padding-top:16px}
+  .b .acc{gap:12px}
+  .b .pausa{right:20px;top:76px}
+  .b .cota{display:none}
+}
+
+/* ---------- C · Una idea al frente ---------- */
+.c .velo{background:linear-gradient(90deg,rgba(4,15,38,.85) 0%,rgba(4,15,38,.55) 50%,rgba(4,15,38,.15) 100%),linear-gradient(0deg,rgba(4,15,38,.45) 0%,rgba(4,15,38,0) 40%)}
+.c .txt{position:absolute;left:8.3cqi;width:min(72cqi,1040px);top:50%;transform:translateY(-36%)}
+.c h1{font-family:var(--f-tit)}
+.c h1 .ante{display:flex;align-items:center;gap:14px;font:500 clamp(16px,1.55cqi,22px)/1.3 var(--f-tit);color:var(--a100);letter-spacing:0}
+.c h1 .ante::before{content:"";width:48px;height:4px;background:var(--naranja);flex:none}
+.c h1 .gran{display:block;margin-top:max(12px,1cqi);font:700 clamp(36px,4.9cqi,70px)/1.02 var(--f-tit);letter-spacing:-.025em}
+.c .sub{margin-top:max(20px,1.8cqi);max-width:46ch;color:#C9D5EE;font:400 clamp(16px,1.3cqi,19px)/1.6 var(--f-txt)}
+.c .acc{display:flex;gap:20px;align-items:center;margin-top:max(28px,2.8cqi);flex-wrap:wrap}
+.c .pausa{right:6cqi;bottom:6.4cqi}
+@container (max-width:600px){
+  .c .velo{background:linear-gradient(0deg,rgba(4,15,38,.92) 0%,rgba(4,15,38,.7) 55%,rgba(4,15,38,.3) 100%)}
+  .c .txt{left:20px;right:20px;width:auto;top:auto;bottom:84px;transform:none}
+  .c h1 .ante{font-size:15px;align-items:flex-start}.c h1 .ante::before{width:24px;margin-top:9px}
+  .c h1 .gran{font-size:34px}
+  .c .acc{gap:12px}
+  .c .pausa{right:20px;top:76px;bottom:auto}
+}
+
+/* entrada (una sola: el título sube; el resto aparece) */
+.marco h1>span,.marco h1 .gran{animation:iza .9s var(--ease) both}
+.marco h1>span:nth-child(2){animation-delay:.1s}.marco h1>span:nth-child(3){animation-delay:.2s}
+.marco :is(.sub,.acc,.der){animation:aparece .8s var(--ease) .4s both}
+@keyframes iza{from{opacity:0;transform:translateY(24px)}}
+@keyframes aparece{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+
+/* ---------- Escala ---------- */
+.escala{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:900px){.escala{grid-template-columns:1fr}}
+.escala>div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px}
+.escala h3{font-size:18px;margin-bottom:16px}
+.fila{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding:10px 0;overflow:hidden}
+.fila code{font:500 12px/1.4 var(--f-mono);color:var(--muted)}
+.fila span{font-family:var(--f-tit);white-space:nowrap;letter-spacing:-.02em;line-height:1.1}
+
+/* ---------- Hallazgos ---------- */
+table{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;border:1px solid var(--line);font-size:15px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-top:1px solid var(--line)}
+th{font:600 14px/1.3 var(--f-tit);background:var(--paper)}
+td:first-child{font:600 15px/1.4 var(--f-tit);width:15%}
+td:nth-child(2){width:42%}
+td.n{font:500 12px/1.4 var(--f-mono);color:var(--a600);width:44px}
+.pie{padding:40px 0 80px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="wrap doc-cab">
+  <h1>Hero del Inicio y proporciones del sitio</h1>
+  <p>Mismo contenido, misma foto (el video la reemplaza), mismos colores. El problema de hoy no es el contenido sino el volumen: el título a 76 px en negrita, un subtítulo a 30 px que compite con él, y cuatro piezas de color fuerte en la misma pantalla (subrayado naranja, botón naranja, botón azul de "Hablar con HL" y el velo casi opaco). Las tres direcciones bajan el volumen de forma distinta. Cada una se ve en escritorio y en celular.</p>
+</header>
+
+<!-- ===================== 1 · HERO ===================== -->
+<section class="wrap sec">
+  <h2>1 · Hero del Inicio</h2>
+  <p>"Hoy" es la referencia. Las tres opciones conservan el lema en tres frases, el subtítulo y los dos botones.</p>
+
+  <!-- HOY -->
+  <article class="opcion">
+    <div class="opcion-cab"><h3>Hoy</h3><span class="tag">Referencia</span>
+      <p>Título 76 px / 700, subtítulo 30 px en Poppins, subrayado naranja, velo oscuro en toda la foto. Todo pesa lo mismo: el ojo no sabe por dónde empezar.</p></div>
+    <div class="marcos">
+      <div><div class="marco esc" data-hero="hoy"></div><div class="leyenda">Escritorio · 1440 × 860</div></div>
+      <div><div class="marco cel" data-hero="hoy"></div><div class="leyenda">Celular · 390</div></div>
+    </div>
+  </article>
+
+  <!-- A -->
+  <article class="opcion">
+    <div class="opcion-cab"><h3>A · Jerarquía en tres tiempos</h3><span class="tag">El más cercano a hoy</span>
+      <p>Misma composición, a la izquierda y centrada. Las dos primeras frases en Poppins 500 azul claro; la tercera, la que concluye, en 700 blanco. Título a 56 px máximo, subtítulo en Open Sans 19 px. El naranja queda en dos sitios: la barra de 48 × 4 (la misma de todos los H2 del sitio) y el botón principal. El segundo botón pasa a enlace subrayado. El velo se abre hacia la derecha para que el video se vea.</p></div>
+    <div class="marcos">
+      <div><div class="marco esc" data-hero="a"></div><div class="leyenda">Escritorio · 1440 × 860</div></div>
+      <div><div class="marco cel" data-hero="a"></div><div class="leyenda">Celular · 390</div></div>
+    </div>
+    <div class="notas">
+      <div><b>Tamaños</b>Título 76 → 56 px · subtítulo 30 → 19 px · relación título/texto de 4,5 : 1 a 3 : 1.</div>
+      <div><b>Color</b>Naranja en 2 piezas (hoy 3). "Hablar con HL" blanco y en minúsculas: deja de competir con el botón.</div>
+      <div><b>Movimiento</b>Igual que hoy: las frases suben una tras otra y luego aparecen el texto y los botones.</div>
+    </div>
+  </article>
+
+  <!-- B -->
+  <article class="opcion">
+    <div class="opcion-cab"><h3>B · Anclado abajo, el video manda</h3><span class="tag rec">Recomendada</span>
+      <p>El texto baja al tercio inferior y la mitad de arriba queda para el video, limpia. A la izquierda, el lema en Poppins 600 a 52 px máximo, con la última frase en naranja; a la derecha, separados por una línea fina, el subtítulo y los botones. Una cota de plano se traza a lo ancho en el borde inferior. Es la composición de las grandes constructoras y la que mejor luce cuando llegue el video real.</p></div>
+    <div class="marcos">
+      <div><div class="marco esc" data-hero="b"></div><div class="leyenda">Escritorio · 1440 × 860</div></div>
+      <div><div class="marco cel" data-hero="b"></div><div class="leyenda">Celular · 390</div></div>
+    </div>
+    <div class="notas">
+      <div><b>Tamaños</b>Título 76 → 52 px · subtítulo 30 → 18 px · el bloque de texto ocupa ~35 % del alto (hoy ~60 %).</div>
+      <div><b>Color</b>Velo solo abajo y una franja arriba para el menú: la foto se ve a color en el centro. Naranja: la última frase y el botón.</div>
+      <div><b>Celular</b>El texto se apila abajo; arriba queda la obra. El botón de pausa sube junto al menú.</div>
+    </div>
+  </article>
+
+  <!-- C -->
+  <article class="opcion">
+    <div class="opcion-cab"><h3>C · Una idea al frente</h3><span class="tag">La más editorial</span>
+      <p>Las dos primeras frases pasan a una línea de entrada (22 px, con la barra naranja) y "Transformamos industrias." queda sola en grande. Mismo texto y mismo orden, pero se lee como una conclusión. Es la más impactante, aunque cambia cómo se lee el lema: conviene si el comité decide quedarse con él (D2 sigue en revisión).</p></div>
+    <div class="marcos">
+      <div><div class="marco esc" data-hero="c"></div><div class="leyenda">Escritorio · 1440 × 860</div></div>
+      <div><div class="marco cel" data-hero="c"></div><div class="leyenda">Celular · 390</div></div>
+    </div>
+    <div class="notas">
+      <div><b>Tamaños</b>Frase principal 70 px máximo, en una línea · entrada 22 px · subtítulo 19 px.</div>
+      <div><b>Riesgo</b>Si el comité cambia el lema (opción B o C de la hoja de textos), habría que revisar que la última frase siga sosteniendo sola.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== 2 · ESCALA ===================== -->
+<section class="wrap sec">
+  <h2>2 · Escala tipográfica del sitio</h2>
+  <p>El hero es el caso extremo, pero la escala entera está un paso arriba: los H1 interiores llegan a 56 px y se parten en tres líneas con dos tintas, y los H2 a 40 px casi los alcanzan. Propuesta: bajar un paso y mantener los pesos (el bold llamativo de los H2 sigue).</p>
+  <div class="escala">
+    <div><h3>Hoy (a 1440 px)</h3>
+      <div class="fila"><code>--fs-lema 76</code><span style="font-size:76px;font-weight:700">Integramos</span></div>
+      <div class="fila"><code>--fs-h1 56</code><span style="font-size:56px;font-weight:700">Desarrollador</span></div>
+      <div class="fila"><code>--fs-stat 56</code><span style="font-size:56px;font-weight:700;color:var(--a600)">14.859.207</span></div>
+      <div class="fila"><code>--fs-h2 40</code><span style="font-size:40px;font-weight:700">Para quién lo hacemos</span></div>
+      <div class="fila"><code>--fs-lema-datos 30</code><span style="font-size:30px;font-weight:500;letter-spacing:0">Desde 1968 integramos procura</span></div>
+      <div class="fila"><code>--fs-body 17</code><span style="font:400 17px/1.4 var(--f-txt);letter-spacing:0">Texto corrido del sitio</span></div>
+    </div>
+    <div><h3>Propuesta</h3>
+      <div class="fila"><code>--fs-lema 52-56</code><span style="font-size:54px;font-weight:600">Integramos</span></div>
+      <div class="fila"><code>--fs-h1 48</code><span style="font-size:48px;font-weight:700">Desarrollador</span></div>
+      <div class="fila"><code>--fs-stat 48</code><span style="font-size:48px;font-weight:700;color:var(--a600)">14.859.207</span></div>
+      <div class="fila"><code>--fs-h2 34</code><span style="font-size:34px;font-weight:700">Para quién lo hacemos</span></div>
+      <div class="fila"><code>subtítulo hero 18-19</code><span style="font:400 19px/1.4 var(--f-txt);letter-spacing:0">Desde 1968 integramos procura</span></div>
+      <div class="fila"><code>--fs-body 17</code><span style="font:400 17px/1.4 var(--f-txt);letter-spacing:0">Texto corrido del sitio</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3 · HALLAZGOS ===================== -->
+<section class="wrap sec">
+  <h2>3 · Desproporciones en el resto del sitio</h2>
+  <p>Recorrido a 1440 px por Quiénes somos, Qué hacemos, Cómo lo hacemos, Con quién lo hacemos, Noticias, Contáctanos y Únete. Se corrigen junto con el hero; ninguno cambia contenido.</p>
+  <table>
+    <thead><tr><th></th><th>Dónde</th><th>Qué se ve</th><th>Ajuste</th></tr></thead>
+    <tbody>
+      <tr><td class="n">01</td><td>H1 interiores</td><td>Quiénes somos, Qué hacemos y Cómo lo hacemos abren con H1 de 56 px en tres líneas y dos tintas: ocupan media pantalla antes del primer párrafo.</td><td><code>--fs-h1</code> a 48 px máx. A 1440 caben en dos líneas.</td></tr>
+      <tr><td class="n">02</td><td>H2 de sección</td><td>A 40 px quedan a un paso del H1 (56): entre página y sección no hay salto claro, todo grita igual.</td><td><code>--fs-h2</code> a 34 px máx. con el mismo peso 700 y la barra naranja.</td></tr>
+      <tr><td class="n">03</td><td>Cabeceras de página</td><td>Tres patrones distintos: rótulo L-02 / F-01 (Qué hacemos, Con quién, Noticias, Contáctanos, Únete), barra naranja (Quiénes somos) y nada (Cómo lo hacemos).</td><td>Uno solo en todas. Propuesta: el rótulo de plano (es la firma del sitio) y la barra naranja solo en H2.</td></tr>
+      <tr><td class="n">04</td><td>Entradilla junto al H1</td><td>El párrafo de la derecha flota a alturas distintas en cada página: abajo en Noticias, al centro en Qué hacemos, arriba en Con quién y Únete.</td><td>Siempre alineado arriba con el H1.</td></tr>
+      <tr><td class="n">05</td><td>Inicio · clientes</td><td>Los logos de la cinta miden ~15 px de alto; los rótulos de industria en mono (MINERÍA, OTROS SECTORES) pesan más que los propios clientes. Continental Gold casi no se ve.</td><td>Logos a 32 px de alto; rótulos de industria más discretos (gris, sin cota naranja).</td></tr>
+      <tr><td class="n">06</td><td>Inicio · cifras</td><td>La cifra de horas hombre (14.859.207) a 56 px sobre la tarjeta azul domina sobre el título de la sección.</td><td>Con <code>--fs-stat</code> a 48 px la sección queda en orden: título, luego cifras.</td></tr>
+      <tr><td class="n">07</td><td>"Hablar con HL"</td><td>Bloque azul saturado en mayúsculas espaciadas; en el hero compite con los dos botones y en las páginas claras es lo más llamativo de la pantalla.</td><td>Mismo lugar y función, en minúsculas y 15 px; sobre el hero, en blanco.</td></tr>
+      <tr><td class="n">08</td><td>Contáctanos y Únete</td><td>Saturación de mono en mayúsculas espaciadas: etiquetas de campo, filtros (13 chips), filas de vacantes, fechas y estados. Cuesta leer.</td><td>Mono solo para datos (códigos, fechas, cifras). Etiquetas de campo y filtros en Open Sans 14 px 600.</td></tr>
+      <tr><td class="n">09</td><td>Contáctanos · H1</td><td>"Hablemos de su proyecto" a 56 px en una columna de 4/12: dos líneas gruesas que empujan la entradilla.</td><td>Se resuelve con 01.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<p class="wrap pie">Siguiente paso: elegir A, B o C (o pedir una mezcla) y decir qué hallazgos entran. Lo elegido se construye en el sitio, se revisa con <code>unslop</code> y se mide (Lighthouse del Inicio).</p>
+
+<template id="hero">
+  <div class="hero">
+    <img src="../../src/assets/proyectos/planta-columbus/1.jpg" alt="">
+    <div class="velo"></div>
+    <div class="top"><span>Únete a nuestro equipo</span><span>Proveedores</span><span>Buzón ético</span><span>+57 601 518 5777</span><span><b>ES</b> · EN</span></div>
+    <div class="nav"><span class="logo"><i>HL</i>GRUPO HL</span><span class="menu"><span>Inicio</span><span>Quiénes somos</span><span>Qué hacemos</span><span>Cómo lo hacemos</span><span>Con quién lo hacemos</span><span>Contáctanos</span></span><span class="btn-menu">MENÚ</span></div>
+    <div class="cuerpo"></div>
+    <span class="pausa"><svg viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></span>
+    <span class="hablar"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Hablar con HL</span>
+  </div>
+</template>
+
+<script>
+  const flecha = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const sub = 'Desde 1968 integramos procura y construcción en proyectos de misión crítica para minería y cemento: arranques limpios que impulsan la región.';
+  const f = ['Integramos proyectos.', 'Construimos confianza.', 'Transformamos industrias.'];
+  const cuerpos = {
+    hoy: `<div class="txt"><h1>${f.map(x => `<span>${x}</span>`).join(' ')}</h1><p class="sub">${sub}</p>
+      <div class="acc"><span class="btn pri">Conozca qué hacemos ${flecha}</span><span class="btn sec">Cotice su proyecto ${flecha}</span></div></div>`,
+    a: `<div class="txt"><span class="regla"></span><h1>${f.map(x => `<span>${x}</span>`).join(' ')}</h1><p class="sub">${sub}</p>
+      <div class="acc"><span class="btn pri">Conozca qué hacemos ${flecha}</span><span class="btn enlace">Cotice su proyecto ${flecha}</span></div></div>`,
+    b: `<div class="txt"><h1>${f.map(x => `<span>${x}</span>`).join(' ')}</h1>
+      <div class="der"><p class="sub">${sub}</p><div class="acc"><span class="btn pri">Conozca qué hacemos ${flecha}</span><span class="btn enlace">Cotice su proyecto ${flecha}</span></div></div></div><span class="cota"></span>`,
+    c: `<div class="txt"><h1><span class="ante">${f[0]} ${f[1]}</span><span class="gran">${f[2]}</span></h1><p class="sub">${sub}</p>
+      <div class="acc"><span class="btn pri">Conozca qué hacemos ${flecha}</span><span class="btn enlace">Cotice su proyecto ${flecha}</span></div></div>`,
+  };
+  const tpl = document.getElementById('hero');
+  document.querySelectorAll('[data-hero]').forEach((m) => {
+    const tipo = m.dataset.hero;
+    const n = tpl.content.cloneNode(true);
+    const h = n.querySelector('.hero');
+    h.classList.add(tipo);
+    n.querySelector('.cuerpo').outerHTML = cuerpos[tipo];
+    if (tipo !== 'hoy') n.querySelector('.hablar').classList.add('nuevo');
+    m.append(n);
+  });
+</script>
+</body>
+</html>

@@ -51,7 +51,12 @@
   --good-soft: #D5E9DC;
   --grid: rgba(0, 51, 153, .07); /* retícula de fondo */
   --trazo-foto: #FFFFFF;   /* trazo sobre foto (igual en claro y oscuro) */
-  --velo-video: linear-gradient(90deg, rgba(4, 15, 38, .88) 0%, rgba(4, 15, 38, .78) 50%, rgba(4, 15, 38, .62) 100%); /* capa del video del Home */
+  --velo-video: linear-gradient(90deg, rgba(4, 15, 38, .88) 0%, rgba(4, 15, 38, .78) 50%, rgba(4, 15, 38, .62) 100%); /* foto de la entrada de noticia */
+  /* Capa del video del Home (opción B, 2-dic): densa abajo, donde va el texto; una franja arriba para el menú; el centro, limpio. */
+  --velo-hero: linear-gradient(0deg, rgba(4, 15, 38, .94) 0%, rgba(4, 15, 38, .8) 32%, rgba(4, 15, 38, .25) 62%, rgba(4, 15, 38, 0) 78%),
+    linear-gradient(180deg, rgba(4, 15, 38, .8) 0%, rgba(4, 15, 38, .6) 12%, rgba(4, 15, 38, 0) 32%);
+  --velo-hero-movil: linear-gradient(0deg, rgba(4, 15, 38, .95) 0%, rgba(4, 15, 38, .86) 58%, rgba(4, 15, 38, .35) 88%),
+    linear-gradient(180deg, rgba(4, 15, 38, .6) 0%, rgba(4, 15, 38, 0) 18%);
   --sombra-card: 0 14px 32px -12px rgba(0, 0, 0, .22); /* tarjeta al pasar el cursor */
   --sombra-panel: 0 -20px 60px rgba(0, 0, 0, .35);     /* panel que sube (ficha) */
 
@@ -65,8 +70,8 @@
 
   /* tamaños */
   --fs-h1: clamp(36px, 5.2vw, 56px);
-  --fs-lema: max(clamp(32px, 9vw, 38px), min(5.6vw, 76px));       /* H1 del Home sobre el video: el slogan en tres frases (plan V3) */
-  --fs-lema-datos: clamp(20px, 2.3vw, 30px); /* segunda línea del lema ("con gente que cumple, desde 1968.") */
+  --fs-lema: clamp(30px, 3.6vw, 52px);       /* H1 del Home sobre el video: el slogan en tres frases (opción B, 2-dic; antes 76) */
+  --fs-lema-datos: clamp(16px, 1.25vw, 18px); /* subtítulo del hero, en Open Sans (antes 30 px en Poppins) */
   --fs-anio-tira: clamp(72px, 12vw, 190px);  /* año de la línea del tiempo */
   --fs-h2: clamp(28px, 3.4vw, 40px);
   --fs-h3: 20px;
@@ -153,8 +158,8 @@
   :root {
     --wrap: 1360px;
     --fs-h1: clamp(56px, 3.6vw, 88px);
-    --fs-lema: clamp(76px, 4.6vw, 116px);
-    --fs-lema-datos: clamp(30px, 1.8vw, 42px);
+    --fs-lema: clamp(52px, 3.2vw, 80px);
+    --fs-lema-datos: clamp(18px, 1.1vw, 22px);
     --fs-h2: clamp(40px, 2.4vw, 60px);
     --fs-stat: clamp(56px, 3.2vw, 76px);
     --fs-lead: 19px;

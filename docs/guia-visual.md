@@ -1,6 +1,6 @@
 # Guía visual · Grupo HL
 
-Versión 3.0 · 2026-12-01 (Plan V: nueva estructura; la identidad es la de la v2.0)
+Versión 3.1 · 2026-12-02 (hero del Home anclado abajo; la identidad es la de la v2.0)
 
 Cómo se ve y cómo se mueve el sitio del Grupo HL. Es la referencia obligatoria durante el desarrollo:
 si un componente nuevo no encaja en estas reglas, primero se ajusta la guía y luego el código.
@@ -147,7 +147,7 @@ distinguía el color, ahora lo distingue el movimiento (§8).
 
 | Estilo | Fuente · peso · tamaño / interlínea |
 |---|---|
-| Lema (Home) | Poppins 700 · `--fs-lema` / 1,02 · −2 % |
+| Lema (Home) | Poppins 600 · `--fs-lema` (52 px máx.; 80 desde 1600) / 1,1 · −2 %; la última frase en naranja |
 | H1 de página | Poppins 700 · `--fs-h1` / 1,1 |
 | H2 de sección | Poppins 700 · `--fs-h2` / 1,2 · −2 % (en el Home, con barra naranja de 48 × 4 px encima) |
 | H3 de tarjeta | Poppins 600 · `--fs-h3` / 1,3 |
@@ -257,7 +257,7 @@ pestaña oculta.
 ## 9. Video, fotografía e iconos
 
 - **Video del Home:** 20–30 s en bucle, sin sonido, 1920 × 1080, MP4 H.264 + WebM, máx. 6 MB, con
-  póster AVIF (que es el LCP). Capa `--velo-video` (azul casi negro, más densa del lado del título) para
+  póster AVIF (que es el LCP). Capa `--velo-hero` (azul casi negro, densa abajo y con una franja arriba para el menú; el centro queda limpio) para
   que el texto se lea. Botón visible de pausa. En móvil y con movimiento reducido se muestra el póster.
   Se carga después del evento `load`. Mientras no haya video, el póster con un acercamiento lento.
 - **Fotografía de obra:** real y reciente (2020 en adelante), personas con EPP, escala de los equipos.
@@ -315,6 +315,11 @@ póster, el video no se precarga y las fuentes no bloquean el pintado.
 | Arquitectura de marca y lema definitivos | Gerencia (acta, pendientes) |
 
 ## Registro de cambios
+
+- **3.1 (2026-12-02):** hero del Home anclado abajo (maqueta `design/maquetas/hero-proporciones.html`, opción B): cota a lo
+  ancho, lema a la izquierda (7/12, Poppins 600, 76 → 52 px, última frase en naranja) y, tras una línea fina, subtítulo en
+  Open Sans (30 → 18 px) y los dos botones (el segundo como enlace subrayado); pausa arriba a la derecha. En el móvil y en
+  pantallas bajas, una columna. `--velo-hero` reemplaza a `--velo-video` en el Home (esta queda para la foto de noticia).
 
 - **2.0 (2026-11-12):** identidad del comité comercial (azul `#003399` + naranja `#FF6633`, Poppins /
   Open Sans / IBM Plex Mono, radios y sombras neutras); se retiran los acentos por sección y las tres

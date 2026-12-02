@@ -388,6 +388,11 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     solo sobre naranja pleno). En pantallas bajas (< 500 px de alto) `--bar-h` baja a 56 px (cabecera y barra ocupaban el 43 %)
     y el panel del agente usa todo el alto libre (era de 190 px a 844×390). Fotos de noticias con `sizes` desde 960 px (en Con
     quién se estiraban ×2,9 entre 900 y 959 px). `pantallas.spec` suma axe en oscuro (390 y 1280 px). 478 pruebas.
+  - **Hero del Home, opción B (2-dic):** maqueta `design/maquetas/hero-proporciones.html` (hero A · B · C, escala tipográfica y
+    9 desproporciones del resto del sitio). Elegida la B: anclado abajo, el video manda (cota, lema 52 px Poppins 600 con la última
+    frase en naranja, subtítulo Open Sans 18 px y botones a la derecha; `--velo-hero`); una columna en el móvil y en pantallas
+    bajas. Guía visual 3.1. **Pendiente:** decidir cuáles de los 9 ajustes del resto del sitio entran (escala de H1/H2, cabeceras,
+    entradillas, logos de clientes, "Hablar con HL", mono en formularios).
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
