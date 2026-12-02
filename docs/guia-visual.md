@@ -143,15 +143,15 @@ distinguía el color, ahora lo distingue el movimiento (§8).
 |---|---|---|
 | Títulos (`--f-titulo`) | **Poppins** 500 · 600 · 700 | H1, H2, H3, menú, botones, cifras |
 | Texto (`--f`) | **Open Sans** 400 · 600 | Párrafos, fichas, formularios |
-| Datos (`--f-mono`) | **IBM Plex Mono** 500, MAYÚSCULAS, +12 % | Códigos (P-03, L-02), cotas, antetítulos, rótulos de tabla |
+| Datos (`--f-mono`) | **IBM Plex Mono** 500, MAYÚSCULAS, +12 % | Solo datos: códigos (P-03, L-02), fechas, cifras, cotas, rótulos de tabla. Etiquetas de campo y metadatos van en `.voz-etiqueta` (Open Sans 600 · `--fs-sm`) |
 
 | Estilo | Fuente · peso · tamaño / interlínea |
 |---|---|
 | Lema (Home) | Poppins 600 · `--fs-lema` (52 px máx.; 80 desde 1600) / 1,1 · −2 %; la última frase en naranja |
-| H1 de página | Poppins 700 · `--fs-h1` / 1,1 |
-| H2 de sección | Poppins 700 · `--fs-h2` / 1,2 · −2 % (en el Home, con barra naranja de 48 × 4 px encima) |
+| H1 de página | Poppins 700 · `--fs-h1` (48 px máx.; 72 desde 1600) / 1,1. Encima, el rótulo de plano de la página (L-01 Quiénes somos · L-02 Qué hacemos · L-03 Cómo lo hacemos · L-04 Con quién · L-05 Noticias; F-0x formularios; P-0x páginas del pie); la entradilla, a la derecha y alineada arriba con el H1 |
+| H2 de sección | Poppins 700 · `--fs-h2` (34 px máx.; 48 desde 1600) / 1,2 · −2 % (con barra naranja de 48 × 4 px encima) |
 | H3 de tarjeta | Poppins 600 · `--fs-h3` / 1,3 |
-| Cifra | Poppins 700 · `--fs-stat` / 1 · tabular |
+| Cifra | Poppins 700 · `--fs-stat` (48 px máx.) / 1 · tabular |
 | Texto | Open Sans 400 · `--fs-body` / 1,6 |
 | Texto pequeño | Open Sans 400 · `--fs-sm` / 1,5 |
 | Dato / código | Plex Mono 500 · `--fs-data` · `--ls-data` · MAYÚS |
@@ -320,6 +320,9 @@ póster, el video no se precarga y las fuentes no bloquean el pintado.
   ancho, lema a la izquierda (7/12, Poppins 600, 76 → 52 px, última frase en naranja) y, tras una línea fina, subtítulo en
   Open Sans (30 → 18 px) y los dos botones (el segundo como enlace subrayado); pausa arriba a la derecha. En el móvil y en
   pantallas bajas, una columna. `--velo-hero` reemplaza a `--velo-video` en el Home (esta queda para la foto de noticia).
+  Proporciones del sitio: H1 56 → 48, H2 40 → 34, cifras 56 → 48; una sola cabecera de página (rótulo + H1, entradilla arriba);
+  logos de clientes recortados al borde y con el mismo peso óptico; "Hablar con HL" en minúsculas (blanco sobre el hero);
+  etiquetas de campo y metadatos de vacantes en Open Sans (`.voz-etiqueta`).
 
 - **2.0 (2026-11-12):** identidad del comité comercial (azul `#003399` + naranja `#FF6633`, Poppins /
   Open Sans / IBM Plex Mono, radios y sombras neutras); se retiran los acentos por sección y las tres

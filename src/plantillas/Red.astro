@@ -62,7 +62,7 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
   <section class="wrap red-cab">
     <div class="cab">
       <div>
-        <Pod forma="rotulo" codigo="L-05" nombre={t(lang, 'red')} />
+        <Pod forma="rotulo" codigo="L-04" nombre={t(lang, 'red')} />
         <h1><span class="l"><span>{t1}</span></span> <span class="l"><span>{t2.join(' ')}</span></span></h1>
       </div>
       <p class="lead aparece" style="--i:2">{pagina.descripcion}</p>
@@ -260,7 +260,12 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
 
   @media (min-width: 640px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cats li:last-child { grid-column: 1 / -1; } }
   @media (min-width: 960px) {
-    .cab { grid-template-columns: 7fr 5fr; gap: var(--s5); }
+    /* Cabecera de página (2-dic): el rótulo arriba a lo ancho; H1 y entradilla alineados arriba en la misma fila. */
+    .cab { grid-template-columns: 7fr 5fr; gap: var(--s3) var(--s5); align-items: start; }
+    .cab > div { display: contents; }
+    .cab > div > :global(.pod-rotulo) { grid-column: 1 / -1; }
+    .cab h1 { margin-top: 0; }
+    .cab > .lead { grid-column: 2; grid-row: 2; }
     .cli3, .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .org { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); row-gap: 0; }
     .emp.matriz { grid-column: 1 / -1; justify-self: center; width: min(560px, 100%); }

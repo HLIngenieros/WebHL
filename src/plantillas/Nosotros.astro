@@ -10,6 +10,7 @@ import Tira from '../components/nosotros/Tira.astro';
 import { cargar } from '../lib/datos';
 import { bloque } from '../lib/contenido';
 import Foto from '../components/ui/Foto.astro';
+import Pod from '../components/Pod.astro';
 import { hitos, type HistoriaData } from '../lib/nosotros';
 import { ruta, type Lang } from '../i18n/rutas';
 import { PAISES, t } from '../i18n/ui';
@@ -40,6 +41,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
   <section class="cabecera" aria-labelledby="nosotros-h1">
     <div class="wrap cabecera-g">
       <div class="izq">
+        <Pod forma="rotulo" codigo="L-01" nombre={t(lang, 'nosotros')} />
         <h1 id="nosotros-h1"><span class="l"><span>{B.cabecera?.titulo}</span></span> <span class="l"><span>{B.cabecera?.linea}</span></span></h1>
         {/* El primer párrafo no lleva animación de entrada (Aparece parte de opacidad 0 y retrasaría el LCP). */}
         {pagina.quienes?.map((q, i) => <p class:list={i === 0 ? 'lead-1' : 'aparece lead-2'} style={`--i:${i + 1}`}>{q}</p>)}
@@ -126,10 +128,9 @@ const dos = (n: number) => String(n).padStart(2, '0');
   .ventana figcaption b { color: var(--hl-naranja); font-weight: inherit; }
   @media (prefers-reduced-motion: reduce) { .capa, .capa.ver :global(img.foto) { transition: none; animation: none; } }
   .cabecera h1 {
-    margin: 0; font-family: var(--f-titulo); font-weight: var(--fw-display); font-size: var(--fs-h1);
+    margin: var(--s3) 0 0; font-family: var(--f-titulo); font-weight: var(--fw-display); font-size: var(--fs-h1);
     line-height: var(--lh-display); letter-spacing: var(--ls-display); text-wrap: balance;
   }
-  .cabecera h1::before { content: ''; display: block; width: 64px; height: 6px; margin-bottom: var(--s4); background: var(--hl-naranja); }
   /* Slogan animado (2.1): cada línea sube desde su máscara; la segunda en azul. */
   .cabecera h1 .l { display: block; overflow: hidden; padding-bottom: .06em; }
   .cabecera h1 .l > span { display: block; animation: linea var(--t-izaje) var(--ease-izaje) both; }

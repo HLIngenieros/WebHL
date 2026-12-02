@@ -111,7 +111,12 @@ const [t1, ...t2] = pagina.titulo.split(' ');
   .texto :global(h2:first-child) { margin-top: 0; }
   .texto :global(a) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
   @media (min-width: 900px) {
-    .cab { grid-template-columns: 7fr 5fr; gap: var(--s5); }
+    /* Cabecera de página (2-dic): el rótulo arriba a lo ancho; H1 y entradilla alineados arriba en la misma fila. */
+    .cab { grid-template-columns: 7fr 5fr; gap: var(--s3) var(--s5); align-items: start; }
+    .cab > div { display: contents; }
+    .cab > div > :global(.pod-rotulo) { grid-column: 1 / -1; }
+    .cab h1 { margin-top: 0; }
+    .cab > .lead { grid-column: 2; grid-row: 2; }
     .leg-g { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s6); }
     .indice { position: sticky; top: calc(var(--bar-h) + var(--s3)); max-height: calc(100vh - var(--bar-h) - var(--s5)); overflow: auto; }
     .cajetin { grid-template-columns: repeat(4, auto) 1fr; }

@@ -56,10 +56,12 @@ const agente: DatosAgente = {
     display: inline-flex; align-items: center; gap: var(--s2);
     min-height: 48px; padding: 0 var(--s4); box-sizing: border-box;
     background: var(--accent); color: var(--accent-ink); text-decoration: none;
-    border-radius: var(--radius); font-family: var(--f-titulo); font-weight: var(--fw-boton); font-size: var(--fs-cta);
-    letter-spacing: var(--ls-data); text-transform: uppercase;
-    transition: filter var(--t-rapido) ease, transform var(--t-rapido) var(--ease-izaje);
+    border-radius: var(--radius); font-family: var(--f-titulo); font-weight: var(--fw-boton); font-size: var(--fs-boton);
+    transition: filter var(--t-rapido) ease, transform var(--t-rapido) var(--ease-izaje), background-color var(--t-aparece) ease, color var(--t-aparece) ease;
   }
+  /* Sobre el hero del inicio (barra inmersa) va en blanco: no compite con los botones del hero (2-dic). */
+  :global(html.barra-inmersa) #hablar:not(.abierto) { background: var(--hl-blanco); color: var(--azul-800); }
+  :global(html.barra-inmersa) #hablar:not(.abierto) .punto { background: var(--azul-800); }
   #hablar:hover { filter: brightness(1.08); transform: translateY(-2px); }
   .ico { position: relative; display: inline-block; flex: none; width: 16px; height: 16px; }
   .ico svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform var(--t-izaje) var(--ease-izaje), opacity var(--t-rapido); }

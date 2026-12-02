@@ -46,14 +46,14 @@ test('en pantallas grandes el contenido y los títulos crecen', async ({ page })
     cuerpo: parseFloat(getComputedStyle(document.body).fontSize),
   }));
   expect(m.ancho).toBeGreaterThanOrEqual(1500);
-  expect(m.h1).toBeGreaterThan(80); // tokens v2.0: tope de 88 px
+  expect(m.h1).toBeGreaterThan(64); // escala del 2-dic: tope de 72 px
   expect(m.cuerpo).toBeGreaterThanOrEqual(18);
 });
 
 test('a 1366 px la escala base no cambia', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 800 });
   await page.goto('/muestra/');
-  expect(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')!).fontSize))).toBe(56); // tokens v2.0: tope de 56 px
+  expect(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')!).fontSize))).toBe(48); // escala del 2-dic: tope de 48 px
 });
 
 // R1 · Fuentes (Plan R, R-1): archivos reducidos y respaldos con métricas ajustadas, para que el cambio

@@ -43,7 +43,7 @@
 @container (max-width: 640px) { .vc-burbuja { width: 40px; height: 40px; } }
 .vc-vac:hover .vc-burbuja, .vc-abierta .vc-burbuja { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: rotate(-8deg); }
 .vc-titulo strong { display: block; font-family: var(--f-titulo); font-weight: var(--fw-title); font-size: var(--fs-h3); line-height: var(--lh-title); }
-.vc-chips { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); margin-top: var(--s1); color: var(--muted); }
+.vc-chips { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); margin-top: var(--s1); color: var(--muted); font-weight: var(--fw-text); }
 .vc-chips span + span::before { content: "·"; margin-right: var(--s2); }
 .vc-nueva { display: inline-flex; align-items: center; gap: 4px; margin-left: var(--s2); padding: 1px var(--s1); vertical-align: middle; background: var(--signal-soft); color: var(--ink); border: var(--stroke-thin) solid var(--signal); }
 .vc-der { display: grid; justify-items: end; gap: var(--s1); min-width: 180px; }

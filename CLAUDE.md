@@ -391,8 +391,12 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
   - **Hero del Home, opción B (2-dic):** maqueta `design/maquetas/hero-proporciones.html` (hero A · B · C, escala tipográfica y
     9 desproporciones del resto del sitio). Elegida la B: anclado abajo, el video manda (cota, lema 52 px Poppins 600 con la última
     frase en naranja, subtítulo Open Sans 18 px y botones a la derecha; `--velo-hero`); una columna en el móvil y en pantallas
-    bajas. Guía visual 3.1. **Pendiente:** decidir cuáles de los 9 ajustes del resto del sitio entran (escala de H1/H2, cabeceras,
-    entradillas, logos de clientes, "Hablar con HL", mono en formularios).
+    bajas. Guía visual 3.1. **Proporciones (2-dic, los 9 de la maqueta):** H1 48, H2 34, cifras 48; rótulo en todas las cabeceras
+    (L-01 a L-05 en el orden del menú: Con quién pasa a L-04 y Noticias a L-05) con la entradilla alineada arriba (`display: contents`
+    en el bloque izquierdo); logos de clientes recortados al borde (`src/assets/clientes/`) y con alto por área óptica; "Hablar con
+    HL" en minúsculas y blanco sobre el hero (`html.barra-inmersa`); `.voz-etiqueta` para etiquetas de campo y metadatos (la mono
+    queda para datos y para las placas del tablero de vacantes). 478 pruebas, presupuesto OK, Lighthouse móvil: Inicio 99 (LCP 2,1 s),
+    Quiénes somos 100 (LCP 1,1 s).
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

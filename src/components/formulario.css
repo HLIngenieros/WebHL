@@ -45,7 +45,7 @@
 @container (max-width: 640px) { .fm-campos { grid-template-columns: 1fr; } }
 .fm-campo { display: grid; gap: var(--s1); align-content: start; }
 .fm-ancho { grid-column: 1 / -1; }
-.fm-campo label { color: var(--muted); }
+.fm-campo label { color: var(--ink); }
 .fm-caja { position: relative; }
 .fm-campo input, .fm-campo select, .fm-campo textarea { width: 100%; box-sizing: border-box; background: var(--bg); color: var(--ink); font: inherit; border: var(--stroke-thin) solid var(--line); border-radius: var(--radius); padding: var(--s2) calc(var(--s2) + 20px) var(--s2) var(--s2); min-height: 44px; transition: border-color var(--t-rapido); }
 .fm-campo textarea { min-height: 160px; resize: vertical; padding-right: var(--s2); }

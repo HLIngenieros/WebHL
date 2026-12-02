@@ -97,6 +97,8 @@
   .voz-titulo { font-family: var(--f-titulo); font-weight: var(--fw-title); line-height: var(--lh-title); }
   .voz-subtitulo { font-weight: var(--fw-subtitle); line-height: var(--lh-title); }
   .voz-datos { font-family: var(--f-mono); font-weight: var(--fw-data); font-size: var(--fs-data); letter-spacing: var(--ls-data); text-transform: uppercase; line-height: 1.4; }
+  /* Etiqueta (2-dic): campos de formulario, metadatos y subtítulos cortos. La mono queda para datos: códigos, fechas, cifras. */
+  .voz-etiqueta { font-family: var(--f); font-weight: var(--fw-strong); font-size: var(--fs-sm); line-height: 1.4; }
   .lead { font-size: var(--fs-lead); color: var(--muted); max-width: 62ch; }
   .cifra { font-variant-numeric: tabular-nums; white-space: nowrap; }
   /* Pila: flujo normal con separación. Se usa en lugar de grid + gap cuando hay hijos con

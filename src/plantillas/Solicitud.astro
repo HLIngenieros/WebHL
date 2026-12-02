@@ -146,7 +146,13 @@ const buzones = sitio.contacto.buzones;
   .vac-cab { display: grid; gap: var(--s4); align-items: end; }
   .vac-cab > div:first-child { display: grid; gap: var(--s3); }
   .vac-txt { display: grid; gap: var(--s3); justify-items: start; }
-  @media (min-width: 960px) { .vac-cab { grid-template-columns: 7fr 5fr; gap: var(--s6); } }
+  /* Como las demás cabeceras (2-dic): rótulo arriba a lo ancho; H1 y entradilla alineados arriba. */
+  @media (min-width: 960px) {
+    .vac-cab { grid-template-columns: 7fr 5fr; gap: var(--s3) var(--s6); align-items: start; }
+    .vac-cab > div:first-child { display: contents; }
+    .vac-cab :global(.pod-rotulo) { grid-column: 1 / -1; }
+    .vac-txt { grid-column: 2; grid-row: 2; }
+  }
   .tablero-vacantes { min-width: 0; }
 
   /* Proceso de selección (C.3): cuatro estaciones sobre un eje que se traza al entrar en pantalla (firma Trazo). */

@@ -129,7 +129,7 @@ export default function Vacantes({ lang, fuente, formulario }: { lang: Lang; fue
                 <span class="vc-burbuja voz-datos" aria-hidden="true">{v.id.replace(/^\D+-?/, '')}</span>
                 <span class="vc-titulo">
                   <strong>{v.titulo}{hace <= 7 && <span class="vc-nueva voz-datos"><i aria-hidden="true" />{t.nueva}</span>}</strong>
-                  <span class="vc-chips voz-datos"><span>{v.area}</span><span>{v.sede}</span><span>{v.modalidad}</span><span>{v.contrato}</span></span>
+                  <span class="vc-chips voz-etiqueta"><span>{v.area}</span><span>{v.sede}</span><span>{v.modalidad}</span><span>{v.contrato}</span></span>
                 </span>
                 <span class="vc-der">
                   <span class="voz-datos vc-hace">{t.hace(hace)} <span class="vc-flecha" aria-hidden="true">›</span></span>
@@ -141,11 +141,11 @@ export default function Vacantes({ lang, fuente, formulario }: { lang: Lang; fue
               </button>
               <div class="vc-detalle" id={`vc-${v.id}`} role="region" aria-label={v.titulo} inert={!abre}>
                 <div><div class="vc-cuerpo">
-                  <div><h3 class="voz-datos">{t.laVacante}</h3><p>{v.resumen}</p>
-                    {!!v.funciones?.length && (<><h3 class="voz-datos vc-sub">{t.funciones}</h3>
+                  <div><h3 class="voz-etiqueta">{t.laVacante}</h3><p>{v.resumen}</p>
+                    {!!v.funciones?.length && (<><h3 class="voz-etiqueta vc-sub">{t.funciones}</h3>
                       <ul class="vc-fun">{v.funciones.map((f) => <li key={f}>{f}</li>)}</ul></>)}
                   </div>
-                  <div><h3 class="voz-datos">{t.requisitos}</h3>
+                  <div><h3 class="voz-etiqueta">{t.requisitos}</h3>
                     <ul class="vc-req">{v.requisitos.map((r, j) => <li key={r} style={`--j:${j}`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l4 4 8-8" /></svg>{r}</li>)}</ul>
                   </div>
                   <div class="vc-acciones">

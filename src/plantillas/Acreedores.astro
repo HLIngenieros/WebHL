@@ -99,7 +99,12 @@ const [t1, ...t2] = pagina.titulo.split(' ');
   :global(html.sin-revela) .linea li { opacity: 1; transform: none; }
   :global(html.sin-revela) .linea::before { transform: none; }
   @media (min-width: 900px) {
-    .cab { grid-template-columns: 7fr 5fr; gap: var(--s5); }
+    /* Cabecera de página (2-dic): el rótulo arriba a lo ancho; H1 y entradilla alineados arriba en la misma fila. */
+    .cab { grid-template-columns: 7fr 5fr; gap: var(--s3) var(--s5); align-items: start; }
+    .cab > div { display: contents; }
+    .cab > div > :global(.pod-rotulo) { grid-column: 1 / -1; }
+    .cab h1 { margin-top: 0; }
+    .cab > .lead { grid-column: 2; grid-row: 2; }
     .linea { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {

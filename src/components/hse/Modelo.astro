@@ -5,6 +5,8 @@
 // que procura y obra se solapan. Después, al pasar el cursor o el foco por una etapa, las demás se atenúan, su barra se
 // resalta y su pictograma se repite. Sin JS o con movimiento reducido: todo encendido y quieto.
 import type { Lang } from '../../i18n/rutas';
+import { t } from '../../i18n/ui';
+import Pod from '../Pod.astro';
 
 type Etapa = { nombre: string; texto: string; indicador: string };
 interface Props { lang: Lang; titulo?: string; linea?: string; texto?: string; etapas: Etapa[]; nota?: string }
@@ -20,6 +22,7 @@ const TRAMOS: [number, number][] = [[0, 3], [2, 7], [4, 11], [10, 12]];
   <div class="wrap">
     <div class="m-cab">
       <div>
+        <Pod forma="rotulo" codigo="L-03" nombre={t(lang, 'hse')} />
         <h1 id="hse-h1"><span class="l"><span>{titulo}</span></span> <span class="l"><span>{linea}</span></span></h1>
         {texto && <p class="lead aparece" style="--i:3">{texto}</p>}
       </div>
@@ -132,7 +135,7 @@ const TRAMOS: [number, number][] = [[0, 3], [2, 7], [4, 11], [10, 12]];
 <style>
   .modelo { padding-block: var(--s6) var(--s7); }
   .m-cab { display: grid; gap: var(--s5); align-items: end; }
-  h1 { margin: 0; max-width: 22ch; font-size: var(--fs-h1); line-height: var(--lh-display); }
+  h1 { margin: var(--s3) 0 0; max-width: 22ch; font-size: var(--fs-h1); line-height: var(--lh-display); }
   h1 .l { display: block; overflow: hidden; padding-bottom: .06em; }
   h1 .l > span { display: block; animation: linea var(--t-izaje) var(--ease-izaje) both; }
   h1 .l + .l > span { color: var(--accent); font-weight: var(--fw-fina); animation-delay: 120ms; }

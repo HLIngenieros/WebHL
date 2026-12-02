@@ -123,7 +123,7 @@ export default function Formulario({ lang, accion, politica, inicial, buzones, o
 
   const campo = (c: Campo, i: number) => (
     <div key={c.id} class={`fm-campo${c.ancho ? ' fm-ancho' : ''}${err[c.id] ? ' fm-mal' : ''}${js && err[c.id] === null && val[c.id] ? ' fm-bien' : ''}`} style={`--i:${i}`}>
-      <label class="voz-datos" for={`fm-${c.id}`}>{c.label[lang]}{requerido(c) ? '' : ` · ${tx.opcional}`}</label>
+      <label class="voz-etiqueta" for={`fm-${c.id}`}>{c.label[lang]}{requerido(c) ? '' : ` · ${tx.opcional}`}</label>
       <div class="fm-caja">{control(c)}<svg class="fm-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l4 4 8-8" /></svg></div>
       {err[c.id] && <span class="fm-error" id={`fm-e-${c.id}`}>{err[c.id]}</span>}
     </div>
@@ -140,7 +140,7 @@ export default function Formulario({ lang, accion, politica, inicial, buzones, o
   );
   const hojaMensaje = (
     <div class={`fm-campo fm-ancho${err.mensaje ? ' fm-mal' : ''}`}>
-      <label class="voz-datos" for="fm-mensaje">{def.mensaje[lang]}</label>
+      <label class="voz-etiqueta" for="fm-mensaje">{def.mensaje[lang]}</label>
       <textarea id="fm-mensaje" name="mensaje" required={!js} minLength={MENSAJE_MIN} maxLength={MENSAJE_MAX} value={val.mensaje ?? ''}
         aria-invalid={err.mensaje ? true : undefined} aria-describedby={err.mensaje ? 'fm-e-mensaje' : undefined}
         onInput={(e) => { const v = (e.target as HTMLTextAreaElement).value; setVal((x) => ({ ...x, mensaje: v })); if (err.mensaje) marcar('mensaje', revisar('mensaje', v)); }}
