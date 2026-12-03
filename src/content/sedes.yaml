@@ -5,6 +5,7 @@
   pais: CO
   direccion: "Calle 127A # 53A-45, oficina 1002, torre 2, Edificio Empresarial Colpatria"
   telefono: +57 601 518 5777
+  buzon: hlisa@hlingenieros.com # G.3 del flujograma v8: correo de la oficina principal (pie)
   coordenadas: [4.711, -74.072]
 - id: el-rosal
   nombre: { es: Sede El Rosal, en: El Rosal facility }

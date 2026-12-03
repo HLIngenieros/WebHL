@@ -58,7 +58,7 @@
     - { nombre: Cemex, logo: ../assets/clientes/cemex.png, industria: cemento }
     - { nombre: Ladrillera Santafé, logo: ../assets/clientes/ladrillera-santafe.png }
     - { nombre: Unilever, logo: ../assets/clientes/unilever.png }
-    - { nombre: OHLA, logo: ../assets/clientes/ohl-industrial.png }
+    - { nombre: OHLA, logo: ../assets/clientes/ohl-industrial.png, industria: cemento }
     - { nombre: Vopak, logo: ../assets/clientes/vopak.png }
     - { nombre: Peldar, logo: ../assets/clientes/peldar.png }
     - { nombre: Colsubsidio, logo: ../assets/clientes/colsubsidio.png }
@@ -67,7 +67,7 @@
     - { nombre: Bolsa y Mercados de Valores de la República Dominicana, logo: ../assets/clientes/bolsa-valores-rd.png }
     - { nombre: Hyundai Heavy Industries, logo: ../assets/clientes/hyundai.png }
     - { nombre: Grupo Prodeco, logo: ../assets/clientes/prodeco.png, industria: mineria }
-    - { nombre: Oxy, logo: ../assets/clientes/oxy.png }
+    - { nombre: Occidental, logo: ../assets/clientes/oxy.png }
     - { nombre: Chevron, logo: ../assets/clientes/chevron.png }
   # D7: buzones por función (sin correos personales). El PHP los lee de /api/config.json al compilar.
   contacto:
@@ -80,6 +80,7 @@
   confirmar:
     - "Cifras del Inicio (1.5): proyectos en cemento, minería y otros sectores y horas hombre totales; hoy son provisionales (fichas publicadas). Gerencia completa con el registro de proyectos."
     - "Logos de clientes que pide el flujograma (1.9) y faltan, con autorización: Cementos Diamante, thyssenkrupp Polysius y Aguas de Aburrá."
+    - "Logos de OHLA y Zijin-Continental Gold: los archivos aún traen el arte anterior (OHL Industrial, Continental Gold). Pedir los vigentes."
     - "D7: confirmar que existen los buzones cotizaciones@, proveedores@, talento@ y buzonetico@ (o indicar los reales)."
     - "Contáctanos (6.2 y 6.7): plazo de respuesta de 2 días hábiles por confirmar con Comercial (constante PLAZO_DIAS en src/lib/formularios.ts)."
     - "Autorización de datos (6.6): correo de datos personales para la frase final; mientras tanto remite a la política M-TI-001. Lo valida Jurídica."

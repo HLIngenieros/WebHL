@@ -8,9 +8,22 @@ documento: { codigo: M-TI-001, actualizacion: 2, fecha: "2025-10-02", ley: "Ley 
 confirmar:
   - "El PDF publica un correo personal para peticiones de datos; en la página va un buzón por función (D7). Definirlo con jurídica."
   - "Texto tomado del PDF M-TI-001 Act. 2 (02-oct-2025) por extracción automática: el área jurídica debe revisarlo (pueden quedar palabras partidas)."
+  - "Resumen (C.5): el flujograma da consultas en 10 días hábiles (Ley 1581, art. 14) y la política dice 15; Jurídica define el plazo y el correo de datos personales."
 ---
 
 <!-- Fuente: public/documentos/politica-datos-M-TI-001-act-2.pdf (sitio actual, subido el 2025-10-10). -->
+
+## En resumen
+
+<!-- Flujograma v8, ficha C.5 (texto único). -->
+
+**Responsable:** HL Ingenieros S.A., NIT 860072045-1, Calle 127A # 53A-45, oficina 1002, torre 2, Bogotá, en nombre de las empresas del Grupo HL.
+
+**Finalidades:** atender cotizaciones, inscribir y evaluar proveedores, adelantar procesos de selección y tramitar los reportes del buzón ético, además de las demás finalidades de esta política.
+
+**Derechos:** conocer, actualizar, rectificar y suprimir sus datos, revocar la autorización y presentar quejas ante la Superintendencia de Industria y Comercio (SIC).
+
+**Canal y plazos:** +57 601 518 5777, de lunes a viernes. Consultas en 10 días hábiles y reclamos en 15.
 
 ## Introducción
 

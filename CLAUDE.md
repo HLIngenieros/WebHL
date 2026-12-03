@@ -405,6 +405,12 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     (portada como el hero B, eslogan del Inicio en lugar del lema D2, sin Visión; «Líneas de servicio» pasa a «Qué hacemos»:
     tipos, industrias y capacidades) y con salida en los mismos nombres que `public/documentos/` (aprobar = copiar).
     Juan David los aprobó: publicados los 12 PDF y `documentos.yaml` al día (`que-hacemos` reemplaza a `lineas-de-servicio`).
+  - **Cruce con el flujograma (3-dic):** recorrido de las 71 láminas contra el sitio compilado; cerrados 6 vacíos: Términos con el
+    resumen de 10 secciones de la C.4 (provisional, NIT de la política), Reglas de Oro con la redacción v7 (4.7), correo de la oficina
+    principal en el pie (G.3, `buzon` de la sede Bogotá), Con quién solo con los logos de la 5.3 en su orden (OHLA pasa a cemento, Oxy
+    se nombra Occidental; el logo impar ocupa la fila), noticias de muestra con los títulos de la 5.9 y resumen de Datos (C.5; el plazo
+    de consultas, 10 días en la ficha y 15 en la política, lo define Jurídica). Diferencias a propósito: industrias en versión corta
+    (maqueta), 3.1 con el tipo primero y hero sin «58 años».
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

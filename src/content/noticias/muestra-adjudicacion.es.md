@@ -1,7 +1,7 @@
 ---
 lang: es
 slug: montaje-linea-de-molienda
-titulo: Adjudicado el montaje mecánico de una nueva línea de molienda
+titulo: HL ejecutará el montaje mecánico de una nueva línea de molienda
 resumen: Texto de muestra. Así se verá una adjudicación; se reemplaza por una real antes del lanzamiento.
 fecha: 2026-10-28
 tipo: adjudicacion

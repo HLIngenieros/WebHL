@@ -27,16 +27,17 @@ const T = {
   en: { todas: 'See all news', porRecibir: 'Pending', cita: "Client testimonial: a 30-word quote about schedule, quality or safety.", cargo: 'Name and title', clientes: 'Clients', empresas: 'Group companies', aliados: 'Partners and suppliers', gente: 'Our people', noticias: 'News', secciones: 'On this page', equipo: 'HL team' },
 }[lang];
 
-// Clientes por industria: hasta 4 logos por columna; en "otros" van primero los que nombra el flujograma (1.9).
-const PRIORIDAD = ['Chevron', 'Hyundai Heavy Industries', 'Unilever'];
+// Clientes por industria: solo los logos de la ficha 5.3 del flujograma, en su orden (los demás quedan en la cinta del
+// Inicio). Cementos Diamante, thyssenkrupp Polysius y Aguas de Aburrá entran cuando llegue su logo (en /pendientes/).
+const FICHA_53 = ['Cementos Argos', 'Cemex', 'Cementos Diamante', 'thyssenkrupp Polysius', 'OHLA', 'Cerrejón', 'Zijin-Continental Gold',
+  'Chevron', 'Hyundai Heavy Industries', 'Unilever', 'Aguas de Aburrá', 'Occidental', 'Diana Pet Food'];
 const clientes = datos.sitio[0].data.clientes;
 const columnas = [...datos.sectores].sort((a, b) => a.data.orden - b.data.orden)
   .sort((a, b) => (a.id === 'cemento' ? -1 : b.id === 'cemento' ? 1 : 0))
   .map((s) => {
-    const todos = clientes.filter((c) => c.industria === s.id)
-      .map((c, i) => ({ ...c, p: PRIORIDAD.includes(c.nombre ?? '') ? PRIORIDAD.indexOf(c.nombre ?? '') : 100 + i }))
-      .sort((a, b) => a.p - b.p);
-    return { id: s.id, nombre: bloque(s.data, lang).nombre, total: todos.length, logos: todos.slice(0, 4), testimonio: pagina.testimonios?.find((x) => x.industria === s.id) };
+    const todos = clientes.filter((c) => c.industria === s.id && FICHA_53.includes(c.nombre ?? ''))
+      .sort((a, b) => FICHA_53.indexOf(a.nombre ?? '') - FICHA_53.indexOf(b.nombre ?? ''));
+    return { id: s.id, nombre: bloque(s.data, lang).nombre, total: todos.length, logos: todos, testimonio: pagina.testimonios?.find((x) => x.industria === s.id) };
   });
 const empresas = pagina.empresas ?? [];
 const matriz = empresas.find((e) => e.matriz);
@@ -206,6 +207,7 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
   .ti .voz-datos { color: var(--accent); }
   .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-bottom: var(--border) solid var(--line); }
   .logos li { display: grid; place-items: center; height: 96px; padding: var(--s3); background: var(--hl-blanco); }
+  .logos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .logos :global(.logo) { max-height: 54px; max-width: 130px; width: auto; height: auto; filter: grayscale(1) contrast(1.15); transition: filter var(--t-rapido) ease; }
   .logos li:hover :global(.logo) { filter: none; }
   .testi { display: grid; gap: var(--s3); margin: auto 0 0; padding: var(--s4) var(--s3); }

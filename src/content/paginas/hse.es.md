@@ -20,18 +20,18 @@ politica:
     - { titulo: El Grupo, corto: Grupo, texto: "Asegurar su permanencia y crecimiento sostenible, con rentabilidad, buen gobierno y transparencia." }
   cimiento: "Los valores (excelencia, desarrollo, compromiso, transparencia, innovación y confianza) y el cumplimiento de los requisitos legales y otros."
   cubierta: "El sistema de gestión integral: objetivos establecidos y controlados, socios comerciales alineados con la política, recursos adecuados para cumplirla y mejora continua."
-# Reglas de Oro: texto completo de la página actual; títulos cortos aprobados el 2026-10-19 para esta versión.
+# Reglas de Oro (4.7, texto único v7: redacción unificada, todas inician con verbo); títulos cortos aprobados el 2026-10-19.
 reglas:
-  - { titulo: Planificar, texto: "Todo trabajo debe planificarse, con los equipos y herramientas adecuados, identificando los peligros HSE y determinando sus controles." }
-  - { titulo: Cero alcohol y drogas, texto: "La tolerancia con el alcohol y las drogas psicoactivas es cero: bajo ninguna circunstancia se trabaja bajo su efecto." }
-  - { titulo: Competencia, texto: Todo trabajador debe estar capacitado en las tareas que ejecuta y ser competente en la labor asignada. }
-  - { titulo: Bloqueo y etiquetado, texto: En toda labor con exposición a energías peligrosas se aplica el protocolo de bloqueo y etiquetado (LO-TO). }
-  - { titulo: Alto riesgo con permiso, texto: "Las tareas de alto riesgo se ejecutan según los procedimientos de trabajo seguro, con autorización previa del jefe de área." }
-  - { titulo: Equipos certificados, texto: El uso de vehículos y equipo mayor está limitado a personas certificadas y autorizadas. }
-  - { titulo: Reportar, texto: Todo colaborador debe reportar las condiciones y los comportamientos inseguros que identifique. }
-  - { titulo: Orden y aseo, texto: Toda actividad se realiza en condiciones de orden y aseo. }
-  - { titulo: Protección personal, texto: El uso de los elementos de protección personal apropiados para cada tarea es indispensable para ejecutarla. }
-  - { titulo: Emergencias, texto: Antes de iniciar cualquier labor se debe conocer el protocolo de emergencias. }
+  - { titulo: Planificar, texto: "Planificar cada trabajo con equipos y herramientas adecuados, identificando peligros y controles." }
+  - { titulo: Cero alcohol y drogas, texto: "Tolerancia cero al alcohol y a las sustancias psicoactivas." }
+  - { titulo: Competencia, texto: "Capacitar a cada trabajador y asegurar que sea competente para su labor." }
+  - { titulo: Bloqueo y etiquetado, texto: "Aplicar el bloqueo y etiquetado (LOTO) ante energías peligrosas." }
+  - { titulo: Alto riesgo con permiso, texto: "Ejecutar las tareas de alto riesgo con procedimiento y permiso de trabajo." }
+  - { titulo: Equipos certificados, texto: "Solo personal certificado y autorizado opera vehículos y equipo mayor." }
+  - { titulo: Reportar, texto: "Reportar toda condición o comportamiento inseguro." }
+  - { titulo: Orden y aseo, texto: "Mantener orden y aseo en cada frente de trabajo." }
+  - { titulo: Protección personal, texto: "Usar los elementos de protección personal que exige cada tarea." }
+  - { titulo: Emergencias, texto: "Conocer el plan de emergencias antes de iniciar cualquier labor." }
 piensa:
   # Descripción (4.8, opción A); el significado de las 6 letras está por confirmar con HSE.
   texto: "PIENSA® es nuestra metodología de transmisión de conocimiento centrada en la persona. Liderada por el equipo HSE, convierte las buenas prácticas de seguridad en hábitos: planifica cada tema, elige la herramienta adecuada y humaniza el aprendizaje para que cada trabajador haga su labor con calidad, seguridad y efectividad."

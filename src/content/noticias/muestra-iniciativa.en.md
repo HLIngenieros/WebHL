@@ -1,7 +1,7 @@
 ---
 lang: en
-slug: piensa-week
-titulo: "PIENSA® week: a safety pause across all our sites"
+slug: how-we-apply-piensa
+titulo: "How we apply PIENSA®: the method that humanizes safety on our sites"
 resumen: Sample text. This is how a Grupo HL initiative will look; it will be replaced with a real one before launch.
 fecha: 2026-09-15
 tipo: iniciativa

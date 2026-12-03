@@ -9,9 +9,10 @@ for (const lang of ['es', 'en'] as const) {
     expect(hrefs).toEqual(PIE.map((k) => ruta(k, lang)));
     const pie = page.locator('footer');
     await expect(pie.locator('a[href^="tel:"]')).toHaveCount(1);
+    await expect(pie.locator('a[href="mailto:hlisa@hlingenieros.com"]')).toHaveCount(1); // G.3
     await expect(pie.locator('.sellos li')).toHaveCount(3);
     await expect(pie.locator('a[href*="linkedin"]')).toHaveCount(1);
-    await expect(pie.locator('a')).toHaveCount(MENU.length + PIE.length + 3); // navegación, Con HL, marca, teléfono y LinkedIn
+    await expect(pie.locator('a')).toHaveCount(MENU.length + PIE.length + 4); // navegación, Con HL, marca, teléfono, correo y LinkedIn
   });
 }
 

@@ -19,16 +19,16 @@ politica:
   cimiento: "Our values (excellence, development, commitment, transparency, innovation and trust) and compliance with legal and other requirements."
   cubierta: "The integrated management system: set and monitored objectives, business partners aligned with the policy, adequate resources to fulfill it, and continuous improvement."
 reglas:
-  - { titulo: Plan, texto: "All work must be planned, with the right equipment and tools, identifying HSE hazards and defining their controls." }
-  - { titulo: Zero alcohol and drugs, texto: "Tolerance for alcohol and psychoactive drugs is zero: under no circumstances does anyone work under their influence." }
-  - { titulo: Competence, texto: Every worker must be trained in the tasks they perform and competent in the work assigned. }
-  - { titulo: Lockout/tagout, texto: Any work with exposure to hazardous energy follows the lockout/tagout (LO-TO) protocol. }
-  - { titulo: High risk with a permit, texto: "High-risk tasks are carried out under safe work procedures, with prior authorization from the area supervisor." }
-  - { titulo: Certified operators, texto: Use of vehicles and heavy equipment is limited to certified and authorized personnel. }
-  - { titulo: Report, texto: Every employee must report any unsafe conditions and behaviors they identify. }
-  - { titulo: Housekeeping, texto: Every activity is carried out in clean and orderly conditions. }
-  - { titulo: Personal protection, texto: Using the personal protective equipment suited to each task is mandatory to perform it. }
-  - { titulo: Emergencies, texto: Everyone must know the emergency protocol before starting any work. }
+  - { titulo: Plan, texto: "Plan every job with the right equipment and tools, identifying hazards and controls." }
+  - { titulo: Zero alcohol and drugs, texto: "Zero tolerance for alcohol and psychoactive substances." }
+  - { titulo: Competence, texto: "Train every worker and make sure they are competent for their job." }
+  - { titulo: Lockout/tagout, texto: "Apply lockout/tagout (LOTO) whenever there is hazardous energy." }
+  - { titulo: High risk with a permit, texto: "Carry out high-risk tasks with a procedure and a work permit." }
+  - { titulo: Certified operators, texto: "Only certified, authorized personnel operate vehicles and heavy equipment." }
+  - { titulo: Report, texto: "Report every unsafe condition or behavior." }
+  - { titulo: Housekeeping, texto: "Keep every work front clean and orderly." }
+  - { titulo: Personal protection, texto: "Wear the personal protective equipment each task requires." }
+  - { titulo: Emergencies, texto: "Know the emergency plan before starting any work." }
 piensa:
   texto: "PIENSA® is our person-centered knowledge-transfer methodology. Led by the HSE team, it turns good safety practices into habits: it plans every topic, picks the right tool and humanizes learning so every worker does the job with quality, safety and effectiveness."
   pasos:

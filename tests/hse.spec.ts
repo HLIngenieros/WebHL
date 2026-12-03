@@ -73,7 +73,7 @@ test.describe('página Gestión integral', () => {
   test('cada regla tiene su texto completo en el nombre accesible y gira con el teclado', async ({ page }) => {
     await page.goto('/gestion-integral/');
     const regla = page.locator('.regla').nth(3);
-    await expect(regla).toHaveAttribute('aria-label', /LO-TO/);
+    await expect(regla).toHaveAttribute('aria-label', /LOTO/);
     await regla.focus();
     await page.keyboard.press('Enter');
     await expect(regla).toHaveClass(/girada/);

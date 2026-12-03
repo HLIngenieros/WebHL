@@ -1,14 +1,14 @@
 ---
 lang: es
-slug: encuentro-industria-minera
-titulo: El Grupo HL en un encuentro de la industria minera
+slug: estrenamos-sitio-web
+titulo: "Estrenamos sitio web: desde 1968, ahora enfocados en proyectos de misión crítica para minería y cemento"
 resumen: Texto de muestra. Así se verá un evento; se reemplaza por uno real antes del lanzamiento.
-fecha: 2026-08-20
+fecha: 2026-11-30
 tipo: evento
 muestra: true
-foto: ../../assets/proyectos/tanques-cobre-panama/1.jpg
+foto: ../../assets/proyectos/planta-columbus/1.jpg
 ---
 
-Entrada de muestra. Aquí irá un evento (feria, congreso, visita técnica o celebración): dónde y cuándo fue, quién representó al grupo y qué se presentó.
+Entrada de muestra. Aquí irá el anuncio del sitio nuevo: por qué se renovó, qué encontrará el visitante (proyectos, modelo ready-to-build, buzones con radicado) y cómo seguir al Grupo HL en LinkedIn.
 
 Si hay una presentación o un documento público, se enlaza desde la página Documentos.

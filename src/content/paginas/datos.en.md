@@ -10,6 +10,16 @@ documento: { codigo: M-TI-001, actualizacion: 2, fecha: "2025-10-02", ley: "Law 
 <!-- Traducción de cortesía de datos.es.md (F5). Las tablas del PDF, que en el texto en español quedaron
 aplanadas, aquí se ordenan en tres listas por titular (encargados, finalidades y datos) sin cambiar su contenido. -->
 
+## In brief
+
+**Controller:** HL Ingenieros S.A., tax ID (NIT) 860072045-1, Calle 127A # 53A-45, office 1002, tower 2, Bogotá, on behalf of the Grupo HL companies.
+
+**Purposes:** handling quote requests, registering and evaluating suppliers, running hiring processes and processing ethics line reports, plus the other purposes set out in this policy.
+
+**Rights:** to access, update, correct and delete your data, revoke your authorization and file complaints with the Superintendence of Industry and Commerce (SIC).
+
+**Channel and deadlines:** +57 601 518 5777, Monday to Friday. Inquiries within 10 business days and claims within 15.
+
 ## Introduction
 
 Grupo HL, made up of HL Ingenieros S.A., HL Infraestructura S.A.S. and ECOHL S.A.S., as data controller, recognizes the importance of protecting the information of every natural person it deals with, including employees, former employees, suppliers, partners, clients, visitors and other stakeholders.

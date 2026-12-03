@@ -1,7 +1,7 @@
 ---
 lang: en
 slug: grinding-line-installation
-titulo: Mechanical installation of a new grinding line awarded
+titulo: HL to carry out the mechanical installation of a new grinding line
 resumen: Sample text. This is how a contract award will look; it will be replaced with a real one before launch.
 fecha: 2026-10-28
 tipo: adjudicacion

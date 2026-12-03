@@ -26,6 +26,7 @@ const ETIQUETA: Partial<Record<string, Parameters<typeof t>[1]>> = { terminos: '
       <address>
         {sede?.direccion}<br />{lugar}<br />
         <a href={`tel:${telefono.replace(/[^\d+]/g, '')}`}>{telefono}</a>
+        {sede?.buzon && <><br /><a href={`mailto:${sede.buzon}`}>{sede.buzon}</a></>}
       </address>
     </div>
     <nav aria-label={t(lang, 'navegacion')}>

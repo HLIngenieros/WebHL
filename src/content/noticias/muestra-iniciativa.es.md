@@ -1,7 +1,7 @@
 ---
 lang: es
-slug: semana-piensa
-titulo: "Semana PIENSA®: una pausa de seguridad en todas las obras"
+slug: asi-aplicamos-piensa
+titulo: "Así aplicamos PIENSA®: la metodología que humaniza la seguridad en nuestras obras"
 resumen: Texto de muestra. Así se verá una iniciativa del Grupo HL; se reemplaza por una real antes del lanzamiento.
 fecha: 2026-09-15
 tipo: iniciativa

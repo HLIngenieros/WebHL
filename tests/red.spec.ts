@@ -11,13 +11,15 @@ test.describe('Con quién lo hacemos', () => {
     expect(await page.locator('.secciones a').evaluateAll((a) => a.map((x) => x.getAttribute('href')))).toEqual(ids.map((i) => `#${i}`));
   });
 
-  test('clientes en tres columnas (cemento, minería, otros), con hasta 4 logos y un testimonio cada una', async ({ page }) => {
+  test('clientes en tres columnas (cemento, minería, otros), con los logos de la ficha 5.3 y un testimonio cada una', async ({ page }) => {
     await page.goto('/red/');
     await expect(page.locator('.col-ind h3')).toHaveText(['Cemento', 'Minería', 'Otros sectores']);
-    const logos = await page.locator('.col-ind').evaluateAll((cs) => cs.map((c) => c.querySelectorAll('.logos img').length));
-    expect(logos.every((n) => n >= 1 && n <= 4)).toBe(true);
-    // En "otros" van primero los clientes que nombra el flujograma (1.9).
-    await expect(page.locator('.col-ind').nth(2).locator('.logos img').first()).toHaveAttribute('alt', 'Chevron');
+    const logos = await page.locator('.col-ind').evaluateAll((cs) => cs.map((c) => [...c.querySelectorAll('.logos img')].map((i) => i.getAttribute('alt'))));
+    expect(logos).toEqual([
+      ['Cementos Argos', 'Cemex', 'OHLA'],
+      ['Cerrejón', 'Zijin-Continental Gold'],
+      ['Chevron', 'Hyundai Heavy Industries', 'Unilever', 'Occidental', 'Diana Pet Food'],
+    ]);
     await expect(page.locator('.testi')).toHaveCount(3);
     await expect(page.locator('.testi.pendiente .chip-pend')).toHaveCount(3);
   });
