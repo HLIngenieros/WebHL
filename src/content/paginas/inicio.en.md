@@ -9,5 +9,5 @@ bloques:
   botonCotizar: { titulo: Request a quote }
   cifras: { titulo: Backed by more than 650 large-scale projects }
   tipos: { titulo: "We build, expand", linea: and upgrade, lead: "Plants that start up clean, from scratch or in operation." }
-  clientes: { titulo: Who we work for, lead: "Mining and cement leaders across the region trust HL with their most demanding projects. Here are some of them.", linea: See who we work with }
+  clientes: { titulo: Who we work for, lead: "Mining and cement leaders across the region trust HL with their most demanding projects. Here are some of them." }
 ---

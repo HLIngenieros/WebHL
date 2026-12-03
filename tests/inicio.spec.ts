@@ -191,7 +191,7 @@ test.describe('el Inicio lleva lo del flujograma', () => {
   test('clientes agrupados por industria: cemento, minería y otros sectores', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.clientes .cinta ul:not([aria-hidden]) .grupo')).toHaveText(['Cemento', 'Minería', 'Otros sectores']);
-    await expect(page.locator('.clientes a.enlace')).toHaveAttribute('href', '/red/');
+    await expect(page.locator('.clientes a.enlace')).toHaveCount(0); // Con quién ya no muestra clientes (3-dic)
   });
 
   test('clientes: cada logo con su nombre y una sola copia accesible', async ({ page }) => {

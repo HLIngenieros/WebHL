@@ -12,5 +12,5 @@ bloques:
   botonCotizar: { titulo: Cotice su proyecto }
   cifras: { titulo: Más de 650 proyectos de gran escala nos respaldan }
   tipos: { titulo: "Construimos, ampliamos", linea: y repotenciamos, lead: "Plantas que arrancan limpias, desde cero o en operación." }
-  clientes: { titulo: Para quién lo hacemos, lead: "Líderes de la minería y el cemento en la región confían en HL para sus proyectos más exigentes. Estos son algunos de ellos.", linea: Ver con quién lo hacemos }
+  clientes: { titulo: Para quién lo hacemos, lead: "Líderes de la minería y el cemento en la región confían en HL para sus proyectos más exigentes. Estos son algunos de ellos." }
 ---

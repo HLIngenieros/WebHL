@@ -413,6 +413,9 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     (maqueta), 3.1 con el tipo primero y hero sin «58 años».
   - **Hero, color (3-dic):** el lema sigue con la última frase en naranja (maqueta `hero-naranja`, 1A 2A) y el botón principal pasa
     a contorno blanco que se llena de naranja al pasar (maqueta `hero-boton`, opción 3).
+  - **Con quién lo hacemos recortado (3-dic):** solo encabezado, Gente que cumple y noticias; salen clientes por industria y sus
+    testimonios (ya no bloquean), empresas del grupo y procura (las categorías 5.6 siguen en `red.*.md` para el formulario de
+    proveedores). El Inicio pierde el enlace «Ver con quién lo hacemos» de su bloque de clientes.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

@@ -1,19 +1,15 @@
 ---
-// Con quién lo hacemos (flujograma v8, lámina 47; maqueta 4A aprobada el 30-nov, design/maquetas/plan-v.html bloque 4):
-// encabezado (5.1) con accesos a las secciones; clientes por industria en tres columnas, cada una con sus logos y el
-// testimonio de un cliente (5.2-5.4); un grupo, tres especialidades (5.5); procura que suma (5.6); gente que cumple
-// (5.7); y lo que pasa en obra (las 3 noticias más recientes).
+// Con quién lo hacemos (flujograma v8, lámina 47; recortada el 3-dic por Juan David): encabezado, gente que cumple (5.7) y lo
+// que pasa en obra (las 3 noticias más recientes). Clientes, empresas del grupo y procura salieron de la página.
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Pod from '../components/Pod.astro';
 import Foto from '../components/ui/Foto.astro';
 import TarjetaNoticia from '../components/noticias/TarjetaNoticia.astro';
 import { cargar } from '../lib/datos';
-import { bloque } from '../lib/contenido';
 import { noticiasDe } from '../lib/noticias';
 import { RUTAS, ruta, type Lang } from '../i18n/rutas';
-import { t, tn } from '../i18n/ui';
+import { t } from '../i18n/ui';
 
 interface Props { lang: Lang; alterno: string }
 const { lang, alterno } = Astro.props;
@@ -23,40 +19,15 @@ const pagina = (datos.paginas.find((p) => p.data.pagina === 'red' && p.data.lang
 const B = pagina.bloques ?? {};
 const [t1, ...t2] = pagina.titulo.split(' ');
 const T = {
-  es: { todas: 'Ver todas las noticias', porRecibir: 'Por recibir', cita: 'Testimonio del cliente: cita de 30 palabras sobre plazo, calidad o seguridad.', cargo: 'Nombre y cargo', clientes: 'Clientes', empresas: 'Empresas del grupo', aliados: 'Aliados y proveedores', gente: 'Nuestra gente', noticias: 'Noticias', secciones: 'En esta página', equipo: 'Equipo HL' },
-  en: { todas: 'See all news', porRecibir: 'Pending', cita: "Client testimonial: a 30-word quote about schedule, quality or safety.", cargo: 'Name and title', clientes: 'Clients', empresas: 'Group companies', aliados: 'Partners and suppliers', gente: 'Our people', noticias: 'News', secciones: 'On this page', equipo: 'HL team' },
+  es: { todas: 'Ver todas las noticias', equipo: 'Equipo HL' },
+  en: { todas: 'See all news', equipo: 'HL team' },
 }[lang];
-
-// Clientes por industria: solo los logos de la ficha 5.3 del flujograma, en su orden (los demás quedan en la cinta del
-// Inicio). Cementos Diamante, thyssenkrupp Polysius y Aguas de Aburrá entran cuando llegue su logo (en /pendientes/).
-const FICHA_53 = ['Cementos Argos', 'Cemex', 'Cementos Diamante', 'thyssenkrupp Polysius', 'OHLA', 'Cerrejón', 'Zijin-Continental Gold',
-  'Chevron', 'Hyundai Heavy Industries', 'Unilever', 'Aguas de Aburrá', 'Occidental', 'Diana Pet Food'];
-const clientes = datos.sitio[0].data.clientes;
-const columnas = [...datos.sectores].sort((a, b) => a.data.orden - b.data.orden)
-  .sort((a, b) => (a.id === 'cemento' ? -1 : b.id === 'cemento' ? 1 : 0))
-  .map((s) => {
-    const todos = clientes.filter((c) => c.industria === s.id && FICHA_53.includes(c.nombre ?? ''))
-      .sort((a, b) => FICHA_53.indexOf(a.nombre ?? '') - FICHA_53.indexOf(b.nombre ?? ''));
-    return { id: s.id, nombre: bloque(s.data, lang).nombre, total: todos.length, logos: todos, testimonio: pagina.testimonios?.find((x) => x.industria === s.id) };
-  });
-const empresas = pagina.empresas ?? [];
-const matriz = empresas.find((e) => e.matriz);
-const filiales = empresas.filter((e) => !e.matriz);
 
 const lista = noticiasDe(datos.noticias, lang);
 const recientes = lista.slice(0, 3).map((x, i) => ({
   codigo: `N-${String(lista.length - i).padStart(2, '0')}`, url: `${RUTAS.noticias[lang]}${x.data.slug}/`, titulo: x.data.titulo,
   resumen: x.data.resumen, fecha: x.data.fecha, tipo: x.data.tipo, foto: x.data.foto, etiqueta: x.data.etiqueta, muestra: x.data.muestra,
 }));
-const SECCIONES = [['red-clientes', T.clientes], ['red-empresas', T.empresas], ['red-aliados', T.aliados], ['red-gente', T.gente], ['red-noticias', T.noticias]] as const;
-// Íconos de trazo de las categorías de compra (guía §5), en el orden de `categorias`.
-const ICONOS = [
-  'M3 8l9-5 9 5-9 5zM3 8v8l9 5 9-5V8M12 13v8',
-  'M3 20h18M6 20V9h5v11M11 12h7l2 3v5M6 9l3-5h2',
-  'M4 21V10l8-6 8 6v11M9 21v-5h6v5M4 14h16',
-  'M2 17V6h11v11M13 10h4l4 4v3h-8M6.5 17.5a2 2 0 1 0 0 .01M16.5 17.5a2 2 0 1 0 0 .01',
-  'M3 7h18v13H3zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18',
-];
 const flecha = 'M5 12h14M13 6l6 6-6 6';
 ---
 <Base titulo={t(lang, 'red')} descripcion={pagina.descripcion} lang={lang} alterno={alterno}>
@@ -67,74 +38,6 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
         <h1><span class="l"><span>{t1}</span></span> <span class="l"><span>{t2.join(' ')}</span></span></h1>
       </div>
       <p class="lead aparece" style="--i:2">{pagina.descripcion}</p>
-    </div>
-    <nav class="secciones" aria-label={T.secciones}>
-      {SECCIONES.map(([id, nombre]) => <a href={`#${id}`}>{nombre}</a>)}
-    </nav>
-  </section>
-
-  <section class="clientes" aria-labelledby="red-clientes">
-    <div class="wrap">
-      <div class="bloque-cab">
-        <h2 id="red-clientes" class="h2-barra tit">{B.clientes?.titulo} <span>{B.clientes?.linea}</span></h2>
-        {B.clientes?.lead && <p class="lead">{B.clientes.lead}</p>}
-      </div>
-      <div class="cli3">
-        {columnas.map((c, i) => (
-          <article class="col-ind izaje" style={`--i:${i}`} aria-labelledby={`ind-${c.id}`}>
-            <header class="ti"><h3 id={`ind-${c.id}`}>{c.nombre}</h3><span class="voz-datos">{tn(lang, 'nClientes', c.total)}</span></header>
-            <ul class="logos">
-              {c.logos.map((l) => <li><Image src={l.logo} alt={l.nombre ?? ''} height={54} class="logo" /></li>)}
-            </ul>
-            {c.testimonio && (
-              <figure class:list={['testi', { pendiente: !c.testimonio.cita }]}>
-                <span class="cota-t" aria-hidden="true"></span>
-                <blockquote>{c.testimonio.cita ?? T.cita}</blockquote>
-                <figcaption>
-                  {c.testimonio.cita ? [c.testimonio.nombre, c.testimonio.cargo].filter(Boolean).join(', ') : T.cargo} · {c.testimonio.empresa}
-                  {!c.testimonio.cita && <span class="chip-pend voz-datos">{T.porRecibir}</span>}
-                </figcaption>
-              </figure>
-            )}
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {empresas.length > 0 && (
-    <section class="grupo" aria-labelledby="red-empresas">
-      <div class="wrap">
-        <div class="bloque-cab"><h2 id="red-empresas" class="h2-barra tit">{B.empresas?.titulo} <span>{B.empresas?.linea}</span></h2></div>
-        <div class="org trazo">
-          {[matriz, ...filiales].filter(Boolean).map((e, i) => (
-            <>
-              {i === 1 && <svg class="ramas" viewBox="0 0 1000 76" preserveAspectRatio="none" aria-hidden="true"><path class="t" d="M500 0v38H250v38M500 38h250v38" /></svg>}
-              <article class:list={['emp', { matriz: e!.matriz }]}>
-                <span class="lg"><Image src={e!.logo as ImageMetadata} alt={e!.nombre} height={40} /></span>
-                <h3>{e!.nombre} <span class="voz-datos">{e!.razon} · {e!.rol}</span></h3>
-                <p>{e!.texto}</p>
-              </article>
-            </>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <section class="aliados" aria-labelledby="red-aliados">
-    <span class="rayas" aria-hidden="true"></span>
-    <div class="wrap aliados-g">
-      <div>
-        <h2 id="red-aliados" class="h2-barra tit">{B.aliados?.titulo} <span>{B.aliados?.linea}</span></h2>
-        {B.aliados?.lead && <p class="lead">{B.aliados.lead}</p>}
-        <a class="btn naranja" href={ruta('proveedores', lang)}>{B.aliadosBoton?.titulo}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={flecha} /></svg></a>
-      </div>
-      <ul class="cats">
-        {(pagina.categorias ?? []).map((c, i) => (
-          <li class="izaje" style={`--i:${i}`}><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONOS[i] ?? ICONOS[0]} /></svg>{c}</li>
-        ))}
-      </ul>
     </div>
   </section>
 
@@ -176,74 +79,19 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
   h1 .l + .l > span { font-weight: var(--fw-fina); color: var(--accent); animation-delay: 120ms; }
   @keyframes linea { from { transform: translateY(105%); } }
   .lead { margin: 0; color: var(--muted); max-width: 52ch; }
-  .secciones { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s5); }
-  .secciones a {
-    display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s3); border: var(--border) solid var(--line); border-radius: var(--r-chip);
-    color: var(--ink); font-size: var(--fs-sm); text-decoration: none; transition: border-color var(--t-rapido) ease, color var(--t-rapido) ease;
-  }
-  .secciones a:hover { border-color: var(--accent); color: var(--accent); }
   :global(main h2[id]) { scroll-margin-top: calc(var(--bar-h) + var(--s4)); }
 
   .bloque-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s3) var(--s5); margin-bottom: var(--s5); }
   .tit { font-size: var(--fs-h2); line-height: var(--lh-title); }
   .tit span { display: block; font-weight: var(--fw-fina); color: var(--accent); }
-  h3 { font-family: var(--f-titulo); font-weight: var(--fw-subtitle); }
-  .icono, .btn svg, .todas svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: var(--stroke-icono); stroke-linecap: round; stroke-linejoin: round; }
+  .btn svg, .todas svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: var(--stroke-icono); stroke-linecap: round; stroke-linejoin: round; }
   .btn {
     display: inline-flex; align-items: center; gap: var(--s1); min-height: 48px; margin-top: var(--s4); padding: 0 var(--s4); border-radius: var(--radius);
     background: var(--accent); color: var(--accent-ink); font: var(--fw-boton) var(--fs-boton) var(--f-titulo); text-decoration: none;
   }
   .btn svg { width: 20px; height: 20px; transition: transform var(--t-rapido) var(--ease-izaje); }
   .btn:hover svg, .todas:hover svg { transform: translateX(5px); }
-  .btn.naranja { background: var(--hl-naranja); color: var(--hl-tinta); }
   .btn:focus-visible { outline: 2px solid var(--hl-naranja); outline-offset: 3px; }
-
-  /* Clientes por industria (4A) */
-  .clientes { padding-block: var(--s7); background: var(--paper); }
-  .cli3 { display: grid; gap: var(--s3); }
-  .col-ind { display: flex; flex-direction: column; background: var(--bg); border: var(--border) solid var(--line); border-radius: var(--r-card); overflow: hidden; }
-  .ti { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); padding: var(--s3); border-bottom: var(--border) solid var(--line); }
-  .ti h3 { font-size: var(--fs-h3); }
-  .ti .voz-datos { color: var(--accent); }
-  .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-bottom: var(--border) solid var(--line); }
-  .logos li { display: grid; place-items: center; height: 96px; padding: var(--s3); background: var(--hl-blanco); }
-  .logos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .logos :global(.logo) { max-height: 54px; max-width: 130px; width: auto; height: auto; filter: grayscale(1) contrast(1.15); transition: filter var(--t-rapido) ease; }
-  .logos li:hover :global(.logo) { filter: none; }
-  .testi { display: grid; gap: var(--s3); margin: auto 0 0; padding: var(--s4) var(--s3); }
-  .cota-t { position: relative; height: 9px; border-inline: 1.5px solid var(--accent); }
-  .cota-t::after { content: ''; position: absolute; left: 0; right: 0; top: 3.5px; height: 1.5px; background: var(--accent); }
-  blockquote { margin: 0; font: var(--fw-fina) var(--fs-lead) / 1.5 var(--f-titulo); }
-  .pendiente blockquote { color: var(--muted); }
-  figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); color: var(--muted); font-size: var(--fs-sm); }
-  .chip-pend { padding: 2px 7px; border-radius: 3px; background: var(--signal-soft); border: var(--border) solid var(--signal); color: var(--ink); }
-
-  /* Un grupo, tres especialidades: matriz arriba y ramas hacia las dos filiales */
-  .grupo { padding-block: var(--s7); }
-  .org { display: grid; gap: var(--s3); }
-  .emp { display: grid; gap: var(--s2); align-content: start; padding: var(--s4); border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--bg); }
-  .emp .lg { display: grid; place-items: center start; width: 200px; max-width: 100%; height: 64px; padding: var(--s2) var(--s3); margin-bottom: var(--s1); border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--hl-blanco); }
-  .emp .lg :global(img) { max-height: 40px; width: auto; max-width: 100%; }
-  .emp h3 { font-size: var(--fs-h3); }
-  .emp h3 .voz-datos { display: block; margin-top: var(--s1); color: var(--accent); font-family: var(--f-mono); font-weight: var(--fw-data); }
-  .emp p { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; }
-  .ramas { display: none; }
-
-  /* Procura que suma: banda azul noche con franja de rayas */
-  .aliados { position: relative; padding-block: var(--s7); overflow: hidden; color: var(--hl-blanco); background-color: var(--azul-900);
-    background-image: linear-gradient(color-mix(in srgb, var(--hl-trazo) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--hl-trazo) 7%, transparent) 1px, transparent 1px);
-    background-size: var(--grid-cell) var(--grid-cell); }
-  .rayas { position: absolute; left: 0; top: 0; bottom: 0; width: var(--s3); background: repeating-linear-gradient(-45deg, var(--hl-naranja) 0 8px, var(--azul-900) 8px 16px); }
-  .aliados-g { display: grid; gap: var(--s5); align-items: center; }
-  .aliados .tit span { color: var(--hl-trazo); }
-  .aliados .lead { margin-top: var(--s3); color: var(--noche-tenue); }
-  .cats { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
-  .cats li {
-    display: flex; align-items: center; gap: var(--s3); padding: var(--s3); border-radius: var(--r-card);
-    border: var(--border) solid color-mix(in srgb, var(--hl-trazo) 22%, transparent); background: color-mix(in srgb, var(--azul-950) 35%, transparent);
-    font: var(--fw-subtitle) var(--fs-lead) var(--f-titulo);
-  }
-  .cats .icono { color: var(--hl-naranja); }
 
   /* Gente que cumple */
   .gente { padding-block: var(--s7); }
@@ -260,7 +108,6 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
   .todas svg { width: 20px; height: 20px; transition: transform var(--t-rapido) var(--ease-izaje); }
   .rejilla { display: grid; gap: var(--s3); }
 
-  @media (min-width: 640px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cats li:last-child { grid-column: 1 / -1; } }
   @media (min-width: 960px) {
     /* Cabecera de página (2-dic): el rótulo arriba a lo ancho; H1 y entradilla alineados arriba en la misma fila. */
     .cab { grid-template-columns: 7fr 5fr; gap: var(--s3) var(--s5); align-items: start; }
@@ -268,12 +115,7 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
     .cab > div > :global(.pod-rotulo) { grid-column: 1 / -1; }
     .cab h1 { margin-top: 0; }
     .cab > .lead { grid-column: 2; grid-row: 2; }
-    .cli3, .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .org { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); row-gap: 0; }
-    .emp.matriz { grid-column: 1 / -1; justify-self: center; width: min(560px, 100%); }
-    .ramas { display: block; grid-column: 1 / -1; width: 100%; height: 76px; margin-block: -1px; overflow: visible; }
-    .ramas path { fill: none; stroke: var(--azul-900); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-    .aliados-g { grid-template-columns: 5fr 7fr; gap: var(--s6); }
+    .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .gente-g { grid-template-columns: 7fr 5fr; gap: var(--s6); }
   }
   @media (prefers-reduced-motion: reduce) { h1 .l > span { animation: none; } .btn svg, .todas svg { transition: none; } }
