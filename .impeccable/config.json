@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "demo-vercel/**"
+    ],
     "ignoreValues": [
       {
         "rule": "overused-font",
