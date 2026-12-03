@@ -1,129 +1,106 @@
-// F3.3 · HSE y calidad (guía §12.5).
+// Cómo lo hacemos como plano navegable (3-dic, maqueta como-lo-hacemos) · acreedores, legales y noticias.
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { ALTO_COLUMNA, COLUMNAS, TOPE, columnaEn, estructura, proyectar, recortar } from '../src/lib/estructura';
 
-test.describe('estructura de la política (funciones)', () => {
-  const v = { giro: -0.6, inclinacion: 0.42, ancho: 600, alto: 520 };
-
-  test('tiene cimiento, malla, 4 columnas, marco y cubierta', () => {
-    const grupos = new Set(estructura().map((s) => s[2]));
-    for (const g of ['base', 'malla', 'marco', 'techo', 'c0', 'c1', 'c2', 'c3']) expect(grupos.has(g as never)).toBe(true);
-  });
-
-  test('se levanta por niveles: bajo el cimiento no hay nada y en el tope está completa', () => {
-    const S = estructura();
-    expect(S.map((s) => recortar(s, -1)).filter(Boolean)).toHaveLength(0);
-    expect(S.map((s) => recortar(s, TOPE)).filter(Boolean)).toHaveLength(S.length);
-    const medio = recortar([[0, 0, 0], [0, 2, 0], 'marco'], 1)!;
-    expect(medio[1][1]).toBe(1);
-  });
-
-  test('vista desde arriba: lo alto y lo lejano quedan más arriba en pantalla', () => {
-    const [, abajo] = proyectar([0, 0, 0], v), [, arriba] = proyectar([0, ALTO_COLUMNA, 0], v);
-    expect(arriba).toBeLessThan(abajo);
-    const [, cerca] = proyectar([0, 0, -2], { ...v, giro: 0 }), [, lejos] = proyectar([0, 0, 2], { ...v, giro: 0 });
-    expect(lejos).toBeLessThan(cerca);
-  });
-
-  test('el cursor sobre una columna la elige; lejos, ninguna', () => {
-    COLUMNAS.forEach(([x, z], k) => {
-      const [mx, my] = proyectar([x, ALTO_COLUMNA / 2, z], v);
-      expect(columnaEn(mx, my, v)).toBe(k);
-    });
-    expect(columnaEn(-500, -500, v)).toBe(-1);
-  });
-});
-
-test.describe('página Gestión integral', () => {
-  test('abre con el modelo ready-to-build (4.1-4.2): H1, 4 etapas con indicador y cronograma', async ({ page }) => {
+test.describe('Cómo lo hacemos: plano navegable', () => {
+  test('el plano: 5 etapas (A-E), 4 ópticas, las piezas con su código y el rótulo del SGI', async ({ page }) => {
     await page.goto('/gestion-integral/');
     await expect(page.locator('h1')).toHaveText('Procura y construcción integradas, listas para operar');
-    await expect(page.locator('.modelo .ruta li')).toHaveCount(4);
-    await expect(page.locator('.modelo .indic')).toHaveText(['Comité Go/No-Go', 'Sincronizada con la obra', 'Avance en tiempo real', 'Arranque limpio']);
-    await expect(page.locator('.modelo .g-fila')).toHaveCount(4);
-    // Al entrar, el recorrido termina en 100 % con las 4 etapas encendidas.
-    await expect(page.locator('[data-avance]')).toHaveText('100');
-    await expect(page.locator('.modelo .ruta li.on')).toHaveCount(4);
+    await expect(page.locator('.etapa strong')).toHaveText(['Oportunidad', 'Planear', 'Comprar', 'Construir', 'Entregar listo para operar']);
+    await expect(page.locator('.optica')).toHaveText([/Comercial/, /Procura/, /HSE y calidad/, /TIC/]);
+    await expect(page.locator('.pieza')).toHaveCount(18);
+    await expect(page.locator('.pieza.decision .cod')).toHaveText('B1');
+    await expect(page.locator('.pieza.transversal .cod')).toHaveText('A–E');
+    await expect(page.locator('.pieza[data-id="procore"] .cod')).toHaveText('D–E');
+    await expect(page.locator('.pl-rotulo')).toContainText('ISO 45001');
   });
 
-  test('lleva los 6 bloques del acta en orden, con índice, y nada más', async ({ page }) => {
+  test('filtrar por óptica atenúa las demás filas; la etapa aísla su columna', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto('/gestion-integral/');
-    await expect(page.locator('h1')).toHaveCount(1);
-    const ids = ['cert-titulo', 'ind-titulo', 'pol-titulo', 'reglas-titulo', 'piensa-titulo', 'herr-titulo'];
-    expect(await page.locator('main h2[id]').evaluateAll((h) => h.map((x) => x.id))).toEqual(ids);
-    expect(await page.locator('.indice a').evaluateAll((a) => a.map((x) => x.getAttribute('href')))).toEqual(ids.map((i) => `#${i}`));
-    await expect(page.locator('.certs .cert').first()).toContainText('ISO 9001');
-    await expect(page.locator('.indicadores-hse .celdas li')).toHaveCount(4);
-    await expect(page.locator('.compromisos button')).toHaveCount(4);
-    await expect(page.locator('.reglas .regla')).toHaveCount(10);
-    await expect(page.locator('.eje li')).toHaveCount(3);
-    // Diagrama: 4 módulos y Microsoft 365 como base transversal.
-    await expect(page.locator('.mods .mod')).toHaveCount(4);
-    await expect(page.locator('.diag .base')).toContainText('Microsoft 365');
+    await page.locator('.opticas button', { hasText: 'HSE y calidad' }).click();
+    await expect(page.locator('.opticas button[aria-pressed=true]')).toHaveText('HSE y calidad');
+    await expect(page.locator('.celda:not(.apagada) .pieza')).toHaveCount(5);
+    await expect(page.locator('.carril.on')).toHaveCount(1);
+    await page.locator('.opticas button', { hasText: 'Todo el proceso' }).click();
+    await page.locator('.etapa', { hasText: 'Comprar' }).click();
+    await expect(page.locator('.etapa[aria-pressed=true] strong')).toHaveText('Comprar');
+    // Columna C: compras, proveedores alineados y Libra; Microsoft 365 (transversal) no se apaga.
+    await expect(page.locator('.celda:not(.apagada) .pieza')).toHaveText([/Compra y seguimiento/, /Proveedores alineados/, /Libra/, /Microsoft 365/]);
   });
 
-  test('la versión en inglés vive en /en/integrated-management/ y /hse/ ya no existe', async ({ page, request }) => {
+  test('cada pieza abre su panel; Siguiente recorre la óptica y cerrar limpia la URL', async ({ page }) => {
+    await page.goto('/gestion-integral/');
+    await page.locator('.pieza[data-id="reglas"]').click();
+    const panel = page.locator('.pl-panel');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('h2')).toHaveText('Reglas de Oro');
+    await expect(panel.locator('.reglas li')).toHaveCount(10);
+    await expect(page).toHaveURL(/#d-reglas$/);
+    await panel.locator('.d-pie .sig').click();
+    await expect(panel.locator('h2')).toHaveText('PIENSA®');
+    await panel.locator('.d-pie .sig').click();
+    await expect(panel.locator('.pl-cifra')).toHaveCount(4);
+    await panel.locator('.d-pie .sig').click();
+    await expect(panel.locator('h2')).toHaveText('Certificaciones ISO');
+    await expect(panel.locator('.sellos li').first()).toContainText('ISO 9001');
+    await expect(panel.locator('.d-pie .sig')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    expect(new URL(page.url()).hash).toBe('');
+  });
+
+  test('una herramienta citada lleva a su pieza de TIC; la URL con #d- abre el panel', async ({ page }) => {
+    await page.goto('/gestion-integral/#d-compras');
+    const panel = page.locator('.pl-panel');
+    await expect(panel.locator('h2')).toHaveText('Compra y seguimiento');
+    await expect(panel.locator('.cats li')).toHaveCount(5);
+    await expect(panel.locator('a.btn')).toHaveAttribute('href', '/proveedores/');
+    await panel.locator('.usa a', { hasText: 'Libra' }).click();
+    await expect(panel.locator('h2')).toHaveText('Libra ERP');
+    await expect(panel.locator('.uso li.on')).toHaveText([/^CComprar/, /^DConstruir/]);
+  });
+
+  test('en inglés vive en /en/integrated-management/ y /hse/ ya no existe', async ({ page, request }) => {
     await page.goto('/en/integrated-management/');
-    await expect(page.locator('.mods .mod').first()).toContainText('Construction management');
+    await expect(page.locator('.etapa strong').first()).toHaveText('Opportunity');
     await expect(page.locator('#nav-principal a[href="/en/integrated-management/"]')).toHaveAttribute('aria-current', 'page');
     expect((await request.get('/hse/')).status()).toBe(404);
   });
 
-  test('cada regla tiene su texto completo en el nombre accesible y gira con el teclado', async ({ page }) => {
+  test('en el celular las etapas bajan en una columna y la óptica elegida oculta las demás', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/gestion-integral/');
-    const regla = page.locator('.regla').nth(3);
-    await expect(regla).toHaveAttribute('aria-label', /LOTO/);
-    await regla.focus();
-    await page.keyboard.press('Enter');
-    await expect(regla).toHaveClass(/girada/);
-  });
-
-  test('la estructura 3D anima en pantalla, elige un compromiso al pasar y se pausa fuera', async ({ page }) => {
-    await page.setViewportSize({ width: 1366, height: 900 });
-    await page.goto('/gestion-integral/');
-    const caja = page.locator('.estructura');
-    await caja.scrollIntoViewIfNeeded();
-    await expect(caja).toHaveAttribute('data-estado', 'animando');
-    await page.locator('.compromisos button').nth(2).hover();
-    await expect(page.locator('.compromisos button').nth(2)).toHaveAttribute('aria-pressed', 'true');
-    await page.evaluate(() => scrollTo(0, 0));
-    await expect(caja).toHaveAttribute('data-estado', 'pausa');
-  });
-
-  test('con movimiento reducido la estructura queda quieta y las reglas visibles', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/gestion-integral/');
-    await expect(page.locator('.estructura')).toHaveAttribute('data-estado', 'quieto');
-    await expect(page.locator('.regla').first()).toHaveCSS('opacity', '1');
+    const [a, b] = await Promise.all([page.locator('.etapa').first().boundingBox(), page.locator('.etapa').nth(1).boundingBox()]);
+    expect(b!.y).toBeGreaterThan(a!.y + 100);
+    await page.locator('.opticas button', { hasText: 'TIC' }).click();
+    await expect(page.locator('.celda:visible .pieza')).toHaveCount(5);
   });
 
   test.describe('sin JavaScript', () => {
     test.use({ javaScriptEnabled: false });
-    test('se leen los 4 compromisos y las reglas; el lienzo no se muestra', async ({ page }) => {
+    test('no hay filtro; cada pieza lleva a su detalle, que se lee bajo el plano', async ({ page }) => {
       await page.goto('/gestion-integral/');
-      await expect(page.locator('.estructura')).toBeHidden();
-      await expect(page.locator('.compromisos .txt').nth(3)).toBeVisible();
-      await expect(page.locator('.regla').first()).toHaveCSS('opacity', '1');
+      await expect(page.locator('.vista')).toBeHidden();
+      await expect(page.locator('.detalles .det')).toHaveCount(19);
+      await page.locator('.pieza[data-id="politica"]').click();
+      await expect(page.locator('#d-politica')).toBeInViewport();
+      await expect(page.locator('#d-politica .compromisos li')).toHaveCount(4);
     });
   });
 
-  test('ir y volver con el router deja un solo bucle de la estructura', async ({ page }) => {
-    await page.setViewportSize({ width: 1366, height: 900 });
-    await page.goto('/gestion-integral/');
-    await page.locator('#nav-principal a[href="/nosotros/"]').click();
-    await expect(page).toHaveURL(/\/nosotros\/$/);
-    await page.locator('#nav-principal a[href="/gestion-integral/"]').click();
-    await expect(page).toHaveURL(/\/gestion-integral\/$/);
-    expect(await page.evaluate(() => (window as any).__estructuraBucles)).toBe(1);
-  });
-
-  test('axe sin violaciones en HSE', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/gestion-integral/');
-    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-  });
+  for (const tema of ['light', 'dark'] as const) {
+    test(`axe sin violaciones (${tema}), también con el panel abierto`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: tema });
+      await page.goto('/gestion-integral/');
+      const tags = ['wcag2a', 'wcag2aa', 'wcag21aa'];
+      let r = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      await page.locator('.pieza[data-id="indicadores"]').click();
+      r = await new AxeBuilder({ page }).include('.pl-panel').withTags(tags).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
 });
 
 test.describe('acreedores y legales', () => {

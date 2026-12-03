@@ -26,7 +26,7 @@ test('Documents en inglés y enlace desde HSE', async ({ page }) => {
   await page.goto('/en/documents/');
   await expect(page.locator('h2', { hasText: 'Policies' })).toBeVisible();
   await page.goto('/gestion-integral/');
-  await expect(page.locator('a.cert-docs')).toHaveAttribute('href', '/documentos/#certificaciones');
+  await expect(page.locator('#d-sgi a.btn')).toHaveAttribute('href', '/documentos/#certificaciones');
 });
 
 test('el agente sin servicio ofrece los contactos de siempre', async ({ page }) => {

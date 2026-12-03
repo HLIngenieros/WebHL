@@ -1,6 +1,6 @@
 # Guía visual · Grupo HL
 
-Versión 3.1 · 2026-12-02 (hero del Home anclado abajo; la identidad es la de la v2.0)
+Versión 3.2 · 2026-12-03 (Cómo lo hacemos como plano navegable; la identidad es la de la v2.0)
 
 Cómo se ve y cómo se mueve el sitio del Grupo HL. Es la referencia obligatoria durante el desarrollo:
 si un componente nuevo no encaja en estas reglas, primero se ajusta la guía y luego el código.
@@ -244,8 +244,8 @@ pantalla; `prefers-reduced-motion` pone las duraciones en 0 y muestra el estado 
 | Inicio | Video de fondo en bucle con botón de pausa (póster en móvil y con movimiento reducido); el slogan se iza; las cifras se miden y cuentan; el tríptico de tipos de proyecto se dibuja (trazo) |
 | Quiénes somos | Línea del tiempo como tira de negativos: el año corre con dígitos rodantes y el hito se revela; recorrido automático con pausa. Mapa de presencia con pulso en el país activo |
 | Qué hacemos | Los tipos de proyecto se dibujan; en el mapa, los puntos caen como estacas de topografía; al filtrar, las tarjetas se reacomodan (FLIP); la ficha sube como panel y las cantidades se miden con su cota |
-| Cómo lo hacemos | Ruta crítica del modelo ready-to-build: el marcador avanza por planear · comprar · construir · entregar con su avance y cronograma; anillos ISO; la estructura 3D de la política; las Reglas de Oro se encienden en secuencia; las letras de PIENSA® responden al elegirlas; los indicadores cuentan |
-| Con quién lo hacemos | Clientes por industria en columnas; las noticias entran en cascada |
+| Cómo lo hacemos | Plano navegable: la ruta del proyecto se mide de A a E, las burbujas de etapa aparecen en secuencia y las piezas suben en cascada; elegir una óptica atenúa las demás filas y vuelve a medir su carril en naranja; cada pieza sube como panel (izaje) |
+| Con quién lo hacemos | Las noticias entran en cascada |
 | Contáctanos | Formularios por hojas animados; el radicado cae como tablero de aeropuerto |
 | Únete a nuestro equipo | Tablero de vacantes con conteo, filtros que reacomodan y órdenes que se despliegan; el eje del proceso de selección se traza |
 
@@ -279,8 +279,8 @@ pestaña oculta.
 | Inicio | Hero con video (slogan, subtítulo, 2 botones) · cifras · tipos de proyecto · para quién lo hacemos (clientes por industria) |
 | Quiénes somos | Propuesta de valor · línea del tiempo (con «Hoy») · misión y 6 valores · presencia regional |
 | Qué hacemos | Encabezado · tipos de proyecto (prevalencia) · industrias (Minería y Cemento primero) · procura + 4 disciplinas · explorador (mapa y filtros) · ficha |
-| Cómo lo hacemos | Modelo ready-to-build · certificados · indicadores · política · Reglas de Oro · PIENSA® · herramientas |
-| Con quién lo hacemos | Clientes por industria con testimonios · empresas del grupo · aliados y proveedores · nuestra gente · noticias |
+| Cómo lo hacemos | Un plano: etapas A-E (columnas) × ópticas Comercial · Procura · HSE y calidad · TIC (filas); cada pieza abre su panel (política, Reglas de Oro, PIENSA®, indicadores, herramientas, compras); certificaciones en el rótulo |
+| Con quién lo hacemos | Nuestra gente · noticias |
 | Contáctanos | Encabezado · 4 pestañas (cotizar · ser proveedor · buzón ético · únete) · confirmación con radicado · Agente HL |
 | Pie (todas) | Oficina principal, Navegación, Con HL, sellos ISO y redes |
 | Complementarias | Únete a nuestro equipo (vacantes y proceso de selección), términos, tratamiento de datos, acreedores y documentos públicos; Noticias como blog |
@@ -319,6 +319,11 @@ cambio de fuente); el Home no, porque le quitaban ancho de banda al póster (2-d
 
 ## Registro de cambios
 
+- **3.2 (2026-12-03):** Cómo lo hacemos es un plano navegable (maqueta `design/maquetas/como-lo-hacemos.html`): fondo
+  `--paper` con la retícula, ejes con burbuja por etapa, carriles por óptica, piezas `--bg` con borde de acento, decisión con
+  rombo y transversal punteada; filtro por óptica (chip naranja) y por etapa; panel con cabecera azul noche, Anterior/Siguiente
+  dentro de la óptica y, sin JS, los detalles como lista. Solo roles de color: claro y oscuro salen de los tokens. Con quién lo
+  hacemos queda en gente y noticias.
 - **3.1 (2026-12-02):** hero del Home anclado abajo (maqueta `design/maquetas/hero-proporciones.html`, opción B): cota a lo
   ancho, lema a la izquierda (7/12, Poppins 600, 76 → 52 px, última frase en naranja) y, tras una línea fina, subtítulo en
   Open Sans (30 → 18 px) y los dos botones (el segundo como enlace subrayado); pausa arriba a la derecha. En el móvil y en

@@ -416,6 +416,13 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
   - **Con quién lo hacemos recortado (3-dic):** solo encabezado, Gente que cumple y noticias; salen clientes por industria y sus
     testimonios (ya no bloquean), empresas del grupo y procura (las categorías 5.6 siguen en `red.*.md` para el formulario de
     proveedores). El Inicio pierde el enlace «Ver con quién lo hacemos» de su bloque de clientes.
+  - **Cómo lo hacemos, plano navegable (3-dic, maqueta `design/maquetas/como-lo-hacemos.html` aprobada):** la página es un plano
+    (etapas A-E × ópticas Comercial · Procura · HSE y calidad · TIC) con filtro por óptica y por etapa; cada pieza es un enlace
+    a su detalle (sin JS, lista bajo el plano; con JS, panel `<dialog>` con Anterior/Siguiente en la óptica y URL `#d-<id>`);
+    certificaciones en el rótulo. Datos en el bloque `plano` de `hse.*.md` (el texto nuevo con `propuesta: true`, en `/pendientes/`).
+    Solo roles de color: claro y oscuro salen solos. Fuera `Modelo`, `Indicadores`, `Politica`, `Reglas`, la estructura 3D y la
+    entradilla 4.2 larga. Clases con prefijo `pl-` donde chocaban con globales (`placa`, `cifra`, `cota`, `rotulo`, `burbuja`).
+    Guía visual 3.2.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

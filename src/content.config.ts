@@ -174,6 +174,8 @@ const sitio = defineCollection({
   }),
 });
 
+const LETRA = z.enum(['A', 'B', 'C', 'D', 'E']);
+const OPTICA = z.enum(['comercial', 'procura', 'hse', 'tic']);
 const paginas = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/paginas', generateId: porArchivo }),
   schema: ({ image }) => z.object({
@@ -195,7 +197,7 @@ const paginas = defineCollection({
       /** En qué páginas va (inicio, hse); sin valor, en las dos. */
       donde: z.array(z.enum(['inicio', 'hse'])).optional(),
     })).optional(),
-    // Gestión integral (acta, R5): política en 3D, Reglas de Oro, PIENSA® y herramientas.
+    // Cómo lo hacemos: política, Reglas de Oro, PIENSA® y herramientas (se abren desde el plano).
     politica: z.object({
       intro: z.string(),
       compromisos: z.array(z.object({ titulo: z.string(), corto: z.string(), texto: z.string() })).length(4),
@@ -210,14 +212,30 @@ const paginas = defineCollection({
     })).optional(),
     empresas: z.array(z.object({ nombre: z.string(), razon: z.string(), rol: z.string(), texto: z.string(), logo: image(), matriz: z.boolean().default(false) })).optional(),
     categorias: z.array(z.string()).optional(),
-    // Modelo ready-to-build (flujograma v8, ficha 4.2): las 4 etapas con su indicador.
-    etapas: z.array(z.object({ nombre: z.string(), texto: z.string(), indicador: z.string() })).optional(),
+    // Cómo lo hacemos como plano navegable (3-dic, maqueta como-lo-hacemos): columnas = etapas (A-E), filas = ópticas,
+    // piezas que abren su detalle. `contenido` toma el texto de otro campo (política, reglas, piensa, indicadores,
+    // herramienta) o de las categorías de compra de red.*.md; `propuesta` = texto nuevo por validar (va a /pendientes/).
+    plano: z.object({
+      etapas: z.array(z.object({ letra: LETRA, nombre: z.string(), texto: z.string(), propuesta: z.boolean().optional() })).length(5),
+      opticas: z.array(z.object({ id: OPTICA, nombre: z.string(), texto: z.string(), propuesta: z.boolean().optional() })).length(4),
+      piezas: z.array(z.object({
+        id: z.string(), optica: OPTICA, etapa: LETRA, hasta: LETRA.optional(), titulo: z.string(), texto: z.string().optional(),
+        tipo: z.enum(['actividad', 'decision', 'transversal']).default('actividad'),
+        contenido: z.enum(['politica', 'reglas', 'piensa', 'indicadores', 'compras', 'herramienta']).optional(),
+        herramienta: z.string().optional(), usa: z.array(z.string()).default([]),
+        boton: z.object({ texto: z.string(), ruta: z.enum(['contacto', 'proveedores', 'vacantes', 'documentos']) }).optional(),
+        propuesta: z.boolean().optional(),
+      })),
+      certificaciones: z.object({ titulo: z.string(), texto: z.string(), rotulo: z.string() }),
+    }).optional(),
     piensa: z.object({ texto: z.string(), pasos: z.array(z.object({ titulo: z.string(), texto: z.string() })) }).optional(),
     // Herramientas tecnológicas de gestión (acta, bloque 6): nombre, para qué y uso.
     // Diagrama (13-nov): módulos y una base `transversal` (Microsoft 365). `logo`: SVG en public/logos/ (por confirmar con TI).
     herramientas: z.array(z.object({
       nombre: z.string(), categoria: z.string(), uso: z.string(),
       transversal: z.boolean().optional(), apps: z.array(z.string()).optional(), logo: z.string().optional(),
+      /** Etapas del plano en que se usa (A-E). */
+      etapas: z.array(LETRA).optional(),
     })).optional(),
     // Acreedores y legales: documentos en PDF (public/documentos/).
     documentos: z.array(z.object({ numero: z.string(), titulo: z.string(), fecha: z.string(), pdf: z.string(), estado: z.enum(['vigente', 'anterior']) })).optional(),

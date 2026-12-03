@@ -55,8 +55,8 @@ estables** (V-1): las etiquetas viven solo en `src/i18n/ui.ts`. Cada página lle
 | `/nosotros` | `/en/about` | Quiénes somos: propuesta de valor, línea del tiempo con «Hoy», misión y 6 valores, presencia regional (sin Visión) |
 | `/proyectos` | `/en/projects` | Qué hacemos: tipos de proyecto, industrias, procura + 4 disciplinas, explorador (filtros tipo · industria · capacidad · país en la URL) |
 | `/proyectos/[slug]` | `/en/projects/[slug]` | Ficha: datos generales con tipo y capacidades, horas hombre, reto · resultado, fotos, cantidades (~22 fichas) |
-| `/gestion-integral` | `/en/integrated-management` | Cómo lo hacemos: modelo ready-to-build (ruta crítica), certificados, indicadores, política, Reglas de Oro, PIENSA®, herramientas |
-| `/red` | `/en/network` | Con quién lo hacemos: clientes por industria con testimonios, empresas del grupo, aliados y proveedores, nuestra gente, noticias |
+| `/gestion-integral` | `/en/integrated-management` | Cómo lo hacemos: plano navegable del proceso (etapas × ópticas) con paneles de detalle y certificaciones en el rótulo |
+| `/red` | `/en/network` | Con quién lo hacemos: nuestra gente y noticias |
 | `/contacto` | `/en/contact` | Contáctanos: encabezado único y 4 pestañas (cotizar · ser proveedor · buzón ético · únete), cada una con el texto de su buzón |
 | `/proveedores`, `/buzon-etico`, `/trabaje-con-nosotros` | `/en/suppliers`, `/en/ethics-line`, `/en/careers` | Contáctanos con esa pestaña abierta |
 | `/vacantes` | `/en/jobs` | Únete a nuestro equipo: tablero (filtro por área, vacantes desplegables), proceso de selección en 4 pasos |
@@ -123,11 +123,12 @@ Cada plantilla lleva solo el contenido de su lámina de flujo (guía §10); movi
   con el estado en la URL) y el mapa vivo sobre el SVG propio. Sin JavaScript la lista funciona igual.
 - **Ficha:** datos generales (cliente, rol de HL, ubicación, años, duración, industria, tipo y
   capacidades enlazados al explorador), horas hombre, reto · resultado, fotos con pie, cantidades de obra.
-- **Cómo lo hacemos:** modelo ready-to-build con la ruta crítica (planear · comprar · construir · entregar),
-  certificados (anillos ISO 9001, 14001, 45001), indicadores de seguridad, política SGI, Reglas de Oro,
-  PIENSA® y herramientas tecnológicas.
-- **Con quién lo hacemos:** clientes por industria con un testimonio por industria (bloquea el lanzamiento
-  hasta tener autorización), empresas del grupo, categorías de compra, nuestra gente y las 3 últimas noticias.
+- **Cómo lo hacemos (3-dic):** la página es un plano del ciclo de un proyecto: etapas A-E (Oportunidad · Planear ·
+  Comprar · Construir · Entregar listo para operar) en columnas y ópticas (Comercial · Procura · HSE y calidad · TIC) en
+  filas. Cada pieza abre su detalle: política SGI, Reglas de Oro, PIENSA®, indicadores de seguridad, categorías de compra,
+  herramientas tecnológicas; certificados ISO en el rótulo. Contenido en el bloque `plano` de `hse.*.md`; el texto nuevo
+  lleva `propuesta: true` y está en `/pendientes/`.
+- **Con quién lo hacemos (3-dic):** nuestra gente y las 3 últimas noticias.
 - **Noticias:** blog filtrable por adjudicaciones, iniciativas y eventos.
 - **Contáctanos:** encabezado único (6.1), 4 pestañas y, sobre cada formulario, el texto de su buzón
   (garantías en el ético); confirmación con radicado (6.7).

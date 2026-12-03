@@ -41,21 +41,50 @@ piensa:
     - { titulo: Herramienta, texto: Se selecciona la herramienta más adecuada. }
 # Herramientas tecnológicas de gestión (acta, bloque 6): lista del anexo del área comercial; nombres en texto.
 herramientas:
-  - { nombre: Procore, categoria: Gestión de obra, uso: "Planos, RFI, reportes diarios y avance de cada frente, compartidos con el cliente." }
-  - { nombre: Libra, categoria: ERP, uso: "Compras, inventarios, costos y finanzas integrados para controlar el presupuesto de cada proyecto." }
-  - { nombre: Zoho CRM, categoria: Gestión comercial, uso: "Seguimiento de oportunidades, cotizaciones y relación con cada cliente." }
-  - { nombre: Opus, categoria: Presupuestos, uso: "Presupuestos, análisis de precios unitarios y control de costos de obra." }
-  - { nombre: Microsoft 365, categoria: Colaboración, transversal: true, apps: [Outlook, Teams, SharePoint, OneDrive], uso: "Correo, documentos y reuniones que conectan la oficina con cada obra." }
-etapas:
-  - { nombre: Planear, texto: "Revisamos la ingeniería desde la ejecución, definimos la estrategia constructiva y decidimos cada proyecto en comité Go/No-Go.", indicador: Comité Go/No-Go }
-  - { nombre: Comprar, texto: "Gestionamos la procura de equipos y materiales críticos, sincronizada con el cronograma de obra.", indicador: Sincronizada con la obra }
-  - { nombre: Construir, texto: "Ejecutamos obra civil y montajes con frentes integrados, control de avance en tiempo real y seguridad innegociable.", indicador: Avance en tiempo real }
-  - { nombre: Entregar listo para operar, texto: "Probamos, comisionamos y acompañamos el arranque: un arranque limpio, con la planta operando desde el primer día.", indicador: Arranque limpio }
+  - { nombre: Procore, categoria: Gestión de obra, uso: "Planos, RFI, reportes diarios y avance de cada frente, compartidos con el cliente.", etapas: [D, E] }
+  - { nombre: Libra, categoria: ERP, uso: "Compras, inventarios, costos y finanzas integrados para controlar el presupuesto de cada proyecto.", etapas: [C, D] }
+  - { nombre: Zoho CRM, categoria: Gestión comercial, uso: "Seguimiento de oportunidades, cotizaciones y relación con cada cliente.", etapas: [A] }
+  - { nombre: Opus, categoria: Presupuestos, uso: "Presupuestos, análisis de precios unitarios y control de costos de obra.", etapas: [A, B, D] }
+  - { nombre: Microsoft 365, categoria: Colaboración, transversal: true, apps: [Outlook, Teams, SharePoint, OneDrive], uso: "Correo, documentos y reuniones que conectan la oficina con cada obra.", etapas: [A, B, C, D, E] }
+# Plano navegable (3-dic, maqueta como-lo-hacemos aprobada): columnas = etapas, filas = ópticas, piezas con su detalle.
+# `propuesta: true` = texto nuevo, por validar con Comercial, Procura, HSE y TI (en /pendientes/). Las piezas con `contenido`
+# toman su texto de los campos de arriba (política, reglas, piensa, indicadores, herramientas) o de red.*.md (categorías).
+plano:
+  etapas:
+    - { letra: A, nombre: Oportunidad, texto: "Entendemos el proyecto del cliente y decidimos si podemos cumplirlo.", propuesta: true }
+    - { letra: B, nombre: Planear, texto: "Revisamos la ingeniería desde la ejecución y definimos la estrategia constructiva." }
+    - { letra: C, nombre: Comprar, texto: "Procura de equipos y materiales críticos, sincronizada con la obra." }
+    - { letra: D, nombre: Construir, texto: "Frentes integrados, avance en tiempo real y seguridad innegociable." }
+    - { letra: E, nombre: Entregar listo para operar, texto: "Pruebas, comisionamiento y un arranque limpio." }
+  opticas:
+    - { id: comercial, nombre: Comercial, texto: "El cliente, de la oferta al cierre", propuesta: true }
+    - { id: procura, nombre: Procura, texto: "Lo que se compra y cuándo llega", propuesta: true }
+    - { id: hse, nombre: HSE y calidad, texto: "Seguridad, ambiente y calidad", propuesta: true }
+    - { id: tic, nombre: TIC, texto: "Las herramientas que lo conectan", propuesta: true }
+  piezas:
+    - { id: oferta, optica: comercial, etapa: A, titulo: Precalificación y oferta, propuesta: true, usa: [Zoho CRM, Opus], boton: { texto: Cotice su proyecto, ruta: contacto }, texto: "Atendemos la precalificación del cliente, visitamos el sitio y preparamos la oferta técnica y económica con el equipo que va a ejecutar la obra." }
+    - { id: go-no-go, optica: comercial, etapa: B, tipo: decision, titulo: Comité Go/No-Go, propuesta: true, texto: "Antes de comprometernos, Gerencia, Operaciones, Procura y HSE revisan riesgos, plazo y capacidad. Decidimos cada proyecto en comité: si no podemos cumplirlo, no lo ofertamos." }
+    - { id: responsable, optica: comercial, etapa: D, titulo: Un solo responsable ante el cliente, propuesta: true, usa: [Procore, Microsoft 365], texto: "Un gerente de proyecto responde por procura y construcción. El cliente ve el avance, los planos y los reportes en la misma plataforma que usa la obra." }
+    - { id: cierre, optica: comercial, etapa: E, titulo: Cierre y lecciones aprendidas, propuesta: true, texto: "Entregamos el dossier, cerramos el contrato y llevamos las lecciones aprendidas a la siguiente oferta. Muchos clientes vuelven a elegirnos." }
+    - { id: presupuesto, optica: procura, etapa: A, titulo: Presupuesto, propuesta: true, usa: [Opus], texto: "Calculamos el costo con análisis de precios unitarios y cotizaciones reales de proveedores, para ofertar lo que de verdad se puede cumplir." }
+    - { id: plan-compras, optica: procura, etapa: B, titulo: Plan de compras, texto: "Gestionamos la procura de equipos y materiales críticos, sincronizada con el cronograma de obra: lo de mayor plazo de entrega se compra primero." }
+    - { id: compras, optica: procura, etapa: C, titulo: Compra y seguimiento, contenido: compras, usa: [Libra], boton: { texto: Inscriba su empresa, ruta: proveedores }, texto: "Nuestros proveedores y subcontratistas son parte de cada arranque limpio. Compramos en cinco categorías y seguimos cada orden hasta que llega a obra." }
+    - { id: logistica, optica: procura, etapa: D, titulo: Logística a obra, propuesta: true, usa: [Libra], texto: "Transporte, recepción y almacenamiento en obra, para que cada frente tenga lo que necesita el día que lo necesita." }
+    - { id: politica, optica: hse, etapa: B, titulo: Política del SGI, contenido: politica }
+    - { id: socios, optica: hse, etapa: C, titulo: Proveedores alineados, propuesta: true, texto: "Elegimos socios comerciales alineados con nuestra política: el mismo estándar de calidad, seguridad y ambiente que exigimos en la obra, con relaciones de largo plazo y reglas claras." }
+    - { id: reglas, optica: hse, etapa: D, titulo: Reglas de Oro, contenido: reglas, texto: "Diez reglas de obligatorio cumplimiento en cada frente de trabajo." }
+    - { id: piensa, optica: hse, etapa: D, titulo: PIENSA®, contenido: piensa }
+    - { id: indicadores, optica: hse, etapa: E, titulo: Indicadores de seguridad, contenido: indicadores, texto: "La seguridad se mide. Estos son los resultados de nuestro programa de cultura de seguridad." }
+    - { id: zoho, optica: tic, etapa: A, titulo: Zoho CRM, contenido: herramienta, herramienta: Zoho CRM }
+    - { id: opus, optica: tic, etapa: B, titulo: Opus, contenido: herramienta, herramienta: Opus }
+    - { id: libra, optica: tic, etapa: C, titulo: Libra ERP, contenido: herramienta, herramienta: Libra }
+    - { id: procore, optica: tic, etapa: D, hasta: E, titulo: Procore, contenido: herramienta, herramienta: Procore }
+    - { id: m365, optica: tic, etapa: A, hasta: E, tipo: transversal, titulo: "Microsoft 365 · Outlook, Teams, SharePoint y OneDrive", contenido: herramienta, herramienta: Microsoft 365 }
+  certificaciones: { titulo: Certificaciones ISO, texto: "Un solo sistema de gestión integral, certificado por SGS en calidad, ambiente y seguridad y salud en el trabajo.", rotulo: Certificado por SGS }
 bloques:
-  modelo: { titulo: "Procura y construcción integradas,", linea: listas para operar, lead: "En la minería y el cemento un proyecto de misión crítica no admite improvisación. Por eso analizamos la ingeniería desde la ejecución, integramos procura y construcción bajo un solo responsable, aplicamos lecciones aprendidas desde 1968 en proyectos de gran escala en la región y controlamos plazo, costo y seguridad en tiempo real. El resultado: arranques limpios y sin sorpresas." }
-  cronograma: { titulo: Procura y obra en paralelo · un solo responsable }
+  modelo: { titulo: "Procura y construcción integradas,", linea: listas para operar, lead: "Así avanza un proyecto en HL, de la oferta al arranque. Elija una óptica para seguir su recorrido o toque cualquier pieza para ver cómo lo hacemos." }
 confirmar:
-  - "Modelo ready-to-build (4.1-4.2): validar con Gerencia y Operaciones las 4 etapas; el cronograma es ilustrativo."
+  - "Plano del proceso (3-dic, propuesta): validar con Comercial, Procura, HSE y TI la etapa A «Oportunidad», las 4 ópticas y las piezas marcadas `propuesta` (precalificación, Go/No-Go como decisión entre A y B, un solo responsable, cierre, presupuesto, logística a obra, proveedores alineados). La entradilla 4.2 larga se reemplazó por una corta."
   - "Horas sin incidentes (4.4): el flujograma pide [N] M; hoy se muestra +1 M (premio de Chevron). Confirmar con HSEQ."
   - "PIENSA® (4.8): significado de las 6 letras y los 4 pasos, por confirmar con HSE."
   - "Política (4.5): PDF firmado para descargar."
