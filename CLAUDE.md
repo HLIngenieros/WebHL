@@ -411,6 +411,8 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     se nombra Occidental; el logo impar ocupa la fila), noticias de muestra con los títulos de la 5.9 y resumen de Datos (C.5; el plazo
     de consultas, 10 días en la ficha y 15 en la política, lo define Jurídica). Diferencias a propósito: industrias en versión corta
     (maqueta), 3.1 con el tipo primero y hero sin «58 años».
+  - **Hero, color (3-dic):** el lema sigue con la última frase en naranja (maqueta `hero-naranja`, 1A 2A) y el botón principal pasa
+    a contorno blanco que se llena de naranja al pasar (maqueta `hero-boton`, opción 3).
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

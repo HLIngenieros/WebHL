@@ -202,7 +202,8 @@ Nunca sobre el video del Home.
   hover se marcan con una línea naranja de 2 px que se mide de izquierda a derecha. Sin botón de cotizar.
   Menú completo desde 1200 px; por debajo, logo + botón "Menú" (`popover` con barrido).
 - **Botones:** primario `--accent` con texto `--accent-ink`; sobre azul noche, relleno naranja con
-  `--hl-tinta` o borde blanco. Poppins 600, radio 4 px, flecha que avanza 5 px al pasar el cursor.
+  `--hl-tinta` o borde blanco. En el hero del Inicio, borde blanco que se llena de naranja al pasar (3-dic, maqueta
+  `hero-boton`): el naranja del hero queda en la última frase del lema. Poppins 600, radio 4 px, flecha que avanza 5 px al pasar el cursor.
 - **Chips y filtros:** radio 22 px, fondo `--paper`; activo en `--accent` con `--accent-ink`.
 - **Tarjeta de proyecto:** foto 3:2 a color con código en una placa azul noche, título, cliente y la
   cifra destacada; sube 4 px y gana `--sombra-card` al pasar el cursor; la foto se acerca un 5 %.
