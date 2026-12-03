@@ -1,0 +1,436 @@
+<!-- Maqueta (3-dic-2026): «Cómo lo hacemos» como un plano navegable del ciclo de un proyecto.
+     Columnas = etapas (ejes con burbuja A-E); filas = ópticas (Comercial · Procura · HSE y calidad · TIC).
+     Cada pieza abre un panel con su detalle; las certificaciones van en el rótulo del plano.
+     Textos: los de hse.es.md (modelo, política, Reglas de Oro, PIENSA®, indicadores, herramientas) y red.es.md
+     (categorías de compra). Lo marcado «propuesta» en las notas es texto nuevo por validar.
+     Abrir con doble clic. ?solo muestra solo la página (lo usa el marco del celular). -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo lo hacemos · plano navegable · maqueta</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+@font-face{font-family:"Poppins";font-weight:500;src:url("../../public/fonts/poppins-500.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;src:url("../../public/fonts/poppins-600.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-weight:700;src:url("../../public/fonts/poppins-700.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400 600;src:url("../../public/fonts/open-sans-var.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url("../../public/fonts/plex-mono-500.woff2") format("woff2")}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-body)/var(--lh-text) var(--f)}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+::selection{background:var(--hl-naranja);color:var(--hl-tinta)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--hl-naranja);outline-offset:3px}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:var(--stroke-icono);stroke-linecap:round;stroke-linejoin:round}
+.dato{font:var(--fw-data) var(--fs-data)/1 var(--f-mono);letter-spacing:var(--ls-data);text-transform:uppercase}
+
+/* ---------- Cabecera del sitio (solo contexto) ---------- */
+.barra{position:sticky;top:0;z-index:20;height:var(--bar-h);background:var(--azul-900);color:var(--hl-blanco);border-bottom:1px solid color-mix(in srgb,var(--hl-trazo) 18%,transparent)}
+.barra .in{max-width:var(--wrap);margin:0 auto;height:100%;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;font:600 15px var(--f-titulo)}
+.barra b{font:700 20px var(--f-titulo);letter-spacing:-.01em}
+.barra nav{display:flex;gap:26px;color:var(--azul-100)}
+.barra nav span.on{color:var(--hl-blanco);box-shadow:inset 0 -2px 0 var(--hl-naranja);padding-bottom:4px}
+@media (max-width:1199px){.barra nav{display:none}.barra .in::after{content:"Menú";font:600 15px var(--f-titulo)}}
+
+/* ---------- La página: un plano en azul noche ---------- */
+.lamina{position:relative;color:var(--hl-blanco);background-color:var(--azul-900);
+  background-image:linear-gradient(color-mix(in srgb,var(--hl-trazo) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--hl-trazo) 7%,transparent) 1px,transparent 1px);
+  background-size:var(--grid-cell) var(--grid-cell);padding-bottom:var(--s7)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.cab{display:grid;gap:var(--s3) var(--s6);padding-top:var(--s6);align-items:start}
+.pod{display:inline-flex;align-items:center;gap:10px;color:var(--hl-trazo)}
+.pod b{padding:5px 8px;border:1px solid var(--hl-trazo);border-radius:3px}
+.cab h1{font:var(--fw-title) var(--fs-h1)/var(--lh-display) var(--f-titulo);letter-spacing:-.02em;text-wrap:balance}
+.cab h1 span{display:block;font-weight:var(--fw-fina);color:var(--hl-trazo)}
+.cab p{color:var(--noche-tenue);max-width:56ch}
+@media (min-width:960px){.cab{grid-template-columns:7fr 5fr}.cab .pod{grid-column:1/-1}}
+
+/* Filtro por óptica */
+.vista{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid color-mix(in srgb,var(--hl-trazo) 22%,transparent)}
+.vista>span{color:var(--noche-tenue);font:600 var(--fs-sm) var(--f)}
+.opticas{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.opticas button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-chip);border:1px solid color-mix(in srgb,var(--hl-trazo) 35%,transparent);background:transparent;color:var(--azul-100);font:600 15px var(--f-titulo);transition:background-color var(--t-rapido) ease,border-color var(--t-rapido) ease,color var(--t-rapido) ease}
+.opticas button .ico{width:20px;height:20px}
+.opticas button:hover{border-color:var(--hl-trazo);color:var(--hl-blanco)}
+.opticas button[aria-pressed=true]{background:var(--hl-naranja);border-color:var(--hl-naranja);color:var(--hl-tinta)}
+.vista .ayuda{margin-left:auto;color:var(--noche-tenue);font-size:var(--fs-sm)}
+
+/* ---------- El plano ---------- */
+.plano{--gap:16px;position:relative;display:grid;grid-template-columns:184px repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(5,auto) auto;column-gap:var(--gap);margin-top:var(--s5)}
+.eje{grid-row:1/7;grid-column:var(--col);justify-self:center;width:0;border-left:1px dashed color-mix(in srgb,var(--hl-trazo) 26%,transparent);pointer-events:none}
+
+/* Ruta del proyecto: burbujas de eje unidas por la línea crítica */
+.ruta{grid-row:1;grid-column:2/-1;position:relative;height:0;align-self:start}
+.ruta::before{content:"";position:absolute;top:22px;height:2px;background:var(--hl-naranja);left:calc((100% - 4 * var(--gap)) / 10);right:calc((100% - 4 * var(--gap)) / 10);transform-origin:left;animation:medir var(--t-trazo) var(--ease-plano) both}
+@keyframes medir{from{transform:scaleX(0)}}
+.etapa{grid-row:1;position:relative;z-index:1;display:grid;align-content:start;justify-items:center;text-align:center;gap:6px;padding:0 4px var(--s4);background:none;border:0;color:inherit}
+.etapa .burbuja{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--azul-900);border:1.5px solid var(--hl-trazo);color:var(--hl-blanco);font:var(--fw-data) 15px var(--f-mono);transition:background-color var(--t-rapido) ease,border-color var(--t-rapido) ease;animation:aparece .5s var(--ease-izaje) both;animation-delay:calc(var(--i) * 260ms)}
+@keyframes aparece{from{opacity:0;transform:scale(.6)}}
+.etapa strong{margin-top:4px;font:600 17px/1.25 var(--f-titulo)}
+.etapa small{color:var(--noche-tenue);font-size:14px;line-height:1.45;max-width:26ch}
+.etapa:hover .burbuja{border-color:var(--hl-naranja)}
+.etapa[aria-pressed=true] .burbuja{background:var(--hl-naranja);border-color:var(--hl-naranja);color:var(--hl-tinta)}
+
+/* Carriles de cada óptica */
+.optica{grid-column:1;display:flex;align-items:flex-start;gap:10px;padding:22px 0 0;border-top:1px solid color-mix(in srgb,var(--hl-trazo) 22%,transparent);color:var(--azul-100);font:600 16px/1.3 var(--f-titulo)}
+.optica .ico{color:var(--hl-trazo)}
+.optica small{display:block;margin-top:4px;color:var(--noche-tenue);font:400 13px/1.45 var(--f)}
+.carril{grid-column:2/-1;position:relative;border-top:1px solid color-mix(in srgb,var(--hl-trazo) 22%,transparent);pointer-events:none}
+.carril::before{content:"";position:absolute;top:50%;height:1.5px;background:color-mix(in srgb,var(--hl-trazo) 45%,transparent);
+  left:calc(((100% - 4 * var(--gap)) / 5 + var(--gap)) * var(--a) + (100% - 4 * var(--gap)) / 10);
+  right:calc(((100% - 4 * var(--gap)) / 5 + var(--gap)) * (4 - var(--b)) + (100% - 4 * var(--gap)) / 10);transform-origin:left}
+.carril.on::before{background:var(--hl-naranja);height:2px;animation:medir 1.1s var(--ease-plano) both}
+.celda{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 0}
+.celda .rot{display:none}
+
+/* Pieza */
+.pieza{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:start;width:100%;padding:12px 14px;text-align:left;border-radius:var(--r-card);border:1px solid color-mix(in srgb,var(--hl-trazo) 38%,transparent);background:var(--azul-950);
+  transition:border-color var(--t-rapido) ease,transform var(--t-rapido) var(--ease-izaje),opacity .3s ease;animation:sube .6s var(--ease-izaje) both;animation-delay:calc(500ms + var(--i) * 45ms)}
+@keyframes sube{from{opacity:0;transform:translateY(10px)}}
+.pieza .dato{grid-column:1;color:var(--hl-trazo);font-size:12px}
+.pieza strong{grid-column:1;font:600 15.5px/1.3 var(--f-titulo);color:var(--hl-blanco)}
+.pieza .mas{grid-column:2;grid-row:1/3;align-self:center;width:20px;height:20px;color:var(--hl-trazo);transition:transform var(--t-rapido) var(--ease-izaje),color var(--t-rapido) ease}
+.pieza:hover{border-color:var(--hl-naranja);transform:translateY(-2px)}
+.pieza:hover .mas{color:var(--hl-naranja);transform:rotate(90deg)}
+.pieza.decision .dato::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border:1.5px solid currentColor;transform:rotate(45deg) translateY(-1px)}
+.pieza.transversal{grid-template-columns:auto 1fr auto;align-items:center;border-style:dashed;background:color-mix(in srgb,var(--azul-950) 70%,transparent)}
+.pieza.transversal .dato{grid-column:1;grid-row:1}
+.pieza.transversal strong{grid-column:2;grid-row:1}
+.pieza.transversal .mas{grid-column:3;grid-row:1}
+.apagada .pieza{border-color:color-mix(in srgb,var(--hl-trazo) 14%,transparent)}
+.apagada .pieza>*{opacity:.28;transition:opacity .3s ease}
+.apagada .pieza:hover>*{opacity:.7}
+.carril.apagada::before{opacity:.25}
+
+/* Pie del plano: convenciones y rótulo (SGI) */
+.convencion{grid-column:1/4;grid-row:7;align-self:end;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);color:var(--noche-tenue);font-size:13px;padding-top:var(--s5)}
+.convencion span{display:inline-flex;align-items:center;gap:8px}
+.convencion i{display:inline-block}
+.c-act{width:22px;height:14px;border:1px solid var(--hl-trazo);border-radius:3px}
+.c-dec{width:10px;height:10px;border:1.5px solid var(--hl-trazo);transform:rotate(45deg);margin:0 4px}
+.c-tra{width:22px;height:14px;border:1px dashed var(--hl-trazo);border-radius:3px}
+.c-rut{width:22px;height:2px;background:var(--hl-naranja)}
+.rotulo{grid-column:4/-1;grid-row:7;margin-top:var(--s5);display:grid;grid-template-columns:1.3fr repeat(3,1fr);border:1px solid color-mix(in srgb,var(--hl-trazo) 55%,transparent);border-radius:var(--r-card);background:var(--azul-950);text-align:left;padding:0;overflow:hidden;transition:border-color var(--t-rapido) ease}
+.rotulo>span{display:grid;align-content:start;gap:6px;padding:12px 14px;border-left:1px solid color-mix(in srgb,var(--hl-trazo) 30%,transparent)}
+.rotulo>span:first-child{border-left:0}
+.rotulo .dato{color:var(--hl-trazo);font-size:12px;line-height:1.35}
+.rotulo strong{font:600 15px/1.3 var(--f-titulo);color:var(--hl-blanco)}
+.rotulo:hover{border-color:var(--hl-naranja)}
+.rotulo .abrir{display:flex;align-items:center;gap:6px;color:var(--noche-tenue);font-size:13px}
+.rotulo .abrir .ico{width:16px;height:16px}
+
+/* ---------- Celular y tableta: las etapas bajan en una sola columna ---------- */
+@media (max-width:959px){
+  .vista .ayuda{display:none}
+  .opticas{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scrollbar-width:none}
+  .opticas button{flex:none}
+  .vista{position:sticky;top:var(--bar-h);z-index:5;margin-inline:calc(-1 * var(--gutter));padding:var(--s2) var(--gutter);background:var(--azul-900)}
+  .plano{display:flex;flex-direction:column;margin-top:var(--s4)}
+  .plano>*{order:var(--o)}
+  .eje,.ruta,.optica,.carril,.convencion{display:none}
+  .etapa{display:grid;grid-template-columns:44px 1fr;justify-items:start;text-align:left;column-gap:16px;padding:var(--s4) 0 var(--s2)}
+  .etapa .burbuja{grid-row:1/3;position:relative;z-index:1}
+  .etapa strong{margin:0;font-size:19px}
+  .etapa small{grid-column:2;max-width:none}
+  .etapa,.celda{position:relative;padding-left:0}
+  .celda{margin-left:60px;padding:6px 0}
+  .celda::before,.etapa::before{content:"";position:absolute;left:-39px;top:0;bottom:0;border-left:2px solid var(--hl-naranja)}
+  .etapa::before{left:21px;top:var(--s4);margin-top:22px}
+  .etapa[data-c="1"]::before{top:calc(var(--s4) + 22px);margin:0}
+  .celda .rot{display:flex;align-items:center;gap:8px;color:var(--noche-tenue);font:600 13px var(--f)}
+  .celda .rot .ico{width:18px;height:18px;color:var(--hl-trazo)}
+  .apagada{display:none}
+  .rotulo{margin-top:var(--s5);grid-template-columns:1fr 1fr}
+  .rotulo>span:first-child{grid-column:1/-1;border-bottom:1px solid color-mix(in srgb,var(--hl-trazo) 30%,transparent)}
+  .rotulo>span:nth-child(2){border-left:0}
+  .rotulo>span:nth-child(4){grid-column:1/-1;border-left:0;border-top:1px solid color-mix(in srgb,var(--hl-trazo) 30%,transparent)}
+}
+
+/* ---------- Panel de detalle ---------- */
+dialog.panel{width:min(780px,calc(100% - 32px));max-height:min(86vh,900px);padding:0;border:0;border-radius:var(--r-card);background:var(--bg);color:var(--ink);box-shadow:var(--sombra-panel);overflow:hidden}
+dialog.panel[open]{display:flex;flex-direction:column;animation:izaje var(--t-izaje) var(--ease-izaje) both}
+@keyframes izaje{from{transform:translateY(32px);clip-path:inset(100% 0 0 0 round var(--r-card))}to{clip-path:inset(0 0 0 0 round var(--r-card))}}
+dialog.panel::backdrop{background:color-mix(in srgb,var(--azul-950) 72%,transparent);animation:velo .3s ease both}
+@keyframes velo{from{opacity:0}}
+.p-cab{display:flex;align-items:center;gap:12px;padding:14px 16px 14px 24px;background:var(--azul-900);color:var(--hl-blanco);box-shadow:inset 0 -3px 0 var(--hl-naranja)}
+.p-cab .placa{padding:5px 8px;border-radius:3px;background:var(--hl-naranja);color:var(--hl-tinta)}
+.p-cab .donde{color:var(--azul-100);font:600 var(--fs-sm) var(--f)}
+.p-cab .cerrar{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--radius);background:transparent;color:var(--hl-blanco)}
+.p-cab .cerrar:hover{background:color-mix(in srgb,var(--hl-trazo) 18%,transparent)}
+.p-cuerpo{overflow:auto;padding:var(--s5) var(--s5) var(--s4);overscroll-behavior:contain}
+.p-cuerpo h2{font:var(--fw-title) var(--fs-h2)/var(--lh-title) var(--f-titulo);letter-spacing:-.02em;text-wrap:balance}
+.p-cuerpo h2::before{content:"";display:block;width:48px;height:4px;margin-bottom:16px;background:var(--hl-naranja)}
+.p-cuerpo>p{margin-top:var(--s3);max-width:64ch;color:var(--ink)}
+.p-cuerpo>p+p{margin-top:var(--s2)}
+.p-cuerpo h3{margin-top:var(--s5);font:600 var(--fs-h3)/1.3 var(--f-titulo)}
+.herr{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s4)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:var(--r-chip);background:var(--paper);color:var(--ink);font:600 14px var(--f-titulo);border:0}
+button.chip:hover{background:var(--accent-soft);color:var(--accent)}
+.chip .ico{width:18px;height:18px;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:var(--s4);padding:0 var(--s4);border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);font:var(--fw-boton) var(--fs-boton) var(--f-titulo);text-decoration:none}
+.btn .ico{width:20px;height:20px;transition:transform var(--t-rapido) var(--ease-izaje)}
+.btn:hover .ico{transform:translateX(5px)}
+
+/* Contenidos del panel */
+.reglas{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:0 var(--s5);counter-reset:r}
+.reglas li{counter-increment:r;display:grid;align-content:start;grid-template-columns:36px 1fr;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.reglas li::before{content:counter(r,decimal-leading-zero);grid-row:1/3;color:var(--accent);font:var(--fw-data) 14px/1.6 var(--f-mono)}
+.reglas b{font:600 16px/1.35 var(--f-titulo)}
+.reglas span{color:var(--muted);font-size:var(--fs-sm)}
+.pasos{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s3);position:relative}
+.pasos li{display:grid;grid-template-columns:32px 1fr;gap:2px 14px;position:relative}
+.pasos li::before{content:attr(data-n);grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font:var(--fw-data) 13px var(--f-mono);background:var(--bg);position:relative;z-index:1}
+.pasos li:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:calc(-1 * var(--s3));border-left:1.5px solid var(--accent)}
+.pasos b{font:600 16px/1.35 var(--f-titulo);padding-top:5px}
+.pasos span{color:var(--muted);font-size:var(--fs-sm)}
+.cifras{display:grid;gap:var(--s4) var(--s5);margin-top:var(--s4)}
+.cifra{display:grid;gap:8px}
+.cifra .cota{position:relative;height:9px;border-inline:1.5px solid var(--accent)}
+.cifra .cota::after{content:"";position:absolute;left:0;right:0;top:3.5px;height:1.5px;background:var(--accent);transform-origin:left;animation:medir var(--t-cota,.8s) var(--ease-plano) both}
+.cifra .n{font:var(--fw-title) var(--fs-stat)/1 var(--f-titulo);color:var(--accent);font-variant-numeric:tabular-nums}
+.cifra .n em{font-style:normal;color:var(--signal)}
+.cifra .n small{font:600 .5em var(--f-titulo)}
+.cifra p{color:var(--muted);font-size:var(--fs-sm)}
+.cifra .dato{color:var(--accent);font-size:11px}
+.compromisos{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s2)}
+.compromisos li{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-card)}
+.compromisos b{display:block;font:600 16px/1.35 var(--f-titulo);color:var(--accent)}
+.compromisos span{font-size:var(--fs-sm);color:var(--muted)}
+.base{margin-top:var(--s3);padding:14px 16px;border-radius:var(--r-card);background:var(--paper);font-size:var(--fs-sm)}
+.sellos{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s3)}
+.sellos li{display:grid;grid-template-columns:72px 1fr;gap:4px 16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:var(--r-card)}
+.sellos img{grid-row:1/4;width:72px;height:72px;object-fit:contain}
+.sellos b{font:600 17px/1.3 var(--f-titulo)}
+.sellos span{color:var(--muted);font-size:var(--fs-sm)}
+.sellos .dato{color:var(--accent);font-size:12px}
+.cats{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s2)}
+.cats li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-card);font:600 16px var(--f-titulo)}
+.cats .ico{color:var(--accent)}
+.etapas-uso{display:flex;gap:6px;margin-top:var(--s3)}
+.etapas-uso span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);font:var(--fw-data) 12px var(--f-mono)}
+.etapas-uso span.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.p-pie{display:flex;justify-content:space-between;gap:var(--s2);padding:12px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.p-pie button{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:48%;padding:0 12px;border:0;border-radius:var(--radius);background:transparent;color:var(--accent);font:600 15px/1.25 var(--f-titulo);text-align:left}
+.p-pie button:hover{background:var(--accent-soft)}
+.p-pie button[hidden]{display:inline-flex;visibility:hidden}
+.p-pie button .ico{width:20px;height:20px}
+.p-pie .sig{margin-left:auto;text-align:right}
+.p-pie small{display:block;color:var(--muted);font:400 12px var(--f)}
+@media (min-width:640px){.reglas{grid-template-columns:1fr 1fr}.cifras{grid-template-columns:1fr 1fr}.compromisos{grid-template-columns:1fr 1fr}.cats{grid-template-columns:1fr 1fr}}
+@media (max-width:639px){
+  dialog.panel{width:100%;max-width:none;max-height:92vh;margin:auto 0 0;border-radius:var(--r-card) var(--r-card) 0 0}
+  .p-cuerpo{padding:var(--s4) var(--gutter)}
+}
+
+/* ---------- Notas de la maqueta (fuera de la página) ---------- */
+.notas{background:#E4E8EF;color:var(--hl-tinta);padding:var(--s6) 0 var(--s7)}
+.notas h2{font:700 28px/1.2 var(--f-titulo);letter-spacing:-.02em}
+.notas h2::before{content:"";display:block;width:48px;height:4px;background:var(--hl-naranja);margin-bottom:16px}
+.notas .g{display:grid;gap:var(--s5);margin-top:var(--s4)}
+.notas ul{padding-left:1.2em;display:grid;gap:8px;max-width:70ch}
+.notas iframe{width:390px;height:844px;border:10px solid var(--hl-tinta);border-radius:28px;background:var(--azul-900)}
+@media (min-width:1100px){.notas .g{grid-template-columns:1fr 410px}}
+.solo .notas{display:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="in"><b>GRUPO HL</b><nav><span>Inicio</span><span>Quiénes somos</span><span>Qué hacemos</span><span class="on">Cómo lo hacemos</span><span>Con quién lo hacemos</span><span>Contáctanos</span></nav></div></header>
+
+<main class="lamina">
+  <div class="wrap">
+    <div class="cab">
+      <span class="pod dato"><b>L-03</b>Cómo lo hacemos</span>
+      <h1>Procura y construcción integradas, <span>listas para operar</span></h1>
+      <p>Así avanza un proyecto en HL, de la oferta al arranque. Elija una óptica para seguir su recorrido o toque cualquier pieza para ver cómo lo hacemos.</p>
+    </div>
+
+    <div class="vista">
+      <span id="ver">Ver el proceso desde</span>
+      <div class="opticas" role="group" aria-labelledby="ver" id="opticas"></div>
+      <span class="ayuda">Toque una etapa para aislarla</span>
+    </div>
+
+    <div class="plano" id="plano"></div>
+  </div>
+</main>
+
+<dialog class="panel" id="panel" aria-labelledby="p-titulo">
+  <div class="p-cab"><span class="placa dato" id="p-codigo"></span><span class="donde" id="p-donde"></span>
+    <button class="cerrar" id="p-cerrar" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="p-cuerpo" id="p-cuerpo"></div>
+  <div class="p-pie"><button id="p-ant"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span></span></button>
+    <button class="sig" id="p-sig"><span></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</dialog>
+
+<section class="notas">
+  <div class="wrap">
+    <h2>Notas de la maqueta</h2>
+    <div class="g">
+      <ul>
+        <li><b>Idea:</b> la página es un plano. Las columnas son las 5 etapas (ejes A-E, unidos por la ruta del proyecto en naranja); las filas, las 4 ópticas. Cada pieza abre su panel; en el panel, «Anterior / Siguiente» recorre la misma óptica sin volver al plano.</li>
+        <li><b>Dos formas de navegar:</b> por óptica (chips de arriba: atenúa las demás filas y la línea del carril se mide en naranja) y por etapa (clic en la burbuja: aísla la columna). En el celular las etapas bajan en una sola columna y la óptica elegida oculta las demás.</li>
+        <li><b>HSE y calidad:</b> Política del SGI (con los 4 compromisos), proveedores alineados, Reglas de Oro, PIENSA®, indicadores de seguridad. Las certificaciones ISO van en el <b>rótulo del plano</b> (abajo a la derecha), que es el marco de todo el proceso.</li>
+        <li><b>Contenido que ya existe</b> (sale de hse.es.md y red.es.md): modelo y 4 etapas, política, Reglas de Oro, PIENSA®, indicadores, herramientas y categorías de compra.</li>
+        <li><b>Propuesta por validar</b> (texto nuevo): la etapa A «Oportunidad», las piezas comerciales (precalificación, Go/No-Go, un solo responsable, cierre), presupuesto, logística a obra y proveedores alineados. El comité Go/No-Go hoy vive en «Planear»: aquí pasa a ser la decisión entre A y B.</li>
+        <li><b>Sale de la página</b> (frente a la versión actual): la ruta crítica animada, el índice de 6 bloques, los anillos ISO, la estructura 3D de la política y el diagrama de herramientas. Todo su texto sigue, ahora dentro de los paneles.</li>
+        <li><b>En producción:</b> el contenido de cada panel estará en el HTML (cada pieza es un enlace a su ancla, sin JS se lee como lista por etapas), con URL propia por pieza (#d3-reglas) y modo oscuro.</li>
+        <li>Pruebe: <a href="#hse-reglas">abrir Reglas de Oro</a> · <a href="#sgi">abrir certificaciones</a>.</li>
+      </ul>
+      <iframe src="como-lo-hacemos.html?solo" title="Vista en celular"></iframe>
+    </div>
+  </div>
+</section>
+
+<script>
+if (location.search.includes('solo')) document.documentElement.classList.add('solo');
+const I = {
+  comercial: 'M3 7h18v13H3zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18',
+  procura: 'M3 8l9-5 9 5-9 5zM3 8v8l9 5 9-5V8M12 13v8',
+  hse: 'M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8.5V5h4v3.5M9 18v-4M15 18v-4',
+  tic: 'M3 4h18v12H3zM8 20h8M12 16v4',
+  mas: 'M12 5v14M5 12h14',
+  flecha: 'M5 12h14M13 6l6 6-6 6',
+  cats: ['M3 8l9-5 9 5-9 5zM3 8v8l9 5 9-5V8M12 13v8','M3 20h18M6 20V9h5v11M11 12h7l2 3v5M6 9l3-5h2','M4 21V10l8-6 8 6v11M9 21v-5h6v5M4 14h16','M2 17V6h11v11M13 10h4l4 4v3h-8M6.5 17.5a2 2 0 1 0 0 .01M16.5 17.5a2 2 0 1 0 0 .01','M3 7h18v13H3zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18'],
+};
+const svg = (d, c = 'ico') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+
+const ETAPAS = [
+  { l: 'A', n: 'Oportunidad', t: 'Entendemos el proyecto del cliente y decidimos si podemos cumplirlo.' },
+  { l: 'B', n: 'Planear', t: 'Revisamos la ingeniería desde la ejecución y definimos la estrategia constructiva.' },
+  { l: 'C', n: 'Comprar', t: 'Procura de equipos y materiales críticos, sincronizada con la obra.' },
+  { l: 'D', n: 'Construir', t: 'Frentes integrados, avance en tiempo real y seguridad innegociable.' },
+  { l: 'E', n: 'Entregar listo para operar', t: 'Pruebas, comisionamiento y un arranque limpio.' },
+];
+const OPTICAS = [
+  { id: 'comercial', n: 'Comercial', s: 'El cliente, de la oferta al cierre' },
+  { id: 'procura', n: 'Procura', s: 'Lo que se compra y cuándo llega' },
+  { id: 'hse', n: 'HSE y calidad', s: 'Seguridad, ambiente y calidad' },
+  { id: 'tic', n: 'TIC', s: 'Las herramientas que lo conectan' },
+];
+const HERR = {
+  zoho: { n: 'Zoho CRM', cat: 'Gestión comercial', uso: 'Seguimiento de oportunidades, cotizaciones y relación con cada cliente.', e: [0] },
+  opus: { n: 'Opus', cat: 'Presupuestos', uso: 'Presupuestos, análisis de precios unitarios y control de costos de obra.', e: [0, 1, 3] },
+  libra: { n: 'Libra', cat: 'ERP', uso: 'Compras, inventarios, costos y finanzas integrados para controlar el presupuesto de cada proyecto.', e: [2, 3] },
+  procore: { n: 'Procore', cat: 'Gestión de obra', uso: 'Planos, RFI, reportes diarios y avance de cada frente, compartidos con el cliente.', e: [3, 4] },
+  m365: { n: 'Microsoft 365', cat: 'Colaboración', uso: 'Correo, documentos y reuniones que conectan la oficina con cada obra: Outlook, Teams, SharePoint y OneDrive.', e: [0, 1, 2, 3, 4] },
+};
+const herrCuerpo = (h) => `<p>${h.uso}</p><h3>En qué etapas se usa</h3><div class="etapas-uso">${ETAPAS.map((e, i) => `<span class="${h.e.includes(i) ? 'on' : ''}" title="${e.n}">${e.l}</span>`).join('')}</div>`;
+const usa = (...ks) => `<div class="herr">${ks.map((k) => `<button class="chip" data-ir="tic-${k}">${svg(I.tic)}${HERR[k].n}</button>`).join('')}</div>`;
+
+const REGLAS = [['Planificar','Planificar cada trabajo con equipos y herramientas adecuados, identificando peligros y controles.'],['Cero alcohol y drogas','Tolerancia cero al alcohol y a las sustancias psicoactivas.'],['Competencia','Capacitar a cada trabajador y asegurar que sea competente para su labor.'],['Bloqueo y etiquetado','Aplicar el bloqueo y etiquetado (LOTO) ante energías peligrosas.'],['Alto riesgo con permiso','Ejecutar las tareas de alto riesgo con procedimiento y permiso de trabajo.'],['Equipos certificados','Solo personal certificado y autorizado opera vehículos y equipo mayor.'],['Reportar','Reportar toda condición o comportamiento inseguro.'],['Orden y aseo','Mantener orden y aseo en cada frente de trabajo.'],['Protección personal','Usar los elementos de protección personal que exige cada tarea.'],['Emergencias','Conocer el plan de emergencias antes de iniciar cualquier labor.']];
+
+// Piezas: c = etapa (0-4), r = óptica (0-3), span = columnas que ocupa.
+const PIEZAS = [
+  { id: 'com-oferta', c: 0, r: 0, n: 'Precalificación y oferta', cuerpo: `<p>Atendemos la precalificación del cliente, visitamos el sitio y preparamos la oferta técnica y económica con el equipo que va a ejecutar la obra.</p>${usa('zoho', 'opus')}<a class="btn" href="#">Cotice su proyecto${svg(I.flecha)}</a>` },
+  { id: 'com-gonogo', c: 1, r: 0, n: 'Comité Go/No-Go', tipo: 'decision', cuerpo: `<p>Antes de comprometernos, Gerencia, Operaciones, Procura y HSE revisan riesgos, plazo y capacidad. Decidimos cada proyecto en comité: si no podemos cumplirlo, no lo ofertamos.</p>` },
+  { id: 'com-responsable', c: 3, r: 0, n: 'Un solo responsable ante el cliente', cuerpo: `<p>Un gerente de proyecto responde por procura y construcción. El cliente ve el avance, los planos y los reportes en la misma plataforma que usa la obra.</p>${usa('procore', 'm365')}` },
+  { id: 'com-cierre', c: 4, r: 0, n: 'Cierre y lecciones aprendidas', cuerpo: `<p>Entregamos el dossier, cerramos el contrato y llevamos las lecciones aprendidas a la siguiente oferta. Muchos clientes vuelven a elegirnos.</p>` },
+
+  { id: 'pro-presupuesto', c: 0, r: 1, n: 'Presupuesto', cuerpo: `<p>Calculamos el costo con análisis de precios unitarios y cotizaciones reales de proveedores, para ofertar lo que de verdad se puede cumplir.</p>${usa('opus')}` },
+  { id: 'pro-plan', c: 1, r: 1, n: 'Plan de compras', cuerpo: `<p>Gestionamos la procura de equipos y materiales críticos, sincronizada con el cronograma de obra: lo de mayor plazo de entrega se compra primero.</p>` },
+  { id: 'pro-compra', c: 2, r: 1, n: 'Compra y seguimiento', cuerpo: `<p>Nuestros proveedores y subcontratistas son parte de cada arranque limpio. Compramos en cinco categorías y seguimos cada orden hasta que llega a obra.</p><ul class="cats">${['Materiales','Equipos y alquiler','Subcontratos de obra','Transporte y logística','Servicios profesionales'].map((x, i) => `<li>${svg(I.cats[i])}${x}</li>`).join('')}</ul>${usa('libra')}<a class="btn" href="#">Inscriba su empresa${svg(I.flecha)}</a>` },
+  { id: 'pro-logistica', c: 3, r: 1, n: 'Logística a obra', cuerpo: `<p>Transporte, recepción y almacenamiento en obra, para que cada frente tenga lo que necesita el día que lo necesita.</p>${usa('libra')}` },
+
+  { id: 'hse-politica', c: 1, r: 2, n: 'Política del SGI', cuerpo: `<p>En el Grupo HL gestionamos proyectos de construcción generando valor para cuatro grupos. Cumplimos los requisitos legales, elegimos socios alineados con esta política y mejoramos de forma continua.</p><ul class="compromisos"><li><b>Clientes</b><span>Superar sus expectativas con acompañamiento técnico, gestión de riesgos y cumplimiento de plazo, costo y calidad.</span></li><li><b>Nuestra gente</b><span>Garantizar un trabajo seguro, condiciones justas, participación y oportunidades reales de desarrollo profesional.</span></li><li><b>Comunidades</b><span>Generar empleo y bienestar local, y minimizar el impacto ambiental de cada obra.</span></li><li><b>El Grupo</b><span>Asegurar su permanencia y crecimiento sostenible, con rentabilidad, buen gobierno y transparencia.</span></li></ul><p class="base">Sobre los valores (excelencia, desarrollo, compromiso, transparencia, innovación y confianza) y el cumplimiento de los requisitos legales.</p>` },
+  { id: 'hse-socios', c: 2, r: 2, n: 'Proveedores alineados', cuerpo: `<p>Elegimos socios comerciales alineados con nuestra política: el mismo estándar de calidad, seguridad y ambiente que exigimos en la obra, con relaciones de largo plazo y reglas claras.</p>` },
+  { id: 'hse-reglas', c: 3, r: 2, n: 'Reglas de Oro', cuerpo: `<p>Diez reglas que nadie se salta, en ningún frente de trabajo.</p><ol class="reglas">${REGLAS.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ol>` },
+  { id: 'hse-piensa', c: 3, r: 2, n: 'PIENSA®', cuerpo: `<p>PIENSA® es nuestra metodología de transmisión de conocimiento centrada en la persona. Liderada por el equipo HSE, convierte las buenas prácticas de seguridad en hábitos para que cada trabajador haga su labor con calidad, seguridad y efectividad.</p><ol class="pasos"><li data-n="1"><b>Planificación</b><span>Siempre empieza por planificar.</span></li><li data-n="2"><b>Tema</b><span>Se define el tema que se quiere tratar.</span></li><li data-n="3"><b>Herramienta</b><span>Se selecciona la herramienta más adecuada.</span></li></ol>` },
+  { id: 'hse-indicadores', c: 4, r: 2, n: 'Indicadores de seguridad', cuerpo: `<p>La seguridad se mide. Estos son los resultados de nuestro programa de cultura de seguridad.</p><div class="cifras">${[['−','64','%','Frecuencia: menos accidentes incapacitantes en ocho años de programa de cultura de seguridad','ECOHL'],['−','72','%','Severidad: menor severidad de los accidentes en el mismo periodo','ECOHL'],['+','1','M','Horas sin incidentes, reconocidas por Chevron con su premio en la categoría de excelencia','Cliente'],['','0','','Incidentes costa afuera en las plataformas Chuchupa A y B de Chevron','ECOHL']].map(([s, v, u, t, f]) => `<div class="cifra"><span class="cota"></span><span class="n">${s ? `<em>${s}</em>` : ''}${v}<small>${u}</small></span><p>${t}</p><span class="dato">Fuente: ${f}</span></div>`).join('')}</div>` },
+
+  { id: 'tic-zoho', c: 0, r: 3, n: 'Zoho CRM', h: 'zoho' },
+  { id: 'tic-opus', c: 1, r: 3, n: 'Opus', h: 'opus' },
+  { id: 'tic-libra', c: 2, r: 3, n: 'Libra ERP', h: 'libra' },
+  { id: 'tic-procore', c: 3, r: 3, span: 2, n: 'Procore', h: 'procore' },
+  { id: 'tic-m365', c: 0, r: 4, span: 5, n: 'Microsoft 365 · Outlook, Teams, SharePoint y OneDrive', tipo: 'transversal', h: 'm365' },
+];
+const SGI = { id: 'sgi', c: 5, r: 2, n: 'Certificaciones ISO', cuerpo: `<p>Un solo sistema de gestión integral, certificado por SGS en calidad, ambiente y seguridad y salud en el trabajo.</p><ul class="sellos">${[['9001','Calidad','CO24/00000108'],['14001','Ambiente','CO24/00000109'],['45001','Seguridad y salud en el trabajo','CO24/00000107']].map(([n, a, c]) => `<li><img src="../../src/assets/certificaciones/sgs-iso-${n}.png" alt="Sello SGS ISO ${n}"><b>ISO ${n} · ${a}</b><span>SGS</span><span class="dato">${c}</span></li>`).join('')}<li><img src="../../src/assets/certificaciones/bpi-icontec.png" alt="Sello BPI"><b>Buenas Prácticas de Innovación (BPI)</b><span>Icontec / Cámara de Comercio de Bogotá</span></li></ul>` };
+for (const p of PIEZAS) if (p.h) p.cuerpo = herrCuerpo(HERR[p.h]);
+const fila = (p) => (p.r === 4 ? 3 : p.r);
+const codigo = (p) => p.id === 'sgi' ? 'SGI' : p.span > 1 ? `${ETAPAS[p.c].l}–${ETAPAS[p.c + p.span - 1].l}` : `${ETAPAS[p.c].l}${fila(p) + 1}`;
+const TODAS = [...PIEZAS, SGI];
+
+// Render del plano
+const plano = document.getElementById('plano');
+let h = '';
+ETAPAS.forEach((e, i) => { h += `<span class="eje" style="--col:${i + 2}"></span>`; });
+h += `<span class="ruta"></span>`;
+ETAPAS.forEach((e, i) => { h += `<button class="etapa" data-c="${i + 1}" aria-pressed="false" style="grid-column:${i + 2};--i:${i};--o:${i * 100}"><span class="burbuja">${e.l}</span><strong>${e.n}</strong><small>${e.t}</small></button>`; });
+OPTICAS.forEach((o, r) => {
+  const ps = PIEZAS.filter((p) => p.r === r);
+  const a = Math.min(...ps.map((p) => p.c)), b = Math.max(...ps.map((p) => p.c + (p.span || 1) - 1));
+  const filas = r === 3 ? `${r + 2} / span 2` : r + 2;
+  h += `<div class="optica" style="grid-row:${filas}">${svg(I[o.id])}<span>${o.n}<small>${o.s}</small></span></div>`;
+  h += `<span class="carril" data-r="${r}" style="grid-row:${r + 2};--a:${a};--b:${b}"></span>`;
+});
+const celdas = {};
+PIEZAS.forEach((p, k) => { (celdas[`${p.c}-${p.r}`] ??= []).push({ ...p, k }); });
+for (const [clave, ps] of Object.entries(celdas)) {
+  const p = ps[0], o = OPTICAS[fila(p)];
+  const orden = p.r === 4 ? 999 : p.c * 100 + 10 + p.r;
+  h += `<div class="celda" data-c="${p.c}" data-r="${fila(p)}" style="grid-column:${p.c + 2} / span ${p.span || 1};grid-row:${p.r + 2};--o:${orden}">
+    <span class="rot">${svg(I[o.id])}${o.n}</span>
+    ${ps.map((q) => `<button class="pieza ${q.tipo || ''}" data-id="${q.id}" style="--i:${q.k}"><span class="dato">${codigo(q)}</span><strong>${q.n}</strong>${svg(I.mas, 'ico mas')}</button>`).join('')}
+  </div>`;
+}
+h += `<div class="convencion" aria-hidden="true"><span><i class="c-rut"></i>Ruta del proyecto</span><span><i class="c-act"></i>Actividad</span><span><i class="c-dec"></i>Decisión</span><span><i class="c-tra"></i>Transversal</span></div>`;
+h += `<button class="rotulo" data-id="sgi" style="--o:2000"><span><span class="dato">Sistema de gestión integral</span><strong>Certificado por SGS</strong><span class="abrir">Ver certificados ${svg(I.flecha)}</span></span><span><span class="dato">ISO 9001</span><strong>Calidad</strong></span><span><span class="dato">ISO 14001</span><strong>Ambiente</strong></span><span><span class="dato">ISO 45001</span><strong>Seguridad y salud</strong></span></button>`;
+plano.innerHTML = h;
+
+// Filtros: óptica (fila) y etapa (columna)
+const estado = { r: null, c: null };
+const bot = document.getElementById('opticas');
+bot.innerHTML = `<button aria-pressed="true" data-r="">Todo el proceso</button>` + OPTICAS.map((o, r) => `<button aria-pressed="false" data-r="${r}">${svg(I[o.id])}${o.n}</button>`).join('');
+function pintar() {
+  bot.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.r === '' ? null : +b.dataset.r) === estado.r)));
+  plano.querySelectorAll('.etapa').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.c - 1 === estado.c)));
+  plano.querySelectorAll('.celda').forEach((x) => x.classList.toggle('apagada', (estado.r !== null && +x.dataset.r !== estado.r) || (estado.c !== null && +x.dataset.c !== estado.c && !(x.querySelector('.transversal')))));
+  plano.querySelectorAll('.carril').forEach((x) => { x.classList.remove('on'); void x.offsetWidth; x.classList.toggle('on', +x.dataset.r === estado.r); x.classList.toggle('apagada', estado.r !== null && +x.dataset.r !== estado.r); });
+}
+bot.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; estado.r = b.dataset.r === '' ? null : +b.dataset.r; pintar(); });
+plano.addEventListener('click', (e) => {
+  const et = e.target.closest('.etapa');
+  if (et) { const c = +et.dataset.c - 1; estado.c = estado.c === c ? null : c; pintar(); return; }
+  const p = e.target.closest('[data-id]'); if (p) abrir(p.dataset.id);
+});
+
+// Panel
+const panel = document.getElementById('panel'), $ = (id) => document.getElementById(id);
+function vecinos(p) {
+  const r = fila(p);
+  const lista = TODAS.filter((q) => fila(q) === r).sort((a, b) => a.c - b.c || a.r - b.r || PIEZAS.indexOf(a) - PIEZAS.indexOf(b));
+  const i = lista.indexOf(p);
+  return [lista[i - 1], lista[i + 1]];
+}
+function abrir(id) {
+  const p = TODAS.find((x) => x.id === id); if (!p) return;
+  $('p-codigo').textContent = codigo(p);
+  $('p-donde').textContent = p.id === 'sgi' ? 'HSE y calidad · Todo el proceso' : `${OPTICAS[fila(p)].n} · ${p.span === 5 ? 'Todas las etapas' : ETAPAS[p.c].n}`;
+  $('p-cuerpo').innerHTML = `<h2 id="p-titulo">${p.n}</h2>${p.cuerpo}`;
+  $('p-cuerpo').scrollTop = 0;
+  const [a, s] = vecinos(p), en = OPTICAS[fila(p)].n;
+  for (const [b, q, txt] of [[$('p-ant'), a, 'Anterior'], [$('p-sig'), s, 'Siguiente']]) {
+    b.hidden = !q; b.dataset.ir = q ? q.id : '';
+    b.querySelector('span').innerHTML = q ? `<small>${txt} en ${en}</small>${q.n}` : '';
+  }
+  history.replaceState(null, '', `#${id}`);
+  if (!panel.open) panel.showModal();
+  else { panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = ''; }
+}
+panel.addEventListener('click', (e) => {
+  if (e.target === panel) return panel.close();
+  const b = e.target.closest('[data-ir]'); if (b && b.dataset.ir) abrir(b.dataset.ir);
+});
+$('p-cerrar').addEventListener('click', () => panel.close());
+panel.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+const desdeHash = () => { const id = location.hash.slice(1); if (TODAS.some((x) => x.id === id)) abrir(id); };
+window.addEventListener('hashchange', desdeHash);
+desdeHash();
+</script>
+</body>
+</html>
