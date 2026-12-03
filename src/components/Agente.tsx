@@ -28,6 +28,8 @@ type Msg =
   | { de: 'derivar'; d: Derivar };
 
 const MAX_PREGUNTAS = 20;
+// Demo para el comité (`npm run demo`, Vercel sin PHP): no consulta y avisa que el asistente no está activo.
+const DEMO = import.meta.env.MODE === 'demo';
 const ESPERA_MS = 35_000;
 
 const T = {
@@ -41,6 +43,7 @@ const T = {
     etico: 'Este asistente no recibe reportes éticos. Para su tranquilidad, se atienden solo por el Buzón ético: es confidencial, llega directo al Comité de Ética y puede ser anónimo.',
     sinIa: 'Su mensaje no se envió a la IA',
     falla: 'El asistente no está disponible en este momento. Puede escribirnos o llamarnos y le respondemos.',
+    demo: 'Versión de demostración: el asistente no está activo. En el sitio publicado responderá con el contenido del sitio.',
     limite: 'Llegó al máximo de preguntas de esta conversación. Para seguir, escríbanos o llámenos.',
     sinRespuesta: ['Ver proyectos', 'Ir a Contacto'],
     comercialOn: { titulo: 'Asesor comercial', sub: 'En línea · responde en minutos', boton: 'Chatear con un asesor' },
@@ -58,6 +61,7 @@ const T = {
     etico: 'This assistant does not take ethics reports. For your peace of mind, they are handled only through the Ethics line: it is confidential, goes straight to the Ethics Committee and may be anonymous.',
     sinIa: 'Your message was not sent to the AI',
     falla: 'The assistant is not available right now. You can write or call us and we will get back to you.',
+    demo: 'Demo version: the assistant is not active. On the live site it will answer from the site content.',
     limite: 'You reached the maximum number of questions for this conversation. To continue, write or call us.',
     sinRespuesta: ['See projects', 'Go to Contact'],
     comercialOn: { titulo: 'Sales advisor', sub: 'Online · replies within minutes', boton: 'Chat with an advisor' },
@@ -71,6 +75,7 @@ const T = {
 type Respuesta = { estado: 'ok' | 'etico' | 'limite' | 'sin_servicio' | 'error'; respuesta?: string; intencion?: string; fuentes?: Fuente[] };
 
 async function consultar(api: string, pregunta: string, lang: Lang, historial: { de: 'yo' | 'hl'; texto: string }[]): Promise<Respuesta> {
+  if (DEMO) return { estado: 'sin_servicio' };
   const ctl = new AbortController();
   const id = setTimeout(() => ctl.abort(), ESPERA_MS);
   try {
@@ -143,7 +148,7 @@ function Agente({ datos, abierto, cerrar }: { datos: DatosAgente; abierto: boole
       nuevos.push({ de: 'hl', texto: t.etico, fijo: true, sinIa: true });
       nuevos.push({ de: 'derivar', d: { titulo: t.buzon.titulo, sub: t.buzon.sub, principal: { texto: t.buzon.boton, href: datos.rutas.buzon }, otras: [] } });
     } else {
-      nuevos.push({ de: 'hl', texto: r.estado === 'limite' ? t.limite : t.falla, falla: true });
+      nuevos.push({ de: 'hl', texto: r.estado === 'limite' ? t.limite : DEMO ? t.demo : t.falla, falla: true });
       nuevos.push({ de: 'derivar', d: contactos() });
     }
     if (hechas + 1 >= MAX_PREGUNTAS && r.estado !== 'limite') nuevos.push({ de: 'hl', texto: t.limite, falla: true });

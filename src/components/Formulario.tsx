@@ -16,7 +16,9 @@ interface Props {
   opciones: { pais: [string, string][]; categoria: string[] };
 }
 
-type Estado = 'editando' | 'enviando' | 'ok' | 'error';
+type Estado = 'editando' | 'enviando' | 'ok' | 'error' | 'demo';
+// Demo para el comité (`npm run demo`, Vercel sin PHP): no envía y lo dice.
+const DEMO = import.meta.env.MODE === 'demo';
 const CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export default function Formulario({ lang, accion, politica, inicial, buzones, opciones }: Props) {
@@ -82,6 +84,7 @@ export default function Formulario({ lang, accion, politica, inicial, buzones, o
   }
 
   async function enviar() {
+    if (DEMO) return setEstado('demo');
     setEstado('enviando');
     const fd = new FormData();
     fd.append('intencion', def.id); fd.append('lang', lang); fd.append('t', String(desde.current));
@@ -250,6 +253,7 @@ export default function Formulario({ lang, accion, politica, inicial, buzones, o
                   ))}
                 </dl>
                 {autorizacion}
+                {estado === 'demo' && <p class="fm-error fm-fallo" role="alert">{tx.demo}</p>}
                 {estado === 'error' && <p class="fm-error fm-fallo" role="alert">{tx.fallo} <a href={`mailto:${buzones[def.id]}`}>{buzones[def.id]}</a>.</p>}
               </>
             )}

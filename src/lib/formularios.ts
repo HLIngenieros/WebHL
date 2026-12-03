@@ -164,6 +164,7 @@ export const TEXTOS = {
     gracias: (r: string) => `Gracias. Recibimos su mensaje con el radicado ${r}. El equipo indicado le responderá en un plazo de ${PLAZO_DIAS} días hábiles al correo que registró.`,
     postulacion: 'Postulación a', quitar: 'Quitar ×', vacante: 'Vacante',
     fallo: 'No se pudo enviar. Revise su conexión e intente de nuevo, o escriba a', otro: 'Otro',
+    demo: 'Versión de demostración: el envío está desactivado. Ningún dato sale de esta página.',
   },
   en: {
     motivo: 'Reason', datos: 'Your details', mensaje: 'Message', envio: 'Send', hoja: 'Sheet', de: 'of', radicada: 'Filed',
@@ -178,6 +179,7 @@ export const TEXTOS = {
     gracias: (r: string) => `Thank you. We received your message under reference ${r}. The right team will reply within ${PLAZO_DIAS} business days to the email you provided.`,
     postulacion: 'Applying for', quitar: 'Remove ×', vacante: 'Position',
     fallo: 'The request could not be sent. Check your connection and try again, or write to', otro: 'Other',
+    demo: 'Demo version: sending is disabled. No data leaves this page.',
   },
 } as const;
 

@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:lanzamiento": "astro build --mode lanzamiento",
+    "demo": "node design/demo.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "playwright test",

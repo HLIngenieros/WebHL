@@ -5,7 +5,7 @@ colombiano de construcción, montaje electromecánico y fabricación, fundado en
 Londoño). Es un proyecto **no urgente** que se avanza de forma ocasional y **aún no está lanzado oficialmente**:
 se adelanta con discreción mientras se aprueba su priorización, para tener mucho hecho cuando se
 apruebe. Por eso el WordPress actual **queda congelado** (sin arreglos rápidos), todo se prueba en
-**local** (sin sitio de pruebas publicado) y no se piden insumos a las áreas todavía: se trabaja con lo
+**local** (sin sitio de pruebas publicado; excepción 3-dic: demo temporal para el comité en `https://webhl-demo.vercel.app`, ver el registro) y no se piden insumos a las áreas todavía: se trabaja con lo
 que hay y lo faltante queda marcado. Responsable: Juan David
 Urbina (Transformación Digital HL).
 
@@ -423,6 +423,12 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     Solo roles de color: claro y oscuro salen solos. Fuera `Modelo`, `Indicadores`, `Politica`, `Reglas`, la estructura 3D y la
     entradilla 4.2 larga. Clases con prefijo `pl-` donde chocaban con globales (`placa`, `cifra`, `cota`, `rotulo`, `burbuja`).
     Guía visual 3.2.
+  - **Demo para el comité (3-dic):** `npm run demo` (`design/demo.mjs`) compila en modo `demo` en `demo-vercel/` (ignorada) y
+    publica solo ese HTML estático, sin el código fuente, en el proyecto `webhl-demo` del equipo GrupoHL de Vercel (Hobby):
+    `https://webhl-demo.vercel.app`. Decisión de Juan David: acceso abierto con el enlace, solo `X-Robots-Tag: noindex` (rastreo
+    permitido para que el buscador lea la cabecera). Sin PHP: el formulario dice «envío desactivado» y el agente «no está activo»
+    (`import.meta.env.MODE === 'demo'`); fuera `/pendientes/`, `/muestra/`, `.htaccess` y `sitemap.xml`. Para actualizarla, otra
+    vez `npm run demo`. Es temporal: al terminar la revisión, borrar el proyecto en Vercel.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
