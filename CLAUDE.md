@@ -429,6 +429,14 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     permitido para que el buscador lea la cabecera). Sin PHP: el formulario dice «envío desactivado» y el agente «no está activo»
     (`import.meta.env.MODE === 'demo'`); fuera `/pendientes/`, `/muestra/`, `.htaccess` y `sitemap.xml`. Para actualizarla, otra
     vez `npm run demo`. Es temporal: al terminar la revisión, borrar el proyecto en Vercel.
+  - **Video de presentación (10-dic, en pausa de la skill `video-proyecto`):** para el portafolio de ID&TI (entrada «Web HL»,
+    slug `web-hl`), en [video-presentacion/](video-presentacion/) (`estado.json`, `diseno.md`, `guion-grafico.html`, `cuadros/`).
+    Pedido de Juan David: **sin pantallazos**, un anuncio de la renovación que deje clara la identidad. Motor Lemo-Opuscar con
+    Blueprint adaptado a la identidad del sitio (estilo propio «Web HL»: papel azul noche con retícula, Poppins/Open Sans/Plex
+    Mono, naranja solo en cotas, marcas y sello; borrador en `proyecto/estilo/CHANGES.md`). 9 escenas en una sola hoja de
+    plano, 40,07 s, «Technology Corporate» de 12,964 a 53,0 s. Guion aprobado salvo el cierre, que era plano y se rehízo (plano
+    completo en azul, «Web HL» escrito, placa blanca trazada con cotas para el logo). **Mañana:** que Juan David vea el cierre
+    nuevo, `estado.mjs aprobar --motor opuscar --estilo web-hl --pista technology-corporate --tramo 12.964,53.0` y producir.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

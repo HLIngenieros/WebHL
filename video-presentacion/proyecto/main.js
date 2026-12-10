@@ -1,0 +1,11 @@
+import { W, H, inkC, fxC, ovC } from './draw.js';
+import { makePaper } from './paper.js';
+import { renderFilm, cargar, DUR, EV, ESC } from './film.js';
+const comp = makePaper(document.getElementById('c'), W, H);
+await Promise.all(['500 40px "Poppins"', '600 40px "Poppins"', '700 40px "Poppins"', '400 40px "Open Sans"', '600 40px "Open Sans"', '500 40px "IBM Plex Mono"'].map(s => document.fonts.load(s)));
+await cargar();
+window.render = t => { comp(inkC, fxC, ovC, renderFilm(t)); };
+window.DUR = DUR; window.EV = EV;
+window.TEXTS = () => [];
+window.ESC = ESC;
+window.READY = true;

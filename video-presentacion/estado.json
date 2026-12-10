@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "proyecto": {
+    "slug": "web-hl",
+    "nombre": "Web HL",
+    "entrada": "Web HL"
+  },
+  "fase": "pausa",
+  "motor": null,
+  "estilo": null,
+  "aprobacion": null,
+  "escenas": [],
+  "ajustes": []
+}
