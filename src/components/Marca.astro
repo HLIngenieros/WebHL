@@ -1,34 +1,12 @@
 ---
-// Marca provisional (guía §2.2): monograma vectorial + "GRUPO HL" (el sitio es del grupo; HL Ingenieros
-// es el nombre anterior y la razón social), hasta tener el logotipo completo.
-// Usa la versión calada (una tinta): en `acento` sigue al tema (azul en claro, azul claro en oscuro, con
-// las letras dejando ver el fondo); en `blanco`, sobre el grafito del hero del inicio.
-import calado from '../assets/marca/monograma-hl-calado.svg?raw';
-
-interface Props { tono?: 'acento' | 'blanco'; lema?: boolean }
-const { tono = 'acento', lema = false } = Astro.props;
-const svg = calado.replace(/<!--[\s\S]*?-->\s*/, '').replace(' role="img" aria-label="HL"', ' aria-hidden="true" focusable="false"');
+// Marca (11-dic): logo oficial de HL Ingenieros en negativo (texto y círculo blancos, HL azul), sacado de
+// `logoof.png` sin su sombra. Va en la cabecera y el pie, que son azul noche en los dos temas.
+// El alto lo da --marca-mono (el círculo ocupa todo el alto del logo).
+import logo from '../assets/marca/logo-hl-ingenieros.png';
 ---
-<span class:list={['marca', `marca-${tono}`]}>
-  <span class="marca-mono" set:html={svg} />
-  <span class="marca-txt">
-    <span class="marca-nombre">Grupo HL</span>
-    {lema && <span class="marca-lema voz-datos">Desde 1968</span>}
-  </span>
-</span>
+<img class="marca" src={logo.src} width={logo.width} height={logo.height} alt="HL Ingenieros" decoding="async" />
 
 <style>
-  /* Espacio libre = altura del monograma (guía §2.2): lo garantiza el margen de quien la contiene. */
-  .marca { display: inline-flex; align-items: center; gap: var(--s2); }
-  .marca-mono { display: block; width: var(--marca-mono); height: var(--marca-mono); flex: none; color: var(--accent); }
-  .marca-blanco .marca-mono { color: var(--hl-blanco); }
-  .marca-mono :global(svg) { display: block; width: 100%; height: 100%; }
-  .marca-txt { display: flex; flex-direction: column; line-height: 1.1; }
-  .marca-nombre {
-    font-family: var(--f-titulo); font-weight: var(--fw-title);
-    font-size: var(--fs-marca-nombre); text-transform: uppercase;
-  }
-  @media (min-width: 520px) { .marca-nombre { white-space: nowrap; } }
-  .marca-lema { color: var(--muted); }
-  .marca-blanco .marca-lema { color: var(--noche-tenue); }
+  /* Espacio libre = altura del círculo (guía §2.2): lo garantiza el margen de quien la contiene. */
+  .marca { display: block; height: var(--marca-mono); width: auto; flex: none; }
 </style>

@@ -2,12 +2,11 @@
 pagina: nosotros
 lang: es
 titulo: Quiénes somos
-descripcion: "Grupo HL, antes HL Ingenieros: integrador especializado de proyectos ready-to-build para la minería y el cemento en la región, desde 1968."
+descripcion: "HL Ingenieros: integrador especializado de proyectos ready-to-build para la minería y el cemento en la región, desde 1968."
 # Flujograma v8 (plan V4): fichas 2.1-2.9, opción A provisional (V-2). H1 = 2.1; `quienes` = propuesta de valor (2.2) y la
 # mención discreta del nombre anterior (D1).
 quienes:
   - "Somos el integrador especializado de proyectos ready-to-build para minería y cemento en la región. Desde 1968 y con más de 650 proyectos, integramos procura y construcción multidisciplinaria bajo un solo responsable. Ponemos en cada obra equipos con experiencia en su sector, lecciones aprendidas y una cultura de seguridad innegociable. No vendemos horas hombre: entregamos arranques limpios."
-  - Somos el Grupo HL, antes HL Ingenieros.
 # Misión del tablero con revisión de estilo (2.7).
 mision: { antes: "Somos un desarrollador regional de proyectos ready-to-build de misión crítica, de gran escala y alta complejidad técnica.", clave: "Integramos conocimiento de procura y construcción multidisciplinaria para la industria minera, cementera y otros sectores." }
 # Visión e indicadores: fuera de la página (plan V-5); el dato se queda aquí.

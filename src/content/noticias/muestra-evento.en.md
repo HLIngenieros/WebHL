@@ -9,6 +9,6 @@ muestra: true
 foto: ../../assets/proyectos/planta-columbus/1.jpg
 ---
 
-Sample entry. This is where the new website will be announced: why it was redesigned, what visitors will find (projects, the ready-to-build model, inboxes with a case number) and how to follow Grupo HL on LinkedIn.
+Sample entry. This is where the new website will be announced: why it was redesigned, what visitors will find (projects, the ready-to-build model, inboxes with a case number) and how to follow HL Ingenieros on LinkedIn.
 
 If there is a presentation or a public document, it is linked from the Documents page.

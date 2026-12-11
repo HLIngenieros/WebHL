@@ -21,7 +21,7 @@ const ETIQUETA: Partial<Record<string, Parameters<typeof t>[1]>> = { terminos: '
 <footer class="pie">
   <div class="wrap pie-in">
     <div>
-      <a class="pie-marca" href={ruta('inicio', lang)} aria-label={`Grupo HL · ${t(lang, 'inicio')}`}><Marca tono="blanco" /></a>
+      <a class="pie-marca" href={ruta('inicio', lang)} aria-label={`HL Ingenieros · ${t(lang, 'inicio')}`}><Marca /></a>
       <h2 class="tit voz-datos">{t(lang, 'oficinaPrincipal')}</h2>
       <address>
         {sede?.direccion}<br />{lugar}<br />
@@ -48,7 +48,7 @@ const ETIQUETA: Partial<Record<string, Parameters<typeof t>[1]>> = { terminos: '
       </>}
     </div>
   </div>
-  <div class="pie-base"><p class="wrap">© {anio} Grupo HL · HL Ingenieros S.A.</p></div>
+  <div class="pie-base"><p class="wrap">© {anio} HL Ingenieros S.A.</p></div>
 </footer>
 
 <style>

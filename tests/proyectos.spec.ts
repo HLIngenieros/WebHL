@@ -479,10 +479,10 @@ test.describe('explorador de proyectos', () => {
 });
 
 test.describe('accesibilidad de F2 (Lighthouse)', () => {
-  test('el texto visible del logo está en su nombre accesible', async ({ page }) => {
+  test('el nombre del logo está en el nombre accesible del enlace', async ({ page }) => {
     await page.goto('/proyectos/');
-    const visible = ((await page.locator('a.logo').textContent()) ?? '').replace(/\s+/g, ' ').trim();
-    expect(visible).toBe('Grupo HL');
+    const visible = await page.locator('a.logo img').getAttribute('alt');
+    expect(visible).toBe('HL Ingenieros');
     expect(await page.locator('a.logo').getAttribute('aria-label')).toContain(visible);
   });
 

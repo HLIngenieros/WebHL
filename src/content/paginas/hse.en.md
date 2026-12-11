@@ -10,7 +10,7 @@ indicadores:
   - { valor: 1, signo: "+", unidad: M, etiqueta: "Incident-free hours, recognized by Chevron with its excellence category award", fuente: Client }
   - { valor: 0, unidad: "", etiqueta: "Offshore incidents on Chevron's Chuchupa A and B platforms", fuente: ECOHL }
 politica:
-  intro: "At Grupo HL we manage construction projects creating value for four groups: we exceed our clients' expectations in technical support, risk management and schedules; we offer our people fair conditions, development and safe work; we improve conditions in neighboring communities and minimize our environmental impact; and we ensure the Group's continuity. We meet legal requirements, choose partners aligned with this policy and improve continuously."
+  intro: "At HL Ingenieros we manage construction projects creating value for four groups: we exceed our clients' expectations in technical support, risk management and schedules; we offer our people fair conditions, development and safe work; we improve conditions in neighboring communities and minimize our environmental impact; and we ensure the company's continuity. We meet legal requirements, choose partners aligned with this policy and improve continuously."
   compromisos:
     - { titulo: Clients, corto: Clients, texto: "Exceed their expectations with technical support, risk management and delivery on schedule, cost and quality." }
     - { titulo: Our people, corto: People, texto: "Ensure safe work, fair conditions, participation and real opportunities for professional growth." }

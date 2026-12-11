@@ -53,7 +53,7 @@ test.describe('hero del Home', () => {
     await expect(page.locator('h1 .l')).toHaveCount(3);
     await expect(page.locator('.hero .sub')).toHaveText(SUB);
     await expect(page.locator('meta[name=description]')).toHaveAttribute('content', SUB);
-    await expect(page).toHaveTitle('Grupo HL');
+    await expect(page).toHaveTitle('HL Ingenieros');
   });
 
   test('en inglés, el slogan en inglés', async ({ page }) => {

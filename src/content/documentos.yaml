@@ -10,7 +10,7 @@
     en: "20 projects with client, location, type, capabilities and figures"
   pdf: { es: portafolio/hl-portafolio-de-proyectos.pdf, en: portafolio/hl-portafolio-de-proyectos-en.pdf }
   area: Comercial
-  emisor: Grupo HL
+  emisor: HL Ingenieros
   actualizado: '2026-12-02'
   datosClave: "20 proyectos con cliente, lugar, tipo, capacidades y cifras"
 - id: brochure
@@ -22,7 +22,7 @@
     en: "Who we are, mission, values, what we do, certifications and presence"
   pdf: { es: brochures/hl-brochure-corporativo.pdf, en: brochures/hl-brochure-corporativo-en.pdf }
   area: Comunicaciones
-  emisor: Grupo HL
+  emisor: HL Ingenieros
   actualizado: '2026-12-02'
   datosClave: "Quiénes somos, misión, valores, qué hacemos, certificaciones y presencia"
 - id: que-hacemos
@@ -34,7 +34,7 @@
     en: "Project types, industries and capabilities, with their reference projects"
   pdf: { es: brochures/hl-que-hacemos.pdf, en: brochures/hl-que-hacemos-en.pdf }
   area: Comercial
-  emisor: Grupo HL
+  emisor: HL Ingenieros
   actualizado: '2026-12-02'
   datosClave: "Tipos de proyecto, industrias y capacidades, con sus proyectos de referencia"
 - id: politica-gestion-integral
@@ -46,7 +46,7 @@
     en: "Commitments to clients, people, communities and the group; values and management system"
   pdf: { es: politicas/hl-politica-de-gestion-integral.pdf, en: politicas/hl-politica-de-gestion-integral-en.pdf }
   area: Calidad
-  emisor: Grupo HL
+  emisor: HL Ingenieros
   actualizado: '2026-12-02'
   datosClave: "Compromisos con clientes, gente, comunidades y grupo; base de valores y sistema de gestión"
 - id: reglas-de-oro
@@ -58,7 +58,7 @@
     en: "The 10 Golden Rules and the PIENSA® method"
   pdf: { es: politicas/hl-reglas-de-oro-hse.pdf, en: politicas/hl-reglas-de-oro-hse-en.pdf }
   area: HSE
-  emisor: Grupo HL
+  emisor: HL Ingenieros
   actualizado: '2026-12-02'
   datosClave: "Las 10 Reglas de Oro y la metodología PIENSA®"
 - id: sedes-y-contacto
@@ -70,7 +70,7 @@
     en: "The 4 offices with address and phone, and the online channels by type of request"
   pdf: { es: directorio/hl-sedes-y-contacto.pdf, en: directorio/hl-sedes-y-contacto-en.pdf }
   area: Comunicaciones
-  emisor: Grupo HL
+  emisor: HL Ingenieros
   actualizado: '2026-12-02'
   datosClave: "Las 4 sedes con dirección y teléfono, y los canales en línea por tipo de solicitud"
 - id: politica-datos

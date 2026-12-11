@@ -2,11 +2,10 @@
 pagina: nosotros
 lang: en
 titulo: About us
-descripcion: "Grupo HL, formerly HL Ingenieros: specialized integrator of ready-to-build projects for mining and cement across the region, since 1968."
+descripcion: "HL Ingenieros: specialized integrator of ready-to-build projects for mining and cement across the region, since 1968."
 # Provisional English of nosotros.es.md (plan V4) until the final translation. Content doubts live only in the Spanish file.
 quienes:
   - "We are the specialized integrator of ready-to-build projects for mining and cement across the region. Since 1968 and with more than 650 projects, we integrate procurement and multidisciplinary construction under a single point of responsibility. We put teams with experience in each sector, lessons learned and a non-negotiable safety culture on every site. We don't sell man-hours: we deliver clean start-ups."
-  - We are Grupo HL, formerly HL Ingenieros.
 mision: { antes: "We are a regional developer of mission-critical, large-scale and technically complex ready-to-build projects.", clave: "We integrate procurement and multidisciplinary construction know-how for the mining and cement industries and other sectors." }
 vision:
   texto: Our value proposition will exceed our clients' expectations, with early delivery of their projects and the best safety performance in the industry.

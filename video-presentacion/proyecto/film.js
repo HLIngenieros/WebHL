@@ -15,14 +15,14 @@ const lerp = (a, b, k) => a + (b - a) * k;
 // Escenas (fronteras en compases)
 export const ESC = [
   { id: 'escena-1', n: 1, desde: bar(0), hasta: bar(2), titulo: 'Nuestro sitio actual', sub: 'Era momento de potenciarlo' },
-  { id: 'escena-2', n: 2, desde: bar(2), hasta: bar(4), titulo: 'Renovamos nuestro sitio', sub: 'El nuevo sitio del Grupo HL' },
+  { id: 'escena-2', n: 2, desde: bar(2), hasta: bar(4), titulo: 'Renovamos nuestro sitio', sub: 'El nuevo sitio de HL Ingenieros' },
   { id: 'escena-3', n: 3, desde: bar(4), hasta: bar(7), titulo: 'Una identidad clara', sub: 'Azul, naranja y lenguaje de plano' },
   { id: 'escena-4', n: 4, desde: bar(7), hasta: bar(9), titulo: 'Seis secciones, un recorrido', sub: 'Del inicio al contacto' },
   { id: 'escena-5', n: 5, desde: bar(9), hasta: bar(11), titulo: 'Nuestras obras, en mapa', sub: 'Siete países con obra' },
   { id: 'escena-6', n: 6, desde: bar(11), hasta: bar(13), titulo: 'En español e inglés', sub: 'Cada página con su par' },
   { id: 'escena-7', n: 7, desde: bar(13), hasta: bar(15), titulo: 'Un agente que responde', sub: 'Cita la fuente, a toda hora' },
   { id: 'escena-8', n: 8, desde: bar(15), hasta: bar(17), titulo: 'Para cada visitante', sub: 'Una puerta para cada intención' },
-  { id: 'escena-9', n: 9, desde: bar(17), hasta: DUR, titulo: 'Web HL', sub: 'El nuevo sitio del Grupo HL' },
+  { id: 'escena-9', n: 9, desde: bar(17), hasta: DUR, titulo: 'Web HL', sub: 'El nuevo sitio de HL Ingenieros' },
 ];
 
 // Cámara: [t, x, y, z]; entre claves, curva suave
@@ -83,16 +83,16 @@ export async function cargar() {
   const orden = ['co', 'pa', 'cr', 'gt', 'do', 'ec', 'bo'];
   MAPA = { puntos, sc, obras: orden.filter(i => centros[i]).map(i => { const q = centros[i]; return [tx + (q[0] / q[2] - x0) * sc, ty + (q[1] / q[2] - y0) * sc]; }), centro: null };
   MAPA.centro = MAPA.obras[0];
-  LOGO = new Image(); LOGO.src = 'assets/logo-placa.png'; await LOGO.decode();
+  LOGO = new Image(); LOGO.src = 'assets/logo-hl-ingenieros.png'; await LOGO.decode();
   ACTUAL = await Promise.all([1, 2, 3].map(async n => { const i = new Image(); i.src = `assets/sitio-actual-${n}.jpg`; await i.decode(); return i; }));
 }
 
 // ---------- Escena 1: el sitio actual, en copias sobre papel de calco encima de la hoja nueva ----------
 function calco(t) {
-  const lift = e3(P(t, 4.2, .95));
+  const lift = e3(P(t, 4.15, .7));
   if (lift >= 1) return;
   const curl = P(t, 3.75, .54) * (1 - lift);
-  const dx = lift * 2900, dy = -lift * 2600, rot = -lift * .28;
+  const dx = lift * 3800, dy = -lift * 3300, rot = -lift * .1;
   const Q = [[300, 250], [6900, 250], [6900, 3750], [300, 3750]];
   const cx = 3600, cy = 2000;
   const tr = ([x, y]) => { const X = x - cx, Y = y - cy, c = Math.cos(rot), s = Math.sin(rot); return [cx + c * X - s * Y + dx, cy + s * X + c * Y + dy]; };
@@ -151,7 +151,7 @@ function rotulo(t) {
   const a = P(t, 7.5, .5);
   if (a > 0) {
     fill(circ(225, 3265, 42, 40), C.blanco, a);
-    text('GRUPO HL', 290, 3285, { size: 56, font: FONT.titulo, weight: 700, a, u: P(t, 7.5, .4), nib: false });
+    text('HL INGENIEROS', 290, 3285, { size: 56, font: FONT.titulo, weight: 700, a, u: P(t, 7.5, .4), nib: false });
     const et = (s, y) => text(s, 175, y, { size: 26, font: FONT.mono, weight: 500, ls: .12, c: C.trazo, a });
     et('PLANO', 3408); et('IDIOMAS', 3538); et('REV.', 3668); et('ESTADO', 3798);
     text('Nuevo sitio web', 425, 3410, { size: 46, font: FONT.titulo, weight: 600, u: P(t, 7.7, .4), nib: false });
@@ -173,16 +173,16 @@ function encabezado(t) {
   line([[180, 1350], [7020, 1350]], { w: LW.thin, dash: 'center', u: eo(P(t, bar(2), .8)), c: C.trazo });
   // burbujas de eje A-F arriba (pod P2 del sitio)
   'ABCDEF'.split('').forEach((l, i) => {
-    const x = 600 + i * 1200, u = P(t, 5.36 + i * .09, .35);
+    const x = 600 + i * 1200, u = P(t, 4.55 + i * .07, .35);
     if (u <= 0) return;
     line([[x, 300], [x, 430]], { w: LW.hair, u, c: C.trazo, nib: false, dash: 'hidden' });
     burbuja(x, 230, 62, l, { u });
   });
-  text('WEB HL  ·  GRUPO HL', 610, 560, { size: 64, font: FONT.mono, weight: 500, ls: .12, c: C.trazo, u: P(t, 5.9, .45) });
-  text(ESC[1].titulo, 600, 850, { size: 240, font: FONT.titulo, weight: 700, ls: -.02, u: P(t, 6.43, .85) });
-  text(ESC[1].sub, 608, 1060, { size: 110, font: FONT.texto, weight: 400, c: C.tenue, u: P(t, 7.5, .6) });
+  text('WEB HL  ·  HL INGENIEROS', 610, 560, { size: 64, font: FONT.mono, weight: 500, ls: .12, c: C.trazo, u: P(t, 4.85, .45) });
+  text(ESC[1].titulo, 600, 850, { size: 240, font: FONT.titulo, weight: 700, ls: -.02, u: P(t, 5.15, .85) });
+  text(ESC[1].sub, 608, 1060, { size: 110, font: FONT.texto, weight: 400, c: C.tenue, u: P(t, 6.1, .6) });
   // cota naranja sobre la línea de centro: desde 1968
-  dim([600, 1350], [3800, 1350], -70, 'DESDE 1968', { u: P(t, 8.04, .5), size: 52 });
+  dim([600, 1350], [3800, 1350], -70, 'DESDE 1968', { u: P(t, 6.8, .5), size: 52 });
 }
 
 // ---------- Escena 3: identidad (monograma, color y letra) ----------
@@ -354,7 +354,7 @@ function cierre(t) {
   const o = ov; o.setTransform(1, 0, 0, 1, 0, 0);
   const vg = o.createRadialGradient(W / 2, 400, 0, W / 2, 400, 1150); vg.addColorStop(0, 'rgba(7,26,64,.97)'); vg.addColorStop(.3, 'rgba(7,26,64,.95)'); vg.addColorStop(.55, 'rgba(7,26,64,.86)'); vg.addColorStop(1, 'rgba(7,26,64,.62)');
   o.globalAlpha = v; o.fillStyle = vg; o.fillRect(0, 0, W, H); o.globalAlpha = 1;
-  const px = 560, py = 450, pw = 800, ph = 330, cx = W / 2;
+  const px = 560, py = 470, pw = 800, ph = 230, cx = W / 2;
   // barra naranja de los títulos del sitio (48 × 4 a escala) y «Web HL» escrito con la punta
   const bu = e3(P(t, 37.7, .3));
   if (bu > 0) { o.fillStyle = C.naranja; o.fillRect(cx - 48 * bu, 184, 96 * bu, 8); }
@@ -365,7 +365,7 @@ function cierre(t) {
   };
   esc('Web HL', 330, `700 128px "${FONT.titulo}"`, C.blanco, '-2px', e3(P(t, 37.75, .5)));
   esc(ESC[8].sub, 392, `400 40px "${FONT.texto}"`, C.tenue, '0px', P(t, 38.0, .35));
-  // placa blanca: contorno trazado, cotas naranjas, relleno y logo con fundido
+  // marco trazado con cotas naranjas y el logo oficial (negativo) con fundido
   const u = e3(P(t, 37.8, .42));
   if (u > 0) {
     const per = [[px, py], [px + pw, py], [px + pw, py + ph], [px, py + ph], [px, py]];
@@ -384,8 +384,8 @@ function cierre(t) {
   }
   const fu = e3(P(t, 38.15, .25));
   if (fu > 0) {
-    o.globalAlpha = fu; o.fillStyle = '#FFFFFF'; o.beginPath(); o.roundRect(px, py, pw, ph, 6); o.fill();
-    o.globalAlpha = e3(P(t, 38.22, .35)); o.drawImage(LOGO, Math.round(px + (pw - LOGO.width) / 2), Math.round(py + (ph - LOGO.height) / 2)); o.globalAlpha = 1;
+    const lw = 660, lh = lw * LOGO.height / LOGO.width;
+    o.globalAlpha = fu; o.drawImage(LOGO, Math.round(px + (pw - lw) / 2), Math.round(py + (ph - lh) / 2), lw, Math.round(lh)); o.globalAlpha = 1;
   }
 }
 

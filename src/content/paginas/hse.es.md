@@ -12,7 +12,7 @@ indicadores:
   - { valor: 0, unidad: "", etiqueta: "Incidentes costa afuera en las plataformas Chuchupa A y B de Chevron", fuente: ECOHL }
 politica:
   # Texto de la política (4.5) y compromisos con los 4 grupos (4.6), opción A provisional.
-  intro: "En el Grupo HL gestionamos proyectos de construcción generando valor para cuatro grupos: superamos las expectativas de nuestros clientes en acompañamiento técnico, gestión de riesgos y plazos; ofrecemos a nuestra gente condiciones justas, desarrollo y un trabajo seguro; mejoramos las condiciones de las comunidades vecinas y minimizamos nuestro impacto ambiental; y aseguramos la permanencia del Grupo. Cumplimos los requisitos legales, elegimos socios alineados con esta política y mejoramos de forma continua."
+  intro: "En HL Ingenieros gestionamos proyectos de construcción generando valor para cuatro grupos: superamos las expectativas de nuestros clientes en acompañamiento técnico, gestión de riesgos y plazos; ofrecemos a nuestra gente condiciones justas, desarrollo y un trabajo seguro; mejoramos las condiciones de las comunidades vecinas y minimizamos nuestro impacto ambiental; y aseguramos la permanencia de la empresa. Cumplimos los requisitos legales, elegimos socios alineados con esta política y mejoramos de forma continua."
   compromisos:
     - { titulo: Clientes, corto: Clientes, texto: "Superar sus expectativas con acompañamiento técnico, gestión de riesgos y cumplimiento de plazo, costo y calidad." }
     - { titulo: Nuestra gente, corto: Gente, texto: "Garantizar un trabajo seguro, condiciones justas, participación y oportunidades reales de desarrollo profesional." }

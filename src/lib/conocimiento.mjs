@@ -47,7 +47,7 @@ function trozos(texto) {
 export function fragmentosDe(html, ruta, sitio) {
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
   if (!main) return [];
-  const pagina = textoDe(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '').replace(/\s*·\s*Grupo HL$/, '') || 'Grupo HL';
+  const pagina = textoDe(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '').replace(/\s*·\s*HL Ingenieros$/, '') || 'HL Ingenieros';
   const lang = ruta.startsWith('/en/') || ruta === '/en' ? 'en' : 'es';
   const url = new URL(ruta, sitio).href;
   const out = [];

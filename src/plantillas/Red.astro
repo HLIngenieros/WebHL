@@ -1,6 +1,6 @@
 ---
-// Con quién lo hacemos (flujograma v8, lámina 47; recortada el 3-dic por Juan David): encabezado, gente que cumple (5.7) y lo
-// que pasa en obra (las 3 noticias más recientes). Clientes, empresas del grupo y procura salieron de la página.
+// Con quién lo hacemos (flujograma v8, lámina 47; recortada el 3-dic por Juan David): encabezado, lo que pasa en obra (las 3
+// noticias más recientes, primero desde el 11-dic) y gente que cumple (5.7). Clientes, empresas del grupo y procura salieron de la página.
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Pod from '../components/Pod.astro';
@@ -41,6 +41,18 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
     </div>
   </section>
 
+  {recientes.length > 0 && (
+    <section class="wrap noticias" aria-labelledby="red-noticias">
+      <div class="bloque-cab">
+        <h2 id="red-noticias" class="h2-barra tit">{B.noticias?.titulo} <span>{B.noticias?.linea}</span></h2>
+        <a class="todas" href={ruta('noticias', lang)}>{T.todas}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={flecha} /></svg></a>
+      </div>
+      <div class="rejilla revela">
+        {recientes.map((x, i) => <TarjetaNoticia lang={lang} {...x} i={i} />)}
+      </div>
+    </section>
+  )}
+
   <section class="gente" aria-labelledby="red-gente">
     <div class="wrap gente-g">
       {pagina.foto && (
@@ -56,18 +68,6 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
       </div>
     </div>
   </section>
-
-  {recientes.length > 0 && (
-    <section class="wrap noticias" aria-labelledby="red-noticias">
-      <div class="bloque-cab">
-        <h2 id="red-noticias" class="h2-barra tit">{B.noticias?.titulo} <span>{B.noticias?.linea}</span></h2>
-        <a class="todas" href={ruta('noticias', lang)}>{T.todas}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={flecha} /></svg></a>
-      </div>
-      <div class="rejilla revela">
-        {recientes.map((x, i) => <TarjetaNoticia lang={lang} {...x} i={i} />)}
-      </div>
-    </section>
-  )}
 </Base>
 
 <style>
@@ -93,8 +93,8 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
   .btn:hover svg, .todas:hover svg { transform: translateX(5px); }
   .btn:focus-visible { outline: 2px solid var(--hl-naranja); outline-offset: 3px; }
 
-  /* Gente que cumple */
-  .gente { padding-block: var(--s7); }
+  /* Gente que cumple (después de las noticias, que ya dejan su espacio abajo) */
+  .gente { padding-block: 0 var(--s7); }
   .gente-g { display: grid; gap: var(--s5); align-items: center; }
   .gente-foto { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-card); }
   .gente-foto :global(picture) { display: block; height: 100%; }

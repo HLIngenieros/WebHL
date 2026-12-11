@@ -9,6 +9,6 @@ muestra: true
 foto: ../../assets/proyectos/planta-columbus/1.jpg
 ---
 
-Entrada de muestra. Aquí irá el anuncio del sitio nuevo: por qué se renovó, qué encontrará el visitante (proyectos, modelo ready-to-build, buzones con radicado) y cómo seguir al Grupo HL en LinkedIn.
+Entrada de muestra. Aquí irá el anuncio del sitio nuevo: por qué se renovó, qué encontrará el visitante (proyectos, modelo ready-to-build, buzones con radicado) y cómo seguir a HL Ingenieros en LinkedIn.
 
 Si hay una presentación o un documento público, se enlaza desde la página Documentos.

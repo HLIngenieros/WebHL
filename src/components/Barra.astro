@@ -31,8 +31,8 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
   </div>
 
   <div class="barra-in">
-    <a class="logo" href={ruta('inicio', lang)} aria-label="Grupo HL, inicio">
-      <Marca tono="blanco" />
+    <a class="logo" href={ruta('inicio', lang)} aria-label="HL Ingenieros, inicio">
+      <Marca />
     </a>
 
     <nav id="nav-principal" aria-label={t(lang, 'menu')}>
@@ -51,7 +51,7 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
 
   <div id="menu-movil" popover aria-label={t(lang, 'menu')}>
     <div class="menu-cab">
-      <Marca tono="blanco" />
+      <Marca />
       <button type="button" class="cerrar" popovertarget="menu-movil" popovertargetaction="hide">{t(lang, 'cerrar')}</button>
     </div>
     <nav aria-label={t(lang, 'menu')}>

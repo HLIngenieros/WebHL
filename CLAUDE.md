@@ -1,6 +1,6 @@
 # WebHL — Rediseño del sitio corporativo de Grupo HL
 
-Reconstrucción de **hlingenieros.com**, el sitio del **Grupo HL** (HL Ingenieros es su nombre anterior y la razón social es HL Ingenieros S.A.; contratista
+Reconstrucción de **hlingenieros.com**, el sitio de **HL Ingenieros** (marca desde el 11-dic, D1; razón social HL Ingenieros S.A.; hace parte del Grupo HL; contratista
 colombiano de construcción, montaje electromecánico y fabricación, fundado en 1968 por Guillermo
 Londoño). Es un proyecto **no urgente** que se avanza de forma ocasional y **aún no está lanzado oficialmente**:
 se adelanta con discreción mientras se aprueba su priorización, para tener mucho hecho cuando se
@@ -139,7 +139,7 @@ de 5+ fotos con pie.
 
 | # | Decisión | Estado |
 |---|---|---|
-| D1 | ¿Sitio del grupo o de HL Ingenieros? Qué empresas se muestran (en EN aparecen Megacranes y Aktino, no en ES) | **Cambiado (20-oct):** el sitio es del **Grupo HL** (mismo logo, "GRUPO HL"); "antes HL Ingenieros" con discreción en Nosotros y en buscadores; razón social y menciones legales siguen como HL Ingenieros S.A. (guía §2.1). Megacranes y Aktino ya salieron del grupo y no se incluyen (20-oct). HL Infraestructura ejecuta las obras y tendrá el protagonismo (en espera de su información: Juan David la consigue; propuesta: esquema del grupo en Nosotros, recursos propios en Servicios y "Ejecución" en las fichas); ECOHL como gerencia/EPCM; HL Panamá y HL Rental siguen, con protagonismo muy reducido |
+| D1 | ¿Sitio del grupo o de HL Ingenieros? Qué empresas se muestran (en EN aparecen Megacranes y Aktino, no en ES) | **Cambiado otra vez (11-dic, Juan David: «seremos HL Ingenieros de acá en adelante»):** la marca del sitio es **HL Ingenieros**, con el logo oficial `logoof.png` (negativo, sin su sombra) en cabecera y pie (`src/assets/marca/logo-hl-ingenieros.png`); títulos, metadatos, Documentos, correos del PHP y agente dicen HL Ingenieros. «Grupo HL» queda solo donde nombra al grupo de sociedades (Datos, Términos, autorización Ley 1581) y en las citas de testimonios. Antes (20-oct): sitio del Grupo HL con «antes HL Ingenieros» discreto. Megacranes y Aktino ya salieron del grupo y no se incluyen (20-oct). HL Infraestructura ejecuta las obras y tendrá el protagonismo (en espera de su información: Juan David la consigue; propuesta: esquema del grupo en Nosotros, recursos propios en Servicios y "Ejecución" en las fichas); ECOHL como gerencia/EPCM; HL Panamá y HL Rental siguen, con protagonismo muy reducido |
 | D2 | Lema único | **Decidido (19-oct):** "Construimos la industria con gente que cumple, desde 1968." (A ampliado: integral y humano). EN (cerrado en F5, 20-oct): "Building industry with people who deliver, since 1968." |
 | D3 | Agente: bot nativo de Zoho SalesIQ o agente propio con IA que entrega a Zoho | **Cambiado (21-oct, [guía Rev. 3](docs/guia-agente.md), [plan Rev. 2](docs/plan-agente.md)):** **agente propio**, sin Copilot Studio, Power Automate ni SharePoint: panel → `agente.php` → modelo de IA directo (proveedor configurable en `privado/.env`; **en desarrollo, Claude Code local con la sesión de Juan David (`claude-code`, sin clave)**; producción la deciden Gerencia y TI: Claude en Microsoft Foundry o Azure OpenAI, ver [comparativo](https://claude.ai/artifact/KiawaMKCaj4UDX8bMUrQSJ)). Conocimiento: el HTML compilado del sitio + documentos del repo (página Documentos en el pie). **SalesIQ solo para lo comercial**, cargado por intención; sin asesor, formulario de cotización. Buzón ético sin IA (filtro previo en el PHP) |
 | D4 | CMS: Sanity, Decap o Payload | **Decidido (15-oct): sin CMS.** Sin terceros ni credenciales nuevas: el contenido vive en el repo como colecciones de Astro (Markdown/JSON con esquema validado al compilar). Despliegue manual (compilar y subir `dist/`). Salida futura si otros deben editar: Decap CMS sobre los mismos archivos |
@@ -149,7 +149,7 @@ de 5+ fotos con pie.
 | D8 | Equipo de ejecución: interno, proveedor o mixto | Pendiente |
 
 ## Insumos que debe aportar HL (pendientes)
-Logotipo completo vectorial de HL Ingenieros ("ingenieros s.a."; el monograma ya está en vector, sacado del
+Logotipo vectorial de HL Ingenieros (ya llegó en PNG negativo, `logoof.png`, 11-dic; falta el vector y la versión positiva; el monograma ya está en vector, sacado del
 manual de HL Infraestructura en `docs/manualmarcaold.pdf`); fotos de archivo histórico en alta resolución
 (una por década; las de `src/assets/historia/` son copias web de 2020) y una foto actual para "Hoy";
 una sola lista de valores; proyectos 2020-2026 (cliente, año, alcance, cifras); año de los
@@ -433,9 +433,14 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     [video-presentacion/](video-presentacion/). Pedido de Juan David: **sin pantallazos**, un anuncio de la renovación que deje clara
     la identidad. Opuscar con Blueprint adaptado (estilo propio «Web HL», guardado en `~/lemo-my-styles/web-hl/`): una sola hoja
     de plano azul noche, 9 escenas, 40,07 s, «Technology Corporate» de 12,964 a 53,0 s; cierre con «Web HL» escrito y placa blanca
-    trazada con cotas para el logo (sin sombra). Ajuste del 11-dic: un solo logo en el cierre (la insignia se desvanece) y escena 1 «Nuestro sitio actual · Era momento de potenciarlo» con capturas del sitio actual (sin «2019»). Salidas: `web-hl-presentacion.mp4` (23,9 MB), el liviano (6,7 MB) y el póster;
+    trazada con cotas para el logo (sin sombra). Ajuste del 11-dic: un solo logo en el cierre (la insignia se desvanece) y escena 1 «Nuestro sitio actual · Era momento de potenciarlo» con capturas del sitio actual (sin «2019»). Salidas: `web-hl-presentacion.mp4` (23,4 MB), el liviano (6,7 MB) y el póster;
     copiados a `media/web-hl.*` de la maqueta de WebID&TI. Se rearma con `bash video-presentacion/construir.sh`. **Falta (Juan David):**
     agregar `v: 'media/web-hl.mp4'` a la entrada de `PROJECTS` en la maqueta (el póster aún no tiene campo).
+  - **Marca HL Ingenieros y Con quién (11-dic):** logo oficial en cabecera y pie y nombre HL Ingenieros en textos visibles (ver D1);
+    Con quién lo hacemos abre con Noticias y luego Gente que cumple (sin el doble relleno entre las dos); «Leer →» siempre visible
+    al pie de las tarjetas de noticias (oculto dejaba un hueco). Video: transición del calco más corta y recta, el encabezado se
+    escribe durante la salida, y marca HL Ingenieros (subtítulos, rótulo y logo oficial en un marco trazado en el cierre). Pendiente:
+    regenerar los PDF de Documentos (`node design/documentos.mjs`), que aún dicen Grupo HL, y `npm run demo`. 202 pruebas de pantallas + 168.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

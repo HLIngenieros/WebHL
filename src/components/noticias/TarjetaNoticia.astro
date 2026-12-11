@@ -52,7 +52,7 @@ const H = grande ? 'h2' : 'h3';
   .noti:hover .p3 i { animation: rayas .6s linear infinite; }
   @keyframes rayas { to { background-position: 16.97px 0; } }
   .p3 span { display: flex; align-items: center; padding: 0 var(--s3); }
-  .cu { display: grid; gap: var(--s2); padding: var(--s3) var(--s4) var(--s4); }
+  .cu { flex: 1; display: grid; grid-template-rows: auto auto 1fr; gap: var(--s2); padding: var(--s3) var(--s4) var(--s4); }
   .cod { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); color: var(--accent); }
   .tit { margin: 0; font-size: var(--fs-lead); line-height: var(--lh-title); }
   .grande .tit { font-size: var(--fs-h2); }
@@ -62,8 +62,9 @@ const H = grande ? 'h2' : 'h3';
   .noti:has(a:focus-visible) { outline: var(--focus-ring); outline-offset: 3px; }
   .tit a:focus-visible { outline: none; }
   .cu p { margin: 0; color: var(--muted); }
-  .leer { color: var(--accent); font-weight: var(--fw-strong); opacity: 0; transform: translateX(-10px); transition: opacity var(--t-rapido) ease, transform var(--t-rapido) var(--ease-izaje); }
-  .noti:hover .leer { opacity: 1; transform: none; }
+  /* 11-dic: siempre visible (oculto dejaba un hueco en la tarjeta); al pasar, se adelanta. */
+  .leer { justify-self: start; align-self: end; color: var(--accent); font-weight: var(--fw-strong); transition: transform var(--t-rapido) var(--ease-izaje); }
+  .noti:hover .leer { transform: translateX(5px); }
   /* Entrada (revela.ts en la rejilla): suben y el sello se estampa; la franja sube */
   :global(html.js) :global(.revela):not(:global(.visible)) .noti { opacity: 0; transform: translateY(28px); }
   :global(html.js) .noti { transition: opacity var(--t-izaje) var(--ease-izaje), transform var(--t-izaje) var(--ease-izaje); transition-delay: calc(var(--i) * 90ms); }

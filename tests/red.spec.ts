@@ -3,10 +3,10 @@ import { test, expect } from '@playwright/test';
 import { auditar } from '../src/lib/contenido';
 
 test.describe('Con quién lo hacemos', () => {
-  test('solo gente que cumple y noticias (recorte del 3-dic)', async ({ page }) => {
+  test('primero noticias y luego gente que cumple (11-dic)', async ({ page }) => {
     await page.goto('/red/');
     await expect(page.locator('h1')).toHaveText('Construimos con los mejores');
-    expect(await page.locator('main h2[id]').evaluateAll((h) => h.map((x) => x.id))).toEqual(['red-gente', 'red-noticias']);
+    expect(await page.locator('main h2[id]').evaluateAll((h) => h.map((x) => x.id))).toEqual(['red-noticias', 'red-gente']);
     await expect(page.locator('.gente a.btn')).toHaveAttribute('href', '/vacantes/');
     await expect(page.locator('.noticias .noti')).toHaveCount(3);
   });

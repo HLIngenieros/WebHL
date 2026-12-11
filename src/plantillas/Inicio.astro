@@ -19,7 +19,7 @@ const pagina = (datos.paginas.find((p) => p.data.pagina === 'inicio' && p.data.l
 const B = pagina.bloques ?? {};
 const cifras = cifrasInicio(sitio.cifras, lang);
 ---
-<Base titulo="Grupo HL" descripcion={pagina.descripcion} lang={lang} alterno={alterno} barra="inmersa">
+<Base titulo="HL Ingenieros" descripcion={pagina.descripcion} lang={lang} alterno={alterno} barra="inmersa">
   <Hero lang={lang} titulo={pagina.titulo} subtitulo={pagina.descripcion} video={sitio.video}
     botones={[
       { texto: B.botonQue?.titulo ?? '', href: ruta('proyectos', lang) },
