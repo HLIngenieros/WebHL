@@ -447,10 +447,13 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     (H.264, 5,2 MB) e `inicio.webm` (VP9); `video:` activo en `sitio.yaml` y póster = su primer cuadro
     (`src/assets/generales/hero-video.jpg`, reemplaza a Columbus). Sigue cargando solo en escritorio, después de `load`. La barra
     pasa al logo completo de HL Ingenieros (ver D1); el pie sigue con el monograma.
-  - **Hero centrado (11-dic, tarde; maqueta `design/maquetas/hero-estructura.html`, opción B):** lema, subtítulo y botones en una
-    columna al centro, sin cota ni divisor y sin naranja: la última frase en `--azul-400` y el botón principal en `--azul-600`
-    (secundario como texto con flecha). `--velo-hero` radial, más denso al centro; en el móvil, parejo. Guía visual 3.3. Se
-    descartó la letra parecida a «ingenieros» (`hero-azul.html`): se queda Poppins. Demo actualizada.
+  - **Hero a la izquierda (11-dic, tarde; maqueta `design/maquetas/hero-estructura.html`):** se probó la B (centrado) y Juan David
+    pidió volver a la izquierda con menos velo y buena lectura (opción A). Lema, subtítulo y botones en una columna a la izquierda,
+    centrada en el alto, sin cota ni divisor y sin naranja: la última frase en `--azul-300`, el botón principal en `--azul-600` y el
+    secundario como texto con flecha. `--velo-hero` oscuro solo hasta el final del texto (`--velo-fin`, en em del lema) y
+    transparente a la derecha, más una sombra suave en el texto; contraste medido sobre 4 cuadros del video en 1024-1920 px:
+    frase azul ≥ 4,9:1, blanco ≥ 13:1. Guía visual 3.3. Se descartó la letra parecida a «ingenieros» (`hero-azul.html`). Demo
+    actualizada.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

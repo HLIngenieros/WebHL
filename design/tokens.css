@@ -52,10 +52,13 @@
   --grid: rgba(0, 51, 153, .07); /* retícula de fondo */
   --trazo-foto: #FFFFFF;   /* trazo sobre foto (igual en claro y oscuro) */
   --velo-video: linear-gradient(90deg, rgba(4, 15, 38, .88) 0%, rgba(4, 15, 38, .78) 50%, rgba(4, 15, 38, .62) 100%); /* foto de la entrada de noticia */
-  /* Capa del video del Home (hero centrado, 11-dic): más densa al centro, donde va el texto, y una franja arriba para el menú. */
-  --velo-hero: radial-gradient(ellipse 58% 50% at 50% 56%, rgba(4, 15, 38, .9) 0%, rgba(4, 15, 38, .78) 55%, rgba(4, 15, 38, .6) 100%),
-    linear-gradient(180deg, rgba(4, 15, 38, .6) 0%, rgba(4, 15, 38, 0) 18%);
-  --velo-hero-movil: linear-gradient(180deg, rgba(4, 15, 38, .8) 0%, rgba(4, 15, 38, .74) 18%, rgba(4, 15, 38, .74) 100%);
+  /* Capa del video del Home (foco a la izquierda, 11-dic): oscura solo hasta donde termina el texto (--velo-fin: borde de la
+     columna + 13,5 em del lema; quien la usa fija font-size: var(--fs-lema)) y transparente a la derecha; franja arriba para el menú. Medida sobre el video: frase azul >= 3:1. */
+  --velo-fin: calc(max(0px, 50% - var(--wrap) / 2) + var(--gutter) + 13.5em);
+  --velo-hero: linear-gradient(90deg, rgba(4, 15, 38, .9) 0, rgba(4, 15, 38, .84) var(--velo-fin), rgba(4, 15, 38, .4) calc(var(--velo-fin) + 160px), rgba(4, 15, 38, 0) calc(var(--velo-fin) + 400px)),
+    linear-gradient(180deg, rgba(4, 15, 38, .5) 0%, rgba(4, 15, 38, 0) 16%);
+  --velo-hero-movil: linear-gradient(0deg, rgba(4, 15, 38, .9) 0%, rgba(4, 15, 38, .76) 52%, rgba(4, 15, 38, .2) 80%),
+    linear-gradient(180deg, rgba(4, 15, 38, .5) 0%, rgba(4, 15, 38, 0) 16%);
   --sombra-card: 0 14px 32px -12px rgba(0, 0, 0, .22); /* tarjeta al pasar el cursor */
   --sombra-panel: 0 -20px 60px rgba(0, 0, 0, .35);     /* panel que sube (ficha) */
 
