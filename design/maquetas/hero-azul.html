@@ -1,0 +1,184 @@
+<!-- Maqueta (11-dic-2026): hero del Inicio sin líneas, sin naranja y con la letra de «ingenieros».
+     Pedido de Juan David: ver la distribución de la información en el hero, sin líneas (fuera la cota de arriba, el divisor
+     vertical y el subrayado del botón secundario), el naranja pasa a azul y una parte de la frase toma la estética de la
+     palabra «ingenieros» del logo. El logo usa una letra propia (sin archivo de fuente); se comparan tres fuentes libres
+     (OFL) parecidas: A Audiowide, B Zen Dots, C Righteous. Se cargan de Google Fonts solo en esta maqueta; en el sitio se
+     alojarían reducidas como las demás. El tono de azul se elige arriba (los oscuros no se leen sobre el velo).
+     Póster real (primer cuadro del video), tokens de design/tokens.css y CSS de Hero.astro. Abrir con doble clic. -->
+<!DOCTYPE html>
+<html lang="es" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero en azul con la letra del logo · maqueta</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Zen+Dots&family=Righteous&display=swap">
+<style>
+@font-face{font-family:"Poppins";font-weight:500;src:url("../../public/fonts/poppins-500.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;src:url("../../public/fonts/poppins-600.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-weight:700;src:url("../../public/fonts/poppins-700.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400 600;src:url("../../public/fonts/open-sans-var.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url("../../public/fonts/plex-mono-500.woff2") format("woff2")}
+:root{ color-scheme: light; --azul-lema: var(--azul-400); }
+*{box-sizing:border-box}
+body{margin:0;background:#E4E8EF;color:var(--hl-tinta);font:400 17px/1.6 var(--f)}
+h1,h2,h3,p{margin:0}
+.doc{max-width:1480px;margin:0 auto;padding:0 32px 80px}
+.doc-cab{padding:56px 0 8px}
+.doc-cab h1{font:700 36px/1.15 var(--f-titulo);letter-spacing:-.02em}
+.doc-cab p{max-width:80ch;color:#56606A;margin-top:12px}
+.sec{padding:48px 0 0}
+.sec>h2{font:700 28px/1.2 var(--f-titulo);letter-spacing:-.02em}
+.sec>h2::before{content:"";display:block;width:48px;height:4px;background:var(--azul-600);margin-bottom:16px}
+.sec>p{color:#56606A;max-width:80ch;margin-top:8px}
+.rotulo{display:flex;align-items:baseline;gap:12px;margin:28px 0 12px}
+.rotulo b{font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;padding:6px 9px;border-radius:3px;background:var(--azul-900);color:#fff}
+.rotulo span{font:600 18px/1.3 var(--f-titulo)}
+.rotulo em{font-style:normal;color:#56606A;font-size:15px}
+.mandos{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
+.mandos fieldset{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0;align-items:center}
+.mandos legend{float:left;margin-right:8px;font:600 15px var(--f-titulo)}
+.mandos label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #B3C5EC;border-radius:var(--radius);background:#fff;font:500 15px var(--f-titulo);cursor:pointer}
+.mandos label:has(input:checked){border-color:var(--azul-600);box-shadow:inset 0 0 0 1px var(--azul-600)}
+.mandos i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.repetir{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid #B3C5EC;border-radius:var(--radius);background:#fff;color:var(--azul-600);font:600 15px var(--f-titulo);cursor:pointer}
+
+/* ---------- Barra (contexto, con el logo completo) ---------- */
+.barra-m{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;justify-content:space-between;height:calc(var(--top-h) + var(--bar-h));padding:var(--top-h) var(--gutter) 0;color:#fff;font:600 15px var(--f-titulo)}
+.barra-m img{height:40px;width:auto;display:block}
+.barra-m nav{display:flex;gap:28px;opacity:.92}
+.movil .barra-m{height:var(--bar-h);padding-top:0}
+.movil .barra-m img{height:36px}
+.movil .barra-m nav{display:none}
+.movil .barra-m::after{content:"MENÚ";font:500 13px "IBM Plex Mono",monospace;letter-spacing:.06em;padding:10px 12px;border:1px solid rgba(255,255,255,.4);border-radius:var(--radius)}
+
+/* ---------- Hero: CSS de Hero.astro, sin cota, sin divisor y sin naranja ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:max(560px, min(860px, 100svh));display:flex;align-items:flex-end;background:var(--azul-900);color:var(--hl-blanco);border-radius:6px}
+.hero-poster{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transform-origin:60% 50%;animation:acercar 26s ease-in-out infinite alternate}
+@keyframes acercar{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.hero-velo{position:absolute;inset:0;z-index:-1;background:var(--velo-hero)}
+.hero-txt{width:100%;max-width:var(--wrap);margin-inline:auto;box-sizing:border-box;padding:calc(var(--top-h) + var(--bar-h) + var(--s6)) var(--gutter) var(--s7);display:grid;grid-template-columns:7fr 5fr;column-gap:var(--s7);align-items:end}
+.lema{margin:0;font:var(--fw-subtitle) var(--fs-lema)/1.1 var(--f-titulo);letter-spacing:-.02em}
+.lema .l{display:block;overflow:hidden;padding-bottom:.08em}
+.lema .l>span{display:inline-block}
+.sub{margin:0;max-width:42ch;color:var(--azul-100);font:var(--fw-text) var(--fs-lema-datos)/1.6 var(--f)}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s4)}
+.btn{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;padding:0 var(--s4);border-radius:var(--radius);font:var(--fw-boton) var(--fs-boton) var(--f-titulo);text-decoration:none;transition:background-color var(--t-rapido) ease, color var(--t-rapido) ease}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:var(--stroke-icono);stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-rapido) var(--ease-izaje)}
+.btn:hover svg{transform:translateX(5px)}
+/* Principal: azul de marca lleno (antes contorno blanco que se llenaba de naranja); secundario: texto con flecha, sin subrayado. */
+.principal{background:var(--azul-600);color:var(--hl-blanco)}
+.principal:hover{background:var(--azul-500)}
+.linea{padding-inline:var(--s1);color:var(--hl-blanco)}
+.linea:hover{color:var(--azul-200)}
+html.js .lema .l>span{animation:lema-iza .9s var(--ease-izaje) both;animation-delay:calc(var(--i) * .12s)}
+html.js .hero-der{animation:aparece var(--t-izaje) var(--ease-izaje) .45s both}
+@keyframes lema-iza{from{transform:translateY(105%)}}
+@keyframes aparece{from{opacity:0;transform:translateY(12px)}}
+
+/* La frase final en azul con la letra del logo. Cada fuente con su tamaño para que el renglón mida parecido. */
+.lema .fin>span{color:var(--azul-lema);letter-spacing:0;font-weight:400}
+.f-a .lema .fin>span{font-family:"Audiowide";font-size:.86em}
+.f-b .lema .fin>span{font-family:"Zen Dots";font-size:.8em}
+.f-c .lema .fin>span{font-family:"Righteous";font-size:1em}
+
+/* Celular (390 × 760): reglas de Hero.astro para < 760 px, forzadas dentro del marco */
+.trio{display:grid;grid-template-columns:repeat(3, 390px);gap:32px;justify-content:start}
+.movil{--fs-lema:30px;--fs-lema-datos:16px;--top-h:0px;--gutter:20px;width:390px}
+.movil .hero{min-height:760px;height:760px;border-radius:24px;border:8px solid #14181C}
+.movil .hero-velo{background:var(--velo-hero-movil)}
+.movil .hero-txt{grid-template-columns:1fr;row-gap:var(--s4);padding-bottom:var(--s5)}
+.movil .hero-poster{object-position:50% 50%}
+
+.reco{margin-top:24px;max-width:1100px;padding:20px 24px;background:#fff;border:1px solid #D5DBE3;border-left:4px solid var(--azul-600)}
+.reco b{font-family:var(--f-titulo)}
+.reco ul{margin:8px 0 0;padding-left:20px}
+@media (prefers-reduced-motion: reduce){
+  .hero-poster{animation:none}
+  html.js .lema .l>span, html.js .hero-der{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="doc">
+  <header class="doc-cab">
+    <h1>Hero del Inicio: sin líneas, en azul y con la letra del logo</h1>
+    <p>Misma distribución que hoy (anclado abajo: lema a la izquierda; subtítulo y botones a la derecha), con tres cambios: <strong>sin líneas</strong> (fuera la cota de arriba, el divisor vertical y el subrayado de «Cotice su proyecto»), <strong>sin naranja</strong> (la última frase pasa a azul y el botón principal se llena de azul de marca) y <strong>«Transformamos industrias.» con una letra parecida a la de «ingenieros»</strong> del logo. El logo usa una letra propia que no existe como fuente, así que se comparan las tres fuentes libres que más se le acercan.</p>
+    <div class="mandos">
+      <fieldset>
+        <legend>Azul de la frase</legend>
+        <label><input type="radio" name="azul" value="var(--azul-400)" checked><i style="background:var(--azul-400)"></i>Azul 400</label>
+        <label><input type="radio" name="azul" value="var(--azul-300)"><i style="background:var(--azul-300)"></i>Azul 300</label>
+        <label><input type="radio" name="azul" value="var(--hl-trazo)"><i style="background:var(--hl-trazo)"></i>Azul trazo</label>
+      </fieldset>
+      <button class="repetir" type="button" id="repetir">↻ Repetir la entrada</button>
+    </div>
+  </header>
+
+  <section class="sec">
+    <h2>1 · Escritorio</h2>
+    <div class="rotulo"><b>A</b><span>Audiowide</span><em>La más parecida: ancha, redondeada, la «e» abierta como en el logo</em></div>
+    <div class="f-a" data-hero></div>
+    <div class="rotulo"><b>B</b><span>Zen Dots</span><em>Más ancha y pesada, más «industrial»; se lee como logotipo</em></div>
+    <div class="f-b" data-hero></div>
+    <div class="rotulo"><b>C</b><span>Righteous</span><em>Más suave y angosta; se aleja algo del logo pero se lee mejor en frases largas</em></div>
+    <div class="f-c" data-hero></div>
+  </section>
+
+  <section class="sec">
+    <h2>2 · Celular (390 px)</h2>
+    <div class="trio">
+      <div><div class="rotulo"><b>A</b><span>Audiowide</span></div><div class="movil f-a" data-hero></div></div>
+      <div><div class="rotulo"><b>B</b><span>Zen Dots</span></div><div class="movil f-b" data-hero></div></div>
+      <div><div class="rotulo"><b>C</b><span>Righteous</span></div><div class="movil f-c" data-hero></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>3 · Lectura</h2>
+    <div class="reco"><b>Recomendación: A · Audiowide con Azul 400.</b> Es la que más se parece a «ingenieros» y hace eco directo con el logo de la barra sin competir con él; el Azul 400 se distingue del blanco sin perder el tono de marca (contraste de 3,4:1 en la parte más clara del velo a 4,4:1 en la más oscura: cumple para texto grande). Si se quiere más fuerza, Azul 300 (5,5:1 a 7,2:1).
+      <ul>
+        <li>Lo que no se copia del logo: las «i» sin punto. Se leería raro y los lectores de pantalla las pronunciarían mal.</li>
+        <li>En el sitio, la fuente se alojaría reducida a las letras que usa la frase (unos 10-15 KB), dentro del presupuesto.</li>
+        <li>Al quitar el naranja del hero queda solo la marca de «Inicio» en el menú; si se quiere, también pasa a azul.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<template id="hero">
+  <section class="hero">
+    <img class="hero-poster" src="../../src/assets/generales/hero-video.jpg" alt="">
+    <div class="hero-velo"></div>
+    <div class="barra-m"><img src="../../src/assets/marca/logo-hl-ingenieros.png" alt="HL Ingenieros"><nav><span>Inicio</span><span>Quiénes somos</span><span>Qué hacemos</span><span>Cómo lo hacemos</span><span>Con quién lo hacemos</span><span>Contáctanos</span></nav></div>
+    <div class="hero-txt">
+      <h1 class="lema">
+        <span class="l" style="--i:0"><span>Integramos proyectos.</span></span>
+        <span class="l" style="--i:1"><span>Construimos confianza.</span></span>
+        <span class="l fin" style="--i:2"><span>Transformamos industrias.</span></span>
+      </h1>
+      <div class="hero-der">
+        <p class="sub">Desde 1968 integramos procura y construcción en proyectos de misión crítica para minería y cemento: arranques limpios que impulsan la región.</p>
+        <div class="acciones">
+          <a class="btn principal" href="#">Conozca qué hacemos<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn linea" href="#">Cotice su proyecto<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+  const tpl = document.getElementById('hero');
+  document.querySelectorAll('[data-hero]').forEach((d) => d.append(tpl.content.cloneNode(true)));
+  document.querySelectorAll('input[name="azul"]').forEach((r) => r.addEventListener('change', () => {
+    document.documentElement.style.setProperty('--azul-lema', r.value);
+  }));
+  document.getElementById('repetir').addEventListener('click', () => {
+    document.documentElement.classList.remove('js');
+    void document.body.offsetWidth;
+    document.documentElement.classList.add('js');
+  });
+</script>
+</body>
+</html>
