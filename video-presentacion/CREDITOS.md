@@ -5,4 +5,4 @@
 - **Tipografías** (copiadas del sitio, SIL Open Font License 1.1): Poppins (Indian Type Foundry), Open Sans (Steve Matteson / Google) e IBM Plex Mono (IBM).
 - **Motor:** Lemo-Opuscar (`~/lemo-opuscar`, versión 439b98a), estilo Blueprint adaptado como estilo propio «Web HL».
 - **Marca:** monograma HL, logo de Grupo HL y mapa de presencia propios del Grupo HL (`src/assets/marca/`, `src/lib/mapa-presencia.ts`, a partir de Natural Earth, dominio público).
-- **Contenido:** solo lo que publica el sitio (Planta Columbus, 7 países, desde 1968). Sin capturas de pantalla ni datos privados.
+- **Contenido:** solo lo que publica el sitio (Planta Columbus, 7 países, desde 1968). La escena 1 usa tres capturas del sitio público actual (hlingenieros.com/inicio/, 11-dic-2026), sin nombres de personas. Sin datos privados.

@@ -56,5 +56,12 @@
       "estado": "revisada"
     }
   ],
-  "ajustes": []
+  "ajustes": [
+    {
+      "fecha": "2026-12-11",
+      "pedido": "Un solo logo HL en el cierre (sobraba la insignia de abajo); escena 1 sin «2019» ni «se quedó en el tiempo»: capturas del sitio actual y un mensaje de potenciarlo",
+      "cambiaGuion": false,
+      "estado": "hecho"
+    }
+  ]
 }

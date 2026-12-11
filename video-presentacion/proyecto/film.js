@@ -14,7 +14,7 @@ const lerp = (a, b, k) => a + (b - a) * k;
 
 // Escenas (fronteras en compases)
 export const ESC = [
-  { id: 'escena-1', n: 1, desde: bar(0), hasta: bar(2), titulo: 'Un sitio de 2019', sub: 'Se quedó en el tiempo' },
+  { id: 'escena-1', n: 1, desde: bar(0), hasta: bar(2), titulo: 'Nuestro sitio actual', sub: 'Era momento de potenciarlo' },
   { id: 'escena-2', n: 2, desde: bar(2), hasta: bar(4), titulo: 'Renovamos nuestro sitio', sub: 'El nuevo sitio del Grupo HL' },
   { id: 'escena-3', n: 3, desde: bar(4), hasta: bar(7), titulo: 'Una identidad clara', sub: 'Azul, naranja y lenguaje de plano' },
   { id: 'escena-4', n: 4, desde: bar(7), hasta: bar(9), titulo: 'Seis secciones, un recorrido', sub: 'Del inicio al contacto' },
@@ -53,7 +53,7 @@ export function camAt(t) {
   const z = K[K.length - 1]; return { x: z[1], y: z[2], z: z[3] };
 }
 
-let MONO = null, MAPA = null, LOGO = null;
+let MONO = null, MAPA = null, LOGO = null, ACTUAL = [];
 export async function cargar() {
   const m = await (await fetch('assets/monograma.json')).json();
   const s = 1080 / m.vb, ox = 1750 - 540, oy = 2350 - 540;     // monograma de Ø 1080 centrado en (1750, 2350)
@@ -84,9 +84,10 @@ export async function cargar() {
   MAPA = { puntos, sc, obras: orden.filter(i => centros[i]).map(i => { const q = centros[i]; return [tx + (q[0] / q[2] - x0) * sc, ty + (q[1] / q[2] - y0) * sc]; }), centro: null };
   MAPA.centro = MAPA.obras[0];
   LOGO = new Image(); LOGO.src = 'assets/logo-placa.png'; await LOGO.decode();
+  ACTUAL = await Promise.all([1, 2, 3].map(async n => { const i = new Image(); i.src = `assets/sitio-actual-${n}.jpg`; await i.decode(); return i; }));
 }
 
-// ---------- Escena 1: el plano de 2019, en papel de calco encima de la hoja nueva ----------
+// ---------- Escena 1: el sitio actual, en copias sobre papel de calco encima de la hoja nueva ----------
 function calco(t) {
   const lift = e3(P(t, 4.2, .95));
   if (lift >= 1) return;
@@ -118,23 +119,18 @@ function calco(t) {
     const w = o.measureText(str).width, x0 = al === 'center' ? -w / 2 : 0;
     o.save(); o.beginPath(); o.rect(x - cx + x0 - 10, y - cy - sz * 1.3, (w + 20) * u, sz * 2); o.clip(); o.fillText(str, x - cx, y - cy); o.restore();
   };
-  // el sitio viejo, en alambre gris: ventana, menú, portada, contadores en cero y pie
-  const d0 = P(t, 0, 1.0);
-  L([[1500, 900], [5700, 900], [5700, 3350], [1500, 3350], [1500, 900]], d0);
-  L([[1500, 1060], [5700, 1060]], P(t, .3, .5));
-  for (let i = 0; i < 6; i++) L([[3300 + i * 380, 980], [3560 + i * 380, 980]], P(t, .45 + i * .05, .3), 6);
-  L([[1650, 1180], [5550, 1180], [5550, 2050], [1650, 2050], [1650, 1180]], P(t, .5, .6));
-  L([[1650, 1180], [5550, 2050]], P(t, .7, .5), 2, '#C9D2E0'); L([[5550, 1180], [1650, 2050]], P(t, .7, .5), 2, '#C9D2E0');
-  T('52 AÑOS', 2700, 1700, 230, '#8A949B', 700, FONT.titulo, P(t, 2.14, .4));
-  for (let i = 0; i < 3; i++) T('0', 2300 + i * 1300, 2550, 240, '#8A949B', 700, FONT.titulo, P(t, 1.07 + i * .09, .2), 'center');
-  for (let i = 0; i < 3; i++) L([[1950 + i * 1300, 2680], [2650 + i * 1300, 2680]], P(t, 1.07 + i * .09, .3), 4, '#C9D2E0');
-  L([[1500, 3000], [5700, 3000]], P(t, .9, .5));
-  T('© 2019', 3600, 3220, 90, '#8A949B', 500, FONT.mono, P(t, 3.21, .3), 'center');
-  // marcas de revisión en naranja (--signal sobre claro): lo que quedó congelado
-  const nube = (x, y, rx, ry, u) => { if (u <= 0) return; const pts = []; const n = 120; for (let i = 0; i <= n * u; i++) { const a = i / n * Math.PI * 2 - 2.4; const w = 1 + .035 * Math.abs(Math.sin(a * 9)); pts.push([x + Math.cos(a) * rx * w, y + Math.sin(a) * ry * w]); } L(pts, 1, 7, '#E2541F'); };
-  nube(3600, 2510, 1750, 260, P(t, 1.25, .55));
-  nube(3600, 1625, 1080, 230, P(t, 2.32, .55));
-  nube(3600, 3190, 520, 130, P(t, 3.39, .4));
+  // el sitio actual: tres copias que llegan una por compás, a color, con borde de papel y sin sombra
+  const COPIAS = [[2350, 1700, -.035, .35], [4700, 1850, .03, 1.07], [3500, 2720, -.012, 2.14]];
+  COPIAS.forEach(([x, y, r, t0], i) => {
+    const u = e3(P(t, t0, .45)); if (u <= 0) return; const img = ACTUAL[i];
+    const w = 2400, h = w * img.height / img.width, m = 28, sc = 1.04 - .04 * u;
+    o.save(); o.translate(x - cx, y - cy - 60 * (1 - u)); o.rotate(r); o.scale(sc, sc); o.globalAlpha = u;
+    o.fillStyle = '#FFFFFF'; o.fillRect(-w / 2 - m, -h / 2 - m, w + 2 * m, h + 2 * m);
+    o.drawImage(img, -w / 2, -h / 2, w, h);
+    o.strokeStyle = '#C9D2E0'; o.lineWidth = 3; o.strokeRect(-w / 2 - m, -h / 2 - m, w + 2 * m, h + 2 * m);
+    o.restore(); o.globalAlpha = 1;
+  });
+  T('HLINGENIEROS.COM  ·  VERSIÓN ACTUAL', 1510, 900, 56, '#8A949B', 500, FONT.mono, P(t, 2.7, .5));
   // título de la escena, escrito sobre el calco
   T(ESC[0].titulo, 1500, 610, 150, C.tinta, 700, FONT.titulo, P(t, .25, .75));
   T(ESC[0].sub, 1510, 760, 80, C.gris, 400, FONT.texto, P(t, .85, .55));
@@ -161,9 +157,9 @@ function rotulo(t) {
     text('Nuevo sitio web', 425, 3410, { size: 46, font: FONT.titulo, weight: 600, u: P(t, 7.7, .4), nib: false });
     text('ES · EN', 425, 3540, { size: 46, font: FONT.titulo, weight: 600, u: P(t, 7.8, .3), nib: false });
     const rv = P(t, 7.9, .3);
-    text('0 · 2019', 425, 3670, { size: 40, font: FONT.mono, weight: 500, c: C.tenue, u: rv, nib: false });
-    line([[420, 3655], [640, 3655]], { w: LW.det, u: P(t, 8.1, .25), c: C.naranja, nib: false });
-    text('1 · NUEVO', 680, 3670, { size: 40, font: FONT.mono, weight: 500, u: P(t, 8.25, .3), nib: false });
+    text('0 · ACTUAL', 425, 3670, { size: 40, font: FONT.mono, weight: 500, c: C.tenue, u: rv, nib: false });
+    line([[420, 3655], [670, 3655]], { w: LW.det, u: P(t, 8.1, .25), c: C.naranja, nib: false });
+    text('1 · NUEVO', 710, 3670, { size: 40, font: FONT.mono, weight: 500, u: P(t, 8.25, .3), nib: false });
   }
   if (a > 0) {   // letras del monograma caladas en el rótulo
     const m = MONO.letras.map(p => xf(p.map(([x, y]) => [(x - 1750) / 1080 * 84, (y - 2350) / 1080 * 84]), 225, 3265));

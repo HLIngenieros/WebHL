@@ -23,4 +23,4 @@ MP4=$(ls -t "$AQUI/proyecto"/*.mp4 2>/dev/null | head -1)
 [ -n "$MP4" ] || { echo "build.sh no dejó ningún MP4 en $AQUI/proyecto" >&2; exit 1; }
 cp "$MP4" "$AQUI/salida/sin-logo.mp4"
 echo "== 2/2 Entrega"
-bash "$SKILL/scripts/entregar.sh" "$AQUI/salida/sin-logo.mp4" "$AQUI" "$SLUG" "$@"
+bash "$SKILL/scripts/entregar.sh" "$AQUI/salida/sin-logo.mp4" "$AQUI" "$SLUG" --insignia-hasta 37.4 "$@"

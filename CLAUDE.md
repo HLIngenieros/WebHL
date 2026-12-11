@@ -433,7 +433,7 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     [video-presentacion/](video-presentacion/). Pedido de Juan David: **sin pantallazos**, un anuncio de la renovación que deje clara
     la identidad. Opuscar con Blueprint adaptado (estilo propio «Web HL», guardado en `~/lemo-my-styles/web-hl/`): una sola hoja
     de plano azul noche, 9 escenas, 40,07 s, «Technology Corporate» de 12,964 a 53,0 s; cierre con «Web HL» escrito y placa blanca
-    trazada con cotas para el logo (sin sombra). Salidas: `web-hl-presentacion.mp4` (19,8 MB), el liviano (5,9 MB) y el póster;
+    trazada con cotas para el logo (sin sombra). Ajuste del 11-dic: un solo logo en el cierre (la insignia se desvanece) y escena 1 «Nuestro sitio actual · Era momento de potenciarlo» con capturas del sitio actual (sin «2019»). Salidas: `web-hl-presentacion.mp4` (23,9 MB), el liviano (6,7 MB) y el póster;
     copiados a `media/web-hl.*` de la maqueta de WebID&TI. Se rearma con `bash video-presentacion/construir.sh`. **Falta (Juan David):**
     agregar `v: 'media/web-hl.mp4'` a la entrada de `PROJECTS` en la maqueta (el póster aún no tiene campo).
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es

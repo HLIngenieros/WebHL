@@ -5,8 +5,8 @@
 ## Resultado
 
 - **Archivos:**
-  - `web-hl-presentacion.mp4`: 40,07 s, 1920×1080, 30 fps, H.264 yuv420p (bt709) y AAC, −13,9 LUFS, 19,8 MB.
-  - `web-hl-presentacion-liviano.mp4`: para el sitio y la intranet, CRF 26 y `+faststart`, 5,9 MB.
+  - `web-hl-presentacion.mp4`: 40,07 s, 1920×1080, 30 fps, H.264 yuv420p (bt709) y AAC, −13,9 LUFS, 23,9 MB. La insignia de Grupo HL se desvanece desde 37,4 s (`--insignia-hasta`), para que el cierre muestre un solo logo.
+  - `web-hl-presentacion-liviano.mp4`: para el sitio y la intranet, CRF 26 y `+faststart`, 6,7 MB.
   - `web-hl-poster.jpg`.
 - **Cómo se rearma:** `bash construir.sh` (Opuscar en `~/lemo-opuscar`; render de 1.202 cuadros en ~80 s). Estilo propio guardado en `~/lemo-my-styles/web-hl/`.
 - **Copia en la maqueta del sitio:** `media/web-hl.mp4` y `media/web-hl.jpg`. Línea que hay que agregar a la entrada de `PROJECTS`: `v: 'media/web-hl.mp4'`.
@@ -15,6 +15,7 @@
 
 | Fecha | Pedido | Qué cambió |
 |---|---|---|
+| 2026-12-11 | «En la última escena quedan dos logos de HL»; «el contexto del 2019, decirlo diferente, poner fotos del actual y no decir que se quedó en el tiempo, sino que necesitaba ser potenciado» | La insignia se desvanece al empezar el cierre (opción nueva `--insignia-hasta` de `entregar.sh`). Escena 1: «Nuestro sitio actual» / «Era momento de potenciarlo» con tres capturas del sitio público actual (`assets/sitio-actual-1..3.jpg`, tomadas el 11-dic; recortada la miniatura con el nombre de una persona) en lugar del alambre y las marcas; rótulo «0 · ACTUAL» |
 | 2026-12-11 | (Al aprobar el cierre) Arreglar el cruce de la barra naranja con el título de atrás y la sombra del logo | El velo del cierre tapa de verdad el centro (el degradado radial dejaba sin pintar su círculo interior), la barra sube 12 px y el logo va aplanado sobre blanco (`assets/logo-placa.png`, sin sombra) |
 | 2026-12-10 | (En la pausa) «La última escena me parece super plana; de resto me gusta; preservar el dinamismo» | Cierre sin modo claro: plano completo en azul, «Web HL» escrito y placa blanca trazada con cotas para el logo |
 | 2026-12-10 | (Antes de la pausa) «Que el video no muestre pantallazos del sistema, sino una forma de anunciar que renovamos el sitio, y dejar clara la identidad» | Se descartaron las capturas y HyperFrames; el motor pasa a Opuscar con Blueprint adaptado a la identidad del sitio |
@@ -24,7 +25,7 @@
 Anunciar que el Grupo HL renovó su sitio web y dejar clara la identidad del sitio nuevo, sin mostrar pantallazos. Debe coincidir con la entrada del portafolio: «El nuevo sitio bilingüe del Grupo HL, con un agente propio para atender consultas.»
 
 Ideas que deben quedar:
-1. El sitio anterior quedó en 2019; este es nuevo («Renovamos nuestro sitio»).
+1. El sitio actual cumplió su papel y era momento de potenciarlo («Renovamos nuestro sitio»), sin hablar de 2019 ni ridiculizarlo.
 2. La identidad: monograma HL, azul #003399 y naranja #FF6633, Poppins, Open Sans y Plex Mono, y el lenguaje de plano (retícula, ejes con burbuja, cotas, rótulo).
 3. Lo que trae: seis secciones, obras en mapa, español e inglés, un agente que responde citando la fuente y una puerta para cada visitante.
 
@@ -50,8 +51,8 @@ El boceto con los cuadros de estilo es `guion-grafico.html`, en esta carpeta.
 
 | # | Tiempo | Título | Subtítulo | Acción | Puente a la siguiente |
 |---|---|---|---|---|---|
-| 1 | 0–4,29 s | Un sitio de 2019 | Se quedó en el tiempo | Papel de calco con el sitio viejo en alambre gris; marcas naranjas en «0 0 0», «52 AÑOS» y «© 2019» | El calco se levanta en la entrada fuerte |
-| 2 | 4,29–8,57 s | Renovamos nuestro sitio | El nuevo sitio del Grupo HL | Línea de centro, burbujas de eje, encabezado, cota «DESDE 1968» y rótulo con REV. 2019 tachada | La cámara baja a la figura 1 |
+| 1 | 0–4,29 s | Nuestro sitio actual | Era momento de potenciarlo | Papel de calco con tres copias a color del sitio actual (portada, Sectores y Proyectos en ejecución), una por compás, y la etiqueta «HLINGENIEROS.COM · VERSIÓN ACTUAL» | El calco se levanta en la entrada fuerte |
+| 2 | 4,29–8,57 s | Renovamos nuestro sitio | El nuevo sitio del Grupo HL | Línea de centro, burbujas de eje, encabezado, cota «DESDE 1968» y rótulo con «REV. 0 · ACTUAL» tachada y «1 · NUEVO» | La cámara baja a la figura 1 |
 | 3 | 8,57–15,0 s | Una identidad clara | Azul, naranja y lenguaje de plano | El monograma se dibuja en orden de dibujante; muestras de color y las tres fuentes | Travelín hasta el plano del sitio |
 | 4 | 15,0–19,29 s | Seis secciones, un recorrido | Del inicio al contacto | Seis módulos, uno por tiempo, y la línea estructural naranja | Grúa al mapa |
 | 5 | 19,29–23,57 s | Nuestras obras, en mapa | Siete países con obra | Tierra en punteado sin fronteras; 7 puntos naranjas que laten | Acercamiento al lema |
