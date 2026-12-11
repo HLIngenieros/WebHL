@@ -450,8 +450,8 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
   - **Hero a la izquierda (11-dic, tarde; maqueta `design/maquetas/hero-estructura.html`):** se probó la B (centrado) y Juan David
     pidió volver a la izquierda con menos velo y buena lectura (opción A). Lema, subtítulo y botones en una columna a la izquierda,
     centrada en el alto, sin cota ni divisor y sin naranja: la última frase en `--azul-300`, el botón principal en `--azul-600` y el
-    secundario como texto con flecha. `--velo-hero` oscuro solo hasta el final del texto (`--velo-fin`, en em del lema) y
-    transparente a la derecha, más una sombra suave en el texto; contraste medido sobre 4 cuadros del video en 1024-1920 px:
+    secundario como texto con flecha. `--velo-hero` oscuro hasta el final del texto (`--velo-fin`, en em del lema) y se
+    disuelve en curva suave (smoothstep en 14 em, sin corte visible) hasta quedar transparente a la derecha, más una sombra suave en el texto; contraste medido sobre 4 cuadros del video en 1024-1920 px:
     frase azul ≥ 4,9:1, blanco ≥ 13:1. Guía visual 3.3. Se descartó la letra parecida a «ingenieros» (`hero-azul.html`). Demo
     actualizada.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es

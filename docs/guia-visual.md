@@ -327,7 +327,7 @@ cambio de fuente); el Home no, porque le quitaban ancho de banda al póster (2-d
 - **3.3 (2026-12-11):** hero del Home con foco a la izquierda (maqueta `design/maquetas/hero-estructura.html`, opción A,
   tras probar la B centrada): lema, subtítulo y botones en una columna a la izquierda, centrada en el alto; sin cota ni
   divisor; la última frase en `--azul-300` y el botón principal en `--azul-600` (el hero ya no lleva naranja). `--velo-hero`
-  oscuro solo hasta el final del texto (`--velo-fin`, en em del lema) y transparente a la derecha, con sombra suave en el texto
+  oscuro hasta el final del texto (`--velo-fin`, en em del lema) y luego se disuelve en curva suave (smoothstep en 14 em, sin corte visible) hasta quedar transparente a la derecha, con sombra suave en el texto
   (excepción a "sin sombras"); medido sobre el video, la frase azul queda en ≥ 4,9:1. En el móvil, texto abajo y velo desde abajo.
 - **3.1 (2026-12-02):** hero del Home anclado abajo (maqueta `design/maquetas/hero-proporciones.html`, opción B): cota a lo
   ancho, lema a la izquierda (7/12, Poppins 600, 76 → 52 px, última frase en naranja) y, tras una línea fina, subtítulo en

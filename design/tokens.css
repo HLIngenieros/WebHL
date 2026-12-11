@@ -52,11 +52,23 @@
   --grid: rgba(0, 51, 153, .07); /* retícula de fondo */
   --trazo-foto: #FFFFFF;   /* trazo sobre foto (igual en claro y oscuro) */
   --velo-video: linear-gradient(90deg, rgba(4, 15, 38, .88) 0%, rgba(4, 15, 38, .78) 50%, rgba(4, 15, 38, .62) 100%); /* foto de la entrada de noticia */
-  /* Capa del video del Home (foco a la izquierda, 11-dic): oscura solo hasta donde termina el texto (--velo-fin: borde de la
-     columna + 13,5 em del lema; quien la usa fija font-size: var(--fs-lema)) y transparente a la derecha; franja arriba para el menú. Medida sobre el video: frase azul >= 3:1. */
+  /* Capa del video del Home (foco a la izquierda, 11-dic): oscura hasta donde termina el texto (--velo-fin: borde de la
+     columna + 13,5 em del lema; quien la usa fija font-size: var(--fs-lema)) y se disuelve en curva suave (smoothstep en 14 em) hasta quedar transparente a la derecha; franja arriba para el menú. Medida sobre el video: frase azul >= 3:1. */
   --velo-fin: calc(max(0px, 50% - var(--wrap) / 2) + var(--gutter) + 13.5em);
-  --velo-hero: linear-gradient(90deg, rgba(4, 15, 38, .9) 0, rgba(4, 15, 38, .84) var(--velo-fin), rgba(4, 15, 38, .4) calc(var(--velo-fin) + 160px), rgba(4, 15, 38, 0) calc(var(--velo-fin) + 400px)),
-    linear-gradient(180deg, rgba(4, 15, 38, .5) 0%, rgba(4, 15, 38, 0) 16%);
+  --velo-hero: linear-gradient(90deg,
+      rgba(4, 15, 38, .88) 0,
+      rgba(4, 15, 38, .860) calc(var(--velo-fin) - 2em),
+      rgba(4, 15, 38, .836) calc(var(--velo-fin) - .6em),
+      rgba(4, 15, 38, .771) calc(var(--velo-fin) + .8em),
+      rgba(4, 15, 38, .674) calc(var(--velo-fin) + 2.2em),
+      rgba(4, 15, 38, .557) calc(var(--velo-fin) + 3.6em),
+      rgba(4, 15, 38, .430) calc(var(--velo-fin) + 5em),
+      rgba(4, 15, 38, .303) calc(var(--velo-fin) + 6.4em),
+      rgba(4, 15, 38, .186) calc(var(--velo-fin) + 7.8em),
+      rgba(4, 15, 38, .089) calc(var(--velo-fin) + 9.2em),
+      rgba(4, 15, 38, .024) calc(var(--velo-fin) + 10.6em),
+      rgba(4, 15, 38, .000) calc(var(--velo-fin) + 12em)),
+    linear-gradient(180deg, rgba(4, 15, 38, .5) 0%, rgba(4, 15, 38, .32) 6%, rgba(4, 15, 38, .14) 12%, rgba(4, 15, 38, .04) 17%, rgba(4, 15, 38, 0) 22%);
   --velo-hero-movil: linear-gradient(0deg, rgba(4, 15, 38, .9) 0%, rgba(4, 15, 38, .76) 52%, rgba(4, 15, 38, .2) 80%),
     linear-gradient(180deg, rgba(4, 15, 38, .5) 0%, rgba(4, 15, 38, 0) 16%);
   --sombra-card: 0 14px 32px -12px rgba(0, 0, 0, .22); /* tarjeta al pasar el cursor */
