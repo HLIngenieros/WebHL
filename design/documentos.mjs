@@ -48,7 +48,7 @@ const ruta = (k, lang) => RUTAS[k][lang];
 
 const T = {
   es: {
-    grupo: 'Grupo HL', antes: 'antes HL Ingenieros', razon: 'HL Ingenieros S.A.', anios: 'años', desde: 'desde', paises: 'países con obra', proyectosN: 'proyectos en el portafolio',
+    grupo: 'HL Ingenieros', antes: '', razon: 'HL Ingenieros S.A.', anios: 'años', desde: 'desde', paises: 'países con obra', proyectosN: 'proyectos en el portafolio',
     rev: 'Rev.', hoja: 'Hoja', cliente: 'Cliente', lugar: 'Lugar', tipo: 'Tipo de proyecto', capacidades: 'Capacidades', rol: 'Rol de HL', duracion: 'Duración', hh: 'Horas hombre',
     roles: { contratista: 'Contratista', subcontratista: 'Subcontratista', consorcio: 'Consorcio' },
     portafolio: ['Portafolio', 'de proyectos'], portafolioTxt: (n) => `${n} proyectos ready-to-build de misión crítica para la minería, el cemento y otros sectores, con su cliente, alcance y cifras.`,
@@ -58,13 +58,13 @@ const T = {
     capacidadesTxt: 'Procura y cuatro disciplinas de construcción y montaje, integradas bajo un solo responsable.',
     certT: 'Certificaciones', presencia: 'Presencia en la región', sedesT: 'Sedes', contacto: 'Contacto', referencias: 'Proyectos de referencia', ejemplo: 'Ejemplo',
     politica: ['Política de', 'gestión integral'], compromisos: 'Nos comprometemos con', cimiento: 'Base', cubierta: 'Sistema',
-    reglas: ['Reglas de Oro HSE', 'y PIENSA®'], reglasTxt: 'Diez reglas que todo trabajador del Grupo HL conoce y aplica, y la metodología con que se enseñan.', piensaT: 'PIENSA®',
+    reglas: ['Reglas de Oro HSE', 'y PIENSA®'], reglasTxt: 'Diez reglas que todo trabajador de HL Ingenieros conoce y aplica, y la metodología con que se enseñan.', piensaT: 'PIENSA®',
     directorio: ['Sedes', 'y contacto'], directorioTxt: 'Dónde estamos y a qué canal escribir según su solicitud.', telefono: 'Teléfono', direccion: 'Dirección',
     canales: 'Canales en línea', canal: [['Cotizaciones y proyectos', 'contacto'], ['Proveedores', 'proveedores'], ['Trabaje con nosotros', 'trabaje'], ['Vacantes', 'vacantes'], ['Buzón ético · confidencial', 'buzon']],
     correo: 'Correo general', publicado: `Contenido publicado en ${URL_SITIO}`, mas: 'Más en',
   },
   en: {
-    grupo: 'Grupo HL', antes: 'formerly HL Ingenieros', razon: 'HL Ingenieros S.A.', anios: 'years', desde: 'since', paises: 'countries with projects', proyectosN: 'projects in the portfolio',
+    grupo: 'HL Ingenieros', antes: '', razon: 'HL Ingenieros S.A.', anios: 'years', desde: 'since', paises: 'countries with projects', proyectosN: 'projects in the portfolio',
     rev: 'Rev.', hoja: 'Sheet', cliente: 'Client', lugar: 'Location', tipo: 'Project type', capacidades: 'Capabilities', rol: "HL's role", duracion: 'Duration', hh: 'Man-hours',
     roles: { contratista: 'Contractor', subcontratista: 'Subcontractor', consorcio: 'Consortium' },
     portafolio: ['Project', 'portfolio'], portafolioTxt: (n) => `${n} mission-critical ready-to-build projects for mining, cement and other sectors, with their client, scope and figures.`,
@@ -74,7 +74,7 @@ const T = {
     capacidadesTxt: 'Procurement and four construction and installation disciplines, integrated under a single point of responsibility.',
     certT: 'Certifications', presencia: 'Presence in the region', sedesT: 'Offices', contacto: 'Contact', referencias: 'Reference projects', ejemplo: 'Example',
     politica: ['Integrated', 'management policy'], compromisos: 'We are committed to', cimiento: 'Foundation', cubierta: 'System',
-    reglas: ['HSE Golden Rules', 'and PIENSA®'], reglasTxt: 'Ten rules every Grupo HL worker knows and applies, and the method used to teach them.', piensaT: 'PIENSA®',
+    reglas: ['HSE Golden Rules', 'and PIENSA®'], reglasTxt: 'Ten rules every HL Ingenieros worker knows and applies, and the method used to teach them.', piensaT: 'PIENSA®',
     directorio: ['Offices', 'and contact'], directorioTxt: 'Where we are and which channel to use for your request.', telefono: 'Phone', direccion: 'Address',
     canales: 'Online channels', canal: [['Quotes and projects', 'contacto'], ['Suppliers', 'proveedores'], ['Careers', 'trabaje'], ['Jobs', 'vacantes'], ['Ethics line · confidential', 'buzon']],
     correo: 'General email', publicado: `Content published at ${URL_SITIO}`, mas: 'More at',
@@ -212,7 +212,7 @@ const portada = (lang, titulo, lead, codigo, foto) => `
           <div><b>${proyectos.length}</b><span class="et">${T[lang].proyectosN}</span></div>
         </div>
         <p class="lema">${eslogan(lang)}</p>
-        <p class="et legal">${T[lang].grupo}, ${T[lang].antes} · ${T[lang].razon} · ${URL_SITIO}</p>
+        <p class="et legal">${T[lang].razon} · ${URL_SITIO}</p>
       </div>
     </div>
   </div>`;
@@ -351,7 +351,7 @@ for (const pieza of PIEZAS) {
     await p.pdf({
       path: join(SALIDA, pieza.carpeta, archivo), format: 'A4', printBackground: true, preferCSSPageSize: true,
       displayHeaderFooter: true, headerTemplate: '<span></span>',
-      footerTemplate: `<div style="width:100%;font-family:'Open Sans',Arial,sans-serif;font-size:7px;color:#56606A;padding:0 16mm;display:flex;justify-content:space-between"><span>Grupo HL · ${esc(pieza.titulo[lang])} · ${URL_SITIO}</span><span>${T[lang].hoja} <span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+      footerTemplate: `<div style="width:100%;font-family:'Open Sans',Arial,sans-serif;font-size:7px;color:#56606A;padding:0 16mm;display:flex;justify-content:space-between"><span>HL Ingenieros · ${esc(pieza.titulo[lang])} · ${URL_SITIO}</span><span>${T[lang].hoja} <span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
     });
     await p.close();
     filas.push({ carpeta: pieza.carpeta, archivo, titulo: pieza.titulo[lang], idioma: lang.toUpperCase(), area: pieza.area, desc: pieza.desc[lang] });

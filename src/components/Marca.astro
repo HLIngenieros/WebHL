@@ -1,12 +1,13 @@
 ---
-// Marca (11-dic): logo oficial de HL Ingenieros en negativo (texto y círculo blancos, HL azul), sacado de
-// `logoof.png` sin su sombra. Va en la cabecera y el pie, que son azul noche en los dos temas.
-// El alto lo da --marca-mono (el círculo ocupa todo el alto del logo).
-import logo from '../assets/marca/logo-hl-ingenieros.png';
+// Marca (11-dic): monograma oficial de HL Ingenieros (círculo blanco, HL en #0B509E), como en la app web.
+// Va solo, sin "ingenieros s.a.", en la cabecera y el pie, que son azul noche en los dos temas. Vector en línea.
+// El alto lo da --marca-mono.
+import svg from '../assets/marca/monograma-oficial.svg?raw';
+const limpio = svg.replace(/<!--[\s\S]*?-->\s*/, '').replace('<svg ', '<svg class="marca" focusable="false" ');
 ---
-<img class="marca" src={logo.src} width={logo.width} height={logo.height} alt="HL Ingenieros" decoding="async" />
+<Fragment set:html={limpio} />
 
 <style>
-  /* Espacio libre = altura del círculo (guía §2.2): lo garantiza el margen de quien la contiene. */
-  .marca { display: block; height: var(--marca-mono); width: auto; flex: none; }
+  /* Espacio libre = altura del monograma (guía §2.2): lo garantiza el margen de quien la contiene. */
+  :global(svg.marca) { display: block; width: var(--marca-mono); height: var(--marca-mono); flex: none; }
 </style>

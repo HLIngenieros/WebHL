@@ -112,28 +112,28 @@ test('el botón Menú se abre con Espacio y anuncia su estado', async ({ page })
   await expect(boton).toHaveAttribute('aria-expanded', 'false');
 });
 
-// Marca (11-dic): logo oficial de HL Ingenieros (antes, monograma + "GRUPO HL" provisional).
+// Marca (11-dic): monograma oficial de HL Ingenieros (antes, monograma + "GRUPO HL" provisional).
 test.describe('marca con el monograma', () => {
   const VIEWBOX = '0 0 97.13 97.13';
 
-  test('la barra lleva el logo oficial de HL Ingenieros, sin el cuadro provisional', async ({ page }) => {
+  test('la barra lleva el monograma oficial de HL Ingenieros, en vector', async ({ page }) => {
     await page.goto('/nosotros/');
     const logo = page.locator('header.barra a.logo');
-    await expect(logo.locator('img.marca')).toHaveAttribute('alt', 'HL Ingenieros');
-    await expect(logo.locator('img.marca')).toBeVisible();
+    await expect(logo.locator(`svg.marca[viewBox="${VIEWBOX}"]`)).toHaveAttribute('aria-label', 'HL Ingenieros');
+    await expect(logo.locator('svg.marca')).toBeVisible();
     await expect(page.locator('.logo-hl')).toHaveCount(0);
   });
 
   test('el logo mide al menos 24 px de alto', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/nosotros/');
-    const alto = await page.locator('header.barra a.logo img.marca').evaluate((e) => e.getBoundingClientRect().height);
+    const alto = await page.locator('header.barra a.logo svg.marca').evaluate((e) => e.getBoundingClientRect().height);
     expect(alto).toBeGreaterThanOrEqual(24);
   });
 
   test('el favicon es el monograma en vector', () => {
     const svg = fs.readFileSync('public/favicon.svg', 'utf8');
-    expect(svg).toContain('#003399');
+    expect(svg).toContain('#0B509E');
     expect(svg).toContain('<path');
     expect(svg).not.toContain('<text');
   });

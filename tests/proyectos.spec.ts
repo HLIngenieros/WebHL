@@ -481,7 +481,7 @@ test.describe('explorador de proyectos', () => {
 test.describe('accesibilidad de F2 (Lighthouse)', () => {
   test('el nombre del logo está en el nombre accesible del enlace', async ({ page }) => {
     await page.goto('/proyectos/');
-    const visible = await page.locator('a.logo img').getAttribute('alt');
+    const visible = await page.locator('a.logo svg.marca').getAttribute('aria-label');
     expect(visible).toBe('HL Ingenieros');
     expect(await page.locator('a.logo').getAttribute('aria-label')).toContain(visible);
   });
