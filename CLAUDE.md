@@ -439,8 +439,8 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
   - **Marca HL Ingenieros y Con quién (11-dic):** logo oficial en cabecera y pie y nombre HL Ingenieros en textos visibles (ver D1);
     Con quién lo hacemos abre con Noticias y luego Gente que cumple (sin el doble relleno entre las dos); «Leer →» siempre visible
     al pie de las tarjetas de noticias (oculto dejaba un hueco). Video: transición del calco más corta y recta, el encabezado se
-    escribe durante la salida, y marca HL Ingenieros (subtítulos, rótulo y logo oficial en un marco trazado en el cierre). Pendiente:
-    nada. Después (11-dic): cabecera y pie solo con el monograma oficial, 12 PDF regenerados con la marca HL Ingenieros y publicados en
+    escribe durante la salida, y marca HL Ingenieros (subtítulos, rótulo y logo oficial en un marco trazado en el cierre).
+    Después (11-dic): cabecera y pie solo con el monograma oficial, 12 PDF regenerados con la marca HL Ingenieros y publicados en
     `public/documentos/`, y demo actualizada con `npm run demo`. 202 pruebas de pantallas + 168.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
