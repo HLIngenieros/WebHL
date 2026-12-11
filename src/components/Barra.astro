@@ -32,7 +32,7 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
 
   <div class="barra-in">
     <a class="logo" href={ruta('inicio', lang)} aria-label="HL Ingenieros, inicio">
-      <Marca />
+      <Marca completo />
     </a>
 
     <nav id="nav-principal" aria-label={t(lang, 'menu')}>
@@ -51,7 +51,7 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
 
   <div id="menu-movil" popover aria-label={t(lang, 'menu')}>
     <div class="menu-cab">
-      <Marca />
+      <Marca completo />
       <button type="button" class="cerrar" popovertarget="menu-movil" popovertargetaction="hide">{t(lang, 'cerrar')}</button>
     </div>
     <nav aria-label={t(lang, 'menu')}>
@@ -154,7 +154,12 @@ const actual = (k: string) => (k === activa ? 'page' : undefined);
     max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); box-sizing: content-box;
     height: var(--bar-h); display: flex; align-items: center; gap: var(--s5);
   }
-  .logo { display: flex; align-items: center; color: var(--hl-blanco); text-decoration: none; margin-right: auto; }
+  .logo { display: flex; flex: none; align-items: center; color: var(--hl-blanco); text-decoration: none; margin-right: auto; }
+  .logo :global(img.marca-completa) { max-width: none; }
+  /* Logo completo (11-dic) en pantallas angostas: el botón de tema sale de la barra (sigue en el pie del menú) y, bajo
+     380 px, el logo baja a 32 px de alto para caber junto a "Menú" sin deformarse. */
+  @media (max-width: 429px) { .herramientas .tema { display: none; } }
+  @media (max-width: 379px) { .logo :global(img.marca-completa) { height: 32px; } }
 
   /* Solo el inicio: fija y transparente sobre el hero; al bajar, sube --top-h y queda solo la barra principal. */
   .barra[data-inmersa] { position: fixed; top: 0; left: 0; right: 0; transition: background-color var(--t-aparece) ease, box-shadow var(--t-aparece) ease, transform var(--t-aparece) var(--ease-plano); }

@@ -112,23 +112,28 @@ test('el botón Menú se abre con Espacio y anuncia su estado', async ({ page })
   await expect(boton).toHaveAttribute('aria-expanded', 'false');
 });
 
-// Marca (11-dic): monograma oficial de HL Ingenieros (antes, monograma + "GRUPO HL" provisional).
-test.describe('marca con el monograma', () => {
+// Marca (11-dic): la barra lleva el logo completo de HL Ingenieros (monograma + "ingenieros s.a."); el pie, el monograma.
+test.describe('marca de HL Ingenieros', () => {
   const VIEWBOX = '0 0 97.13 97.13';
 
-  test('la barra lleva el monograma oficial de HL Ingenieros, en vector', async ({ page }) => {
+  test('la barra lleva el logo completo de HL Ingenieros y el pie el monograma en vector', async ({ page }) => {
     await page.goto('/nosotros/');
-    const logo = page.locator('header.barra a.logo');
-    await expect(logo.locator(`svg.marca[viewBox="${VIEWBOX}"]`)).toHaveAttribute('aria-label', 'HL Ingenieros');
-    await expect(logo.locator('svg.marca')).toBeVisible();
-    await expect(page.locator('.logo-hl')).toHaveCount(0);
+    const logo = page.locator('header.barra a.logo img.marca-completa');
+    await expect(logo).toHaveAttribute('alt', 'HL Ingenieros');
+    await expect(logo).toBeVisible();
+    expect(await logo.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+    await expect(page.locator(`footer a svg.marca[viewBox="${VIEWBOX}"]`)).toHaveAttribute('aria-label', 'HL Ingenieros');
   });
 
-  test('el logo mide al menos 24 px de alto', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 740 });
+  test('el logo mide al menos 24 px de alto y cabe con los botones en 320 px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/nosotros/');
-    const alto = await page.locator('header.barra a.logo svg.marca').evaluate((e) => e.getBoundingClientRect().height);
-    expect(alto).toBeGreaterThanOrEqual(24);
+    const logo = await page.locator('header.barra a.logo img').boundingBox();
+    const menu = await page.locator('#boton-menu').boundingBox();
+    expect(logo!.height).toBeGreaterThanOrEqual(24);
+    expect(logo!.width / logo!.height).toBeCloseTo(1602 / 300, 1); // sin deformarse
+    expect(logo!.x + logo!.width).toBeLessThan(menu!.x);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
 
   test('el favicon es el monograma en vector', () => {

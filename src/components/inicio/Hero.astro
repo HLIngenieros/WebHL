@@ -2,9 +2,10 @@
 // Hero del Inicio (guía v3.1 §8 y §9; flujograma v8, fichas 1.1-1.3; maqueta hero-proporciones, opción B, 2-dic): anclado
 // abajo para que el video mande. Una cota de plano encima; a la izquierda el slogan en tres frases (la última en naranja), a la
 // derecha el subtítulo y los dos botones (Qué hacemos con contorno blanco · Cotizar). Capa --velo-hero (densa abajo, franja arriba para el menú). El póster es el LCP; el video (sitio.video) se agrega después del evento load, solo en escritorio,
-// sin movimiento reducido ni ahorro de datos. Sin video, el póster hace un acercamiento lento.
+// sin movimiento reducido ni ahorro de datos. El póster es el primer cuadro del video (11-dic), así el fundido no salta; sin video
+// (celular, movimiento reducido), el póster hace un acercamiento lento.
 import { getImage } from 'astro:assets';
-import poster from '../../assets/proyectos/planta-columbus/1.jpg';
+import poster from '../../assets/generales/hero-video.jpg';
 import { frases } from '../../lib/inicio';
 import type { Lang } from '../../i18n/rutas';
 import { t } from '../../i18n/ui';

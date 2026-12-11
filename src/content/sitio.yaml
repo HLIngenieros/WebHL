@@ -11,8 +11,9 @@
   # Textos del flujograma v8 (plan V, V-2): opción A de cada ficha hasta que el comité llene la hoja de decisión
   # (fichas validadas del 4-dic-2026 al 5-feb-2027). Pasar a `aprobados` cuando estén confirmados y traducidos.
   textos: provisional
-  # Video del Home (pendiente): archivos en public/video/.
-  # video: { mp4: /video/inicio.mp4, webm: /video/inicio.webm }
+  # Video del Home (11-dic): toma aérea de obra entregada por Juan David (videohero.MP4, 4K, 47 s), tramo 20-44 s en bucle
+  # con fundido de 1 s, 1920 × 1080 sin audio. Original en insumos/entrada/2026-12-11/. Póster: su primer cuadro.
+  video: { mp4: /video/inicio.mp4, webm: /video/inicio.webm }
   # Empresas del grupo (D1: falta decidir cuáles se muestran). Ninguna se publica hasta `aprobada: true`.
   # Megacranes y Aktino ya salieron del grupo (20-oct): no se incluyen. HL Infraestructura ejecuta las obras y
   # tendrá el protagonismo (falta su información); HL Panamá y HL Rental siguen, con protagonismo muy reducido.
