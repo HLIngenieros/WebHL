@@ -1,0 +1,209 @@
+<!-- Maqueta (11-dic-2026): tres estructuras para el hero del Inicio.
+     Pedido de Juan David tras hero-azul.html: sin la fuente nueva (vuelve Poppins), sin líneas, sin naranja (la última frase
+     en azul) y estructuras distintas a la de hoy (anclado abajo en dos columnas):
+       A · Foco a la izquierda: una columna a la izquierda, centrada en el alto; velo de izquierda a derecha, la obra respira.
+       B · Al centro: lema, subtítulo y botones centrados, como portada; velo parejo.
+       C · Panel partido: panel azul noche liso con el texto a la izquierda y el video limpio (sin velo) a la derecha.
+     Póster real (primer cuadro del video), tokens de design/tokens.css. Abrir con doble clic. -->
+<!DOCTYPE html>
+<html lang="es" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estructura del hero · maqueta</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+@font-face{font-family:"Poppins";font-weight:500;src:url("../../public/fonts/poppins-500.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;src:url("../../public/fonts/poppins-600.woff2") format("woff2")}
+@font-face{font-family:"Poppins";font-weight:700;src:url("../../public/fonts/poppins-700.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400 600;src:url("../../public/fonts/open-sans-var.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url("../../public/fonts/plex-mono-500.woff2") format("woff2")}
+:root{ color-scheme: light; --azul-lema: var(--azul-400); }
+*{box-sizing:border-box}
+body{margin:0;background:#E4E8EF;color:var(--hl-tinta);font:400 17px/1.6 var(--f)}
+h1,h2,h3,p{margin:0}
+.doc{max-width:1480px;margin:0 auto;padding:0 32px 80px}
+.doc-cab{padding:56px 0 8px}
+.doc-cab h1{font:700 36px/1.15 var(--f-titulo);letter-spacing:-.02em}
+.doc-cab p{max-width:80ch;color:#56606A;margin-top:12px}
+.sec{padding:48px 0 0}
+.sec>h2{font:700 28px/1.2 var(--f-titulo);letter-spacing:-.02em}
+.sec>h2::before{content:"";display:block;width:48px;height:4px;background:var(--azul-600);margin-bottom:16px}
+.rotulo{display:flex;align-items:baseline;gap:12px;margin:28px 0 12px}
+.rotulo b{font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;padding:6px 9px;border-radius:3px;background:var(--azul-900);color:#fff}
+.rotulo span{font:600 18px/1.3 var(--f-titulo)}
+.rotulo em{font-style:normal;color:#56606A;font-size:15px}
+.mandos{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
+.mandos fieldset{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0;align-items:center}
+.mandos legend{float:left;margin-right:8px;font:600 15px var(--f-titulo)}
+.mandos label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #B3C5EC;border-radius:var(--radius);background:#fff;font:500 15px var(--f-titulo);cursor:pointer}
+.mandos label:has(input:checked){border-color:var(--azul-600);box-shadow:inset 0 0 0 1px var(--azul-600)}
+.mandos i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.repetir{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid #B3C5EC;border-radius:var(--radius);background:#fff;color:var(--azul-600);font:600 15px var(--f-titulo);cursor:pointer}
+
+/* ---------- Barra (contexto, con el logo completo) ---------- */
+.barra-m{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;justify-content:space-between;height:calc(var(--top-h) + var(--bar-h));padding:var(--top-h) var(--gutter) 0;color:#fff;font:600 15px var(--f-titulo)}
+.barra-m img{height:40px;width:auto;display:block}
+.barra-m nav{display:flex;gap:28px;opacity:.92}
+.movil .barra-m{height:var(--bar-h);padding-top:0}
+.movil .barra-m img{height:36px}
+.movil .barra-m nav{display:none}
+.movil .barra-m::after{content:"MENÚ";font:500 13px "IBM Plex Mono",monospace;letter-spacing:.06em;padding:10px 12px;border:1px solid rgba(255,255,255,.4);border-radius:var(--radius)}
+
+/* ---------- Base común (de Hero.astro): sin cota, sin divisor, sin naranja ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:max(560px, min(860px, 100svh));display:flex;background:var(--azul-900);color:var(--hl-blanco);border-radius:6px}
+.hero-foto{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-poster{width:100%;height:100%;object-fit:cover;display:block;transform-origin:60% 50%;animation:acercar 26s ease-in-out infinite alternate}
+@keyframes acercar{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.hero-velo{position:absolute;inset:0;z-index:-1}
+.hero-txt{width:100%;max-width:var(--wrap);margin-inline:auto;padding:calc(var(--top-h) + var(--bar-h) + var(--s6)) var(--gutter) var(--s7);display:flex;flex-direction:column}
+.lema{margin:0;font:var(--fw-subtitle) var(--fs-lema)/1.1 var(--f-titulo);letter-spacing:-.02em}
+.lema .l{display:block;overflow:hidden;padding-bottom:.06em}
+.lema .l>span{display:inline-block}
+.lema .fin>span{color:var(--azul-lema)}
+.sub{margin:var(--s4) 0 0;max-width:44ch;color:var(--azul-100);font:var(--fw-text) var(--fs-lema-datos)/1.6 var(--f)}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s5)}
+.btn{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;padding:0 var(--s4);border-radius:var(--radius);font:var(--fw-boton) var(--fs-boton) var(--f-titulo);text-decoration:none;transition:background-color var(--t-rapido) ease, color var(--t-rapido) ease}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:var(--stroke-icono);stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-rapido) var(--ease-izaje)}
+.btn:hover svg{transform:translateX(5px)}
+.principal{background:var(--azul-600);color:var(--hl-blanco)}
+.principal:hover{background:var(--azul-500)}
+.linea{padding-inline:var(--s1);color:var(--hl-blanco)}
+.linea:hover{color:var(--azul-200)}
+html.js .lema .l>span{animation:lema-iza .9s var(--ease-izaje) both;animation-delay:calc(var(--i) * .12s)}
+html.js .sub, html.js .acciones{animation:aparece var(--t-izaje) var(--ease-izaje) .45s both}
+@keyframes lema-iza{from{transform:translateY(105%)}}
+@keyframes aparece{from{opacity:0;transform:translateY(12px)}}
+
+/* ---------- A · Foco a la izquierda ---------- */
+.e-izq .hero-velo{background:
+  linear-gradient(180deg, rgba(4,15,38,.55) 0, rgba(4,15,38,0) 160px),
+  linear-gradient(90deg, rgba(4,15,38,.94) 0%, rgba(4,15,38,.84) 40%, rgba(4,15,38,.35) 66%, rgba(4,15,38,0) 84%)}
+.e-izq .hero-txt{justify-content:center}
+.e-izq .bloque{max-width:690px}
+.e-izq .lema{font-size:56px}
+
+/* ---------- B · Al centro ---------- */
+.e-centro .hero-velo{background:
+  radial-gradient(ellipse 58% 50% at 50% 56%, rgba(4,15,38,.9) 0%, rgba(4,15,38,.78) 55%, rgba(4,15,38,.6) 100%),
+  linear-gradient(180deg, rgba(4,15,38,.5) 0, rgba(4,15,38,0) 160px)}
+.e-centro .hero-txt{justify-content:center;align-items:center;text-align:center}
+.e-centro .bloque{display:flex;flex-direction:column;align-items:center}
+.e-centro .lema{font-size:60px}
+.e-centro .sub{max-width:52ch}
+.e-centro .acciones{justify-content:center}
+
+/* ---------- C · Panel partido ---------- */
+.e-panel .hero{display:grid;grid-template-columns:6fr 6fr}
+.e-panel .hero-foto{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1}
+.e-panel .hero-velo{inset:0 0 auto;height:160px;z-index:1;background:linear-gradient(180deg, rgba(4,15,38,.6), rgba(4,15,38,0))}
+.e-panel .hero-txt{grid-column:1;grid-row:1;max-width:none;margin:0;background:var(--azul-900);justify-content:flex-end;padding-inline:var(--s7) var(--s6)}
+.e-panel .lema{font-size:44px}
+.e-panel .sub{max-width:38ch}
+
+/* ---------- Celular (390 × 760), forzado dentro del marco ---------- */
+.trio{display:grid;grid-template-columns:repeat(3, 390px);gap:32px;justify-content:start}
+.movil{--fs-lema:30px;--fs-lema-datos:16px;--top-h:0px;--gutter:20px;width:390px}
+.movil .hero{min-height:760px;height:760px;border-radius:24px;border:8px solid #14181C}
+.movil .lema{font-size:30px}
+.movil .hero-txt{padding-bottom:var(--s5)}
+.movil.e-izq .hero-velo{background:var(--velo-hero-movil)}
+.movil.e-izq .hero-txt{justify-content:flex-end}
+.movil.e-centro .hero-velo{background:rgba(4,15,38,.74)}
+.movil.e-panel .hero{grid-template-columns:1fr;grid-template-rows:40% 60%}
+.movil.e-panel .hero-foto{grid-column:1;grid-row:1}
+.movil.e-panel .hero-txt{grid-column:1;grid-row:2;padding:var(--s5) var(--gutter);justify-content:center}
+.movil.e-panel .hero{grid-template-columns:1fr}
+
+.reco{margin-top:24px;max-width:1100px;padding:20px 24px;background:#fff;border:1px solid #D5DBE3;border-left:4px solid var(--azul-600)}
+.reco b{font-family:var(--f-titulo)}
+.reco ul{margin:8px 0 0;padding-left:20px}
+@media (prefers-reduced-motion: reduce){
+  .hero-poster{animation:none}
+  html.js .lema .l>span, html.js .sub, html.js .acciones{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="doc">
+  <header class="doc-cab">
+    <h1>Tres estructuras para el hero del Inicio</h1>
+    <p>Con Poppins, sin líneas y sin naranja: la última frase en azul y el botón principal en azul de marca. Cambia la <strong>distribución</strong>: A pone el foco a la izquierda, B al centro y C parte el hero en un panel de texto y el video limpio. El tono de la frase azul se elige aquí:</p>
+    <div class="mandos">
+      <fieldset>
+        <legend>Azul de la frase</legend>
+        <label><input type="radio" name="azul" value="var(--azul-400)" checked><i style="background:var(--azul-400)"></i>Azul 400</label>
+        <label><input type="radio" name="azul" value="var(--azul-300)"><i style="background:var(--azul-300)"></i>Azul 300</label>
+        <label><input type="radio" name="azul" value="var(--hl-trazo)"><i style="background:var(--hl-trazo)"></i>Azul trazo</label>
+      </fieldset>
+      <button class="repetir" type="button" id="repetir">↻ Repetir la entrada</button>
+    </div>
+  </header>
+
+  <section class="sec">
+    <h2>1 · Escritorio</h2>
+    <div class="rotulo"><b>A</b><span>Foco a la izquierda</span><em>Una columna centrada en el alto; el velo se abre hacia la derecha y la obra respira</em></div>
+    <div class="e-izq" data-hero></div>
+    <div class="rotulo"><b>B</b><span>Al centro</span><em>Como portada: todo centrado sobre un velo parejo</em></div>
+    <div class="e-centro" data-hero></div>
+    <div class="rotulo"><b>C</b><span>Panel partido</span><em>Texto en un panel azul noche liso; el video a la derecha, sin velo</em></div>
+    <div class="e-panel" data-hero></div>
+  </section>
+
+  <section class="sec">
+    <h2>2 · Celular (390 px)</h2>
+    <div class="trio">
+      <div><div class="rotulo"><b>A</b><span>Izquierda</span></div><div class="movil e-izq" data-hero></div></div>
+      <div><div class="rotulo"><b>B</b><span>Centro</span></div><div class="movil e-centro" data-hero></div></div>
+      <div><div class="rotulo"><b>C</b><span>Panel</span></div><div class="movil e-panel" data-hero></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>3 · Lectura</h2>
+    <div class="reco"><b>Recomendación: A · Foco a la izquierda.</b> Es la que mejor reparte: el texto se lee de un vistazo en un solo bloque y el video gana dos tercios de la pantalla sin velo encima.
+      <ul>
+        <li><b>B</b> es la más institucional y simétrica, pero tapa el centro de la toma (los tanques y la grúa) y obliga a un velo más denso.</li>
+        <li><b>C</b> es la más distinta y limpia (el video se ve tal cual), pero el hero se siente menos inmersivo y en el celular el video queda en una franja.</li>
+        <li>Con cualquiera, el cambio en el sitio es solo de <code>Hero.astro</code> (estructura, velo y colores); textos y video no cambian.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<template id="hero">
+  <section class="hero">
+    <div class="hero-foto"><img class="hero-poster" src="../../src/assets/generales/hero-video.jpg" alt=""></div>
+    <div class="hero-velo"></div>
+    <div class="barra-m"><img src="../../src/assets/marca/logo-hl-ingenieros.png" alt="HL Ingenieros"><nav><span>Inicio</span><span>Quiénes somos</span><span>Qué hacemos</span><span>Cómo lo hacemos</span><span>Con quién lo hacemos</span><span>Contáctanos</span></nav></div>
+    <div class="hero-txt">
+      <div class="bloque">
+        <h1 class="lema">
+          <span class="l" style="--i:0"><span>Integramos proyectos.</span></span>
+          <span class="l" style="--i:1"><span>Construimos confianza.</span></span>
+          <span class="l fin" style="--i:2"><span>Transformamos industrias.</span></span>
+        </h1>
+        <p class="sub">Desde 1968 integramos procura y construcción en proyectos de misión crítica para minería y cemento: arranques limpios que impulsan la región.</p>
+        <div class="acciones">
+          <a class="btn principal" href="#">Conozca qué hacemos<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn linea" href="#">Cotice su proyecto<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+  const tpl = document.getElementById('hero');
+  document.querySelectorAll('[data-hero]').forEach((d) => d.append(tpl.content.cloneNode(true)));
+  document.querySelectorAll('input[name="azul"]').forEach((r) => r.addEventListener('change', () => {
+    document.documentElement.style.setProperty('--azul-lema', r.value);
+  }));
+  document.getElementById('repetir').addEventListener('click', () => {
+    document.documentElement.classList.remove('js');
+    void document.body.offsetWidth;
+    document.documentElement.classList.add('js');
+  });
+</script>
+</body>
+</html>
