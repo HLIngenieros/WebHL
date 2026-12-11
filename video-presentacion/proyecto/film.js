@@ -83,7 +83,7 @@ export async function cargar() {
   const orden = ['co', 'pa', 'cr', 'gt', 'do', 'ec', 'bo'];
   MAPA = { puntos, sc, obras: orden.filter(i => centros[i]).map(i => { const q = centros[i]; return [tx + (q[0] / q[2] - x0) * sc, ty + (q[1] / q[2] - y0) * sc]; }), centro: null };
   MAPA.centro = MAPA.obras[0];
-  LOGO = new Image(); LOGO.src = 'assets/logo-grupo-hl-grande.png'; await LOGO.decode();
+  LOGO = new Image(); LOGO.src = 'assets/logo-placa.png'; await LOGO.decode();
 }
 
 // ---------- Escena 1: el plano de 2019, en papel de calco encima de la hoja nueva ----------
@@ -356,12 +356,12 @@ function recap(t) { const u = e3(P(t, 36.9, 1.0)); if (u > 0) line(RECAP, { w: L
 function cierre(t) {
   const v = e3(P(t, 37.6, .45)); if (v <= 0) return;
   const o = ov; o.setTransform(1, 0, 0, 1, 0, 0);
-  const vg = o.createRadialGradient(W / 2, 480, 120, W / 2, 480, 1150); vg.addColorStop(0, 'rgba(7,26,64,.94)'); vg.addColorStop(.45, 'rgba(7,26,64,.86)'); vg.addColorStop(1, 'rgba(7,26,64,.62)');
+  const vg = o.createRadialGradient(W / 2, 400, 0, W / 2, 400, 1150); vg.addColorStop(0, 'rgba(7,26,64,.97)'); vg.addColorStop(.3, 'rgba(7,26,64,.95)'); vg.addColorStop(.55, 'rgba(7,26,64,.86)'); vg.addColorStop(1, 'rgba(7,26,64,.62)');
   o.globalAlpha = v; o.fillStyle = vg; o.fillRect(0, 0, W, H); o.globalAlpha = 1;
   const px = 560, py = 450, pw = 800, ph = 330, cx = W / 2;
   // barra naranja de los títulos del sitio (48 × 4 a escala) y «Web HL» escrito con la punta
   const bu = e3(P(t, 37.7, .3));
-  if (bu > 0) { o.fillStyle = C.naranja; o.fillRect(cx - 48 * bu, 196, 96 * bu, 8); }
+  if (bu > 0) { o.fillStyle = C.naranja; o.fillRect(cx - 48 * bu, 184, 96 * bu, 8); }
   const esc = (str, y, font, col, ls, u) => {
     if (u <= 0) return; o.font = font; o.fillStyle = col; o.textAlign = 'center'; o.letterSpacing = ls;
     const w = o.measureText(str).width; o.save(); o.beginPath(); o.rect(cx - w / 2 - 8, y - 200, (w + 16) * u, 260); o.clip(); o.fillText(str, cx, y); o.restore(); o.letterSpacing = '0px';

@@ -1,22 +1,21 @@
 # Video de presentación de Web HL: diseño
 
-**Fecha:** 2026-12-10 · **Estado:** guion aprobado el 2026-12-10 salvo el cierre, replanteado ese día (falta verlo)
+**Fecha:** 2026-12-10 · **Estado:** entregado el 2026-12-11 (guion aprobado el 10-dic; cierre aprobado el 11-dic)
 
 ## Resultado
 
-*(Se llena al entregar.)*
-
 - **Archivos:**
-  - `web-hl-presentacion.mp4`: duración, 1920×1080, 30 fps, H.264 yuv420p y AAC, peso.
-  - `web-hl-presentacion-liviano.mp4`: para el sitio y la intranet, CRF 26 y `+faststart`, peso.
+  - `web-hl-presentacion.mp4`: 40,07 s, 1920×1080, 30 fps, H.264 yuv420p (bt709) y AAC, −13,9 LUFS, 19,8 MB.
+  - `web-hl-presentacion-liviano.mp4`: para el sitio y la intranet, CRF 26 y `+faststart`, 5,9 MB.
   - `web-hl-poster.jpg`.
-- **Cómo se rearma:** `bash construir.sh`.
+- **Cómo se rearma:** `bash construir.sh` (Opuscar en `~/lemo-opuscar`; render de 1.202 cuadros en ~80 s). Estilo propio guardado en `~/lemo-my-styles/web-hl/`.
 - **Copia en la maqueta del sitio:** `media/web-hl.mp4` y `media/web-hl.jpg`. Línea que hay que agregar a la entrada de `PROJECTS`: `v: 'media/web-hl.mp4'`.
 
 ### Rondas de ajustes
 
 | Fecha | Pedido | Qué cambió |
 |---|---|---|
+| 2026-12-11 | (Al aprobar el cierre) Arreglar el cruce de la barra naranja con el título de atrás y la sombra del logo | El velo del cierre tapa de verdad el centro (el degradado radial dejaba sin pintar su círculo interior), la barra sube 12 px y el logo va aplanado sobre blanco (`assets/logo-placa.png`, sin sombra) |
 | 2026-12-10 | (En la pausa) «La última escena me parece super plana; de resto me gusta; preservar el dinamismo» | Cierre sin modo claro: plano completo en azul, «Web HL» escrito y placa blanca trazada con cotas para el logo |
 | 2026-12-10 | (Antes de la pausa) «Que el video no muestre pantallazos del sistema, sino una forma de anunciar que renovamos el sitio, y dejar clara la identidad» | Se descartaron las capturas y HyperFrames; el motor pasa a Opuscar con Blueprint adaptado a la identidad del sitio |
 

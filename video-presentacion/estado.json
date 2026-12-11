@@ -5,10 +5,56 @@
     "nombre": "Web HL",
     "entrada": "Web HL"
   },
-  "fase": "pausa",
-  "motor": null,
-  "estilo": null,
-  "aprobacion": null,
-  "escenas": [],
+  "fase": "entregado",
+  "motor": "opuscar",
+  "estilo": "web-hl",
+  "aprobacion": {
+    "fecha": "2026-12-11",
+    "motor": "opuscar",
+    "estilo": "web-hl",
+    "pista": "technology-corporate",
+    "tramo": [
+      12.964,
+      53
+    ]
+  },
+  "escenas": [
+    {
+      "id": "escena-1",
+      "estado": "revisada"
+    },
+    {
+      "id": "escena-2",
+      "estado": "revisada"
+    },
+    {
+      "id": "escena-3",
+      "estado": "revisada"
+    },
+    {
+      "id": "escena-4",
+      "estado": "revisada"
+    },
+    {
+      "id": "escena-5",
+      "estado": "revisada"
+    },
+    {
+      "id": "escena-6",
+      "estado": "revisada"
+    },
+    {
+      "id": "escena-7",
+      "estado": "revisada"
+    },
+    {
+      "id": "escena-8",
+      "estado": "revisada"
+    },
+    {
+      "id": "escena-9",
+      "estado": "revisada"
+    }
+  ],
   "ajustes": []
 }
