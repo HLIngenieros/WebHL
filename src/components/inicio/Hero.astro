@@ -1,7 +1,7 @@
 ---
-// Hero del Inicio (guía v3.1 §8 y §9; flujograma v8, fichas 1.1-1.3; maqueta hero-proporciones, opción B, 2-dic): anclado
-// abajo para que el video mande. Una cota de plano encima; a la izquierda el slogan en tres frases (la última en naranja), a la
-// derecha el subtítulo y los dos botones (Qué hacemos con contorno blanco · Cotizar). Capa --velo-hero (densa abajo, franja arriba para el menú). El póster es el LCP; el video (sitio.video) se agrega después del evento load, solo en escritorio,
+// Hero del Inicio (guía v3.3 §8 y §9; flujograma v8, fichas 1.1-1.3; maqueta hero-estructura, opción B, 11-dic): centrado, como
+// portada. El slogan en tres frases (la última en azul), el subtítulo y los dos botones (Qué hacemos en azul de marca · Cotizar),
+// sin líneas ni naranja. Capa --velo-hero (más densa al centro, donde va el texto; franja arriba para el menú). El póster es el LCP; el video (sitio.video) se agrega después del evento load, solo en escritorio,
 // sin movimiento reducido ni ahorro de datos. El póster es el primer cuadro del video (11-dic), así el fundido no salta; sin video
 // (celular, movimiento reducido), el póster hace un acercamiento lento.
 import { getImage } from 'astro:assets';
@@ -34,7 +34,6 @@ const jpg = await getImage({ src: poster, widths: [640, 960, 1200], sizes: '100v
   <div class="hero-velo" aria-hidden="true"></div>
   <span class="hero-umbral" aria-hidden="true"></span>
   <div class="hero-txt">
-    <span class="hero-cota" aria-hidden="true"></span>
     <h1 id="lema" class="lema">
       {lineas.map((l, i) => <><span class:list={['l', { fin: i === lineas.length - 1 }]} style={`--i:${i}`}><span>{l}</span></span>{' '}</>)}
     </h1>
@@ -106,45 +105,35 @@ const jpg = await getImage({ src: poster, widths: [640, 960, 1200], sizes: '100v
   .hero-umbral { position: absolute; left: 0; top: calc(var(--top-h) + var(--bar-h) + 40px); width: 1px; height: 1px; }
   .hero-velo { position: absolute; inset: 0; z-index: -1; background: var(--velo-hero); }
 
-  /* Anclado abajo: cota a lo ancho, lema (7/12) y, separados por una línea fina, subtítulo y botones (5/12). */
+  /* Centrado (opción B, 11-dic): lema, subtítulo y botones en una columna al centro, sin líneas. */
+  .hero { align-items: center; }
   .hero-txt {
     width: 100%; max-width: var(--wrap); margin-inline: auto; box-sizing: border-box;
     padding: calc(var(--top-h) + var(--bar-h) + var(--s6)) var(--gutter) var(--s7);
-    display: grid; grid-template-columns: 7fr 5fr; column-gap: var(--s6); align-items: end;
-  }
-  .hero-cota {
-    grid-column: 1 / -1; position: relative; height: 9px; margin-bottom: var(--s5);
-    border-inline: var(--border) solid color-mix(in srgb, var(--trazo-foto) 45%, transparent);
-  }
-  .hero-cota::before {
-    content: ""; position: absolute; inset: 4px 0 auto; border-top: var(--border) solid color-mix(in srgb, var(--trazo-foto) 30%, transparent);
-    transform-origin: left;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
   }
   .lema { margin: 0; font: var(--fw-subtitle) var(--fs-lema) / 1.1 var(--f-titulo); letter-spacing: -.02em; }
   .lema .l { display: block; overflow: hidden; padding-bottom: .06em; }
   .lema .l > span { display: inline-block; }
-  .lema .fin > span { color: var(--hl-naranja); }
-  .hero-der { padding-left: var(--s4); border-left: var(--border) solid color-mix(in srgb, var(--hl-blanco) 22%, transparent); }
-  .sub { margin: 0; max-width: 42ch; color: var(--azul-100); font: var(--fw-text) var(--fs-lema-datos) / 1.6 var(--f); }
-  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s4); }
-  /* Sobre azul noche: principal con contorno blanco que se llena de naranja al pasar (decisión del 3-dic, maqueta hero-boton:
-     el naranja queda en la última frase del lema); secundario como enlace subrayado en blanco (guía §7). */
+  .lema .fin > span { color: var(--azul-400); }
+  .hero-der { display: flex; flex-direction: column; align-items: center; margin-top: var(--s4); }
+  .sub { margin: 0; max-width: 52ch; color: var(--azul-100); font: var(--fw-text) var(--fs-lema-datos) / 1.6 var(--f); }
+  .acciones { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s5); }
+  /* Sin naranja ni líneas (11-dic): principal lleno de azul de marca; secundario como texto blanco con flecha. */
   .btn {
     display: inline-flex; align-items: center; gap: var(--s1); min-height: 48px; padding: 0 var(--s4); border-radius: var(--radius);
     font: var(--fw-boton) var(--fs-boton) var(--f-titulo); text-decoration: none; transition: background-color var(--t-rapido) ease, color var(--t-rapido) ease, box-shadow var(--t-rapido) ease;
   }
   .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: var(--stroke-icono); stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-rapido) var(--ease-izaje); }
   .btn:hover svg { transform: translateX(5px); }
-  .btn:focus-visible { outline: 2px solid var(--hl-naranja); outline-offset: 3px; }
-  .principal { color: var(--hl-blanco); box-shadow: inset 0 0 0 1.5px var(--hl-blanco); }
-  .principal:hover { background: var(--hl-naranja); color: var(--azul-900); box-shadow: none; }
-  .linea { padding-inline: var(--s1); border-radius: 0; color: var(--hl-blanco); box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--hl-blanco) 45%, transparent); }
-  .linea:hover { box-shadow: inset 0 -2px 0 var(--hl-naranja); }
+  .btn:focus-visible { outline: 2px solid var(--hl-blanco); outline-offset: 3px; }
+  .principal { background: var(--azul-600); color: var(--hl-blanco); }
+  .principal:hover { background: var(--azul-500); }
+  .linea { padding-inline: var(--s1); color: var(--hl-blanco); }
+  .linea:hover { color: var(--azul-200); }
   /* Izaje del H1: cada frase sube a su sitio; luego el subtítulo y los botones aparecen (solo transform y opacidad). */
   :global(html.js) .lema .l > span { animation: lema-iza .9s var(--ease-izaje) both; animation-delay: calc(var(--i) * .12s); }
   :global(html.js) .hero-der { animation: aparece var(--t-izaje) var(--ease-izaje) .45s both; }
-  :global(html.js) .hero-cota::before { animation: cota-traza var(--t-cota) var(--ease-plano) .2s both; }
-  @keyframes cota-traza { from { transform: scaleX(0); } }
   @keyframes lema-iza { from { transform: translateY(105%); } }
 
   .hero-pausa {
@@ -157,25 +146,23 @@ const jpg = await getImage({ src: poster, widths: [640, 960, 1200], sizes: '100v
   .hero-pausa .i-play, .hero.pausado .hero-pausa .i-pausa { display: none; }
   .hero.pausado .hero-pausa .i-play { display: inline; }
 
-  /* En el móvil, "Hablar con HL" ocupa el pie de la pantalla: el hero termina encima de él. En el móvil y en pantallas bajas
-     (celular en horizontal) todo va en una columna, abajo; arriba queda la obra. */
+  /* En el móvil, "Hablar con HL" ocupa el pie de la pantalla: el hero termina encima de él. Sigue centrado, con un velo parejo. */
   @media (max-width: 759.98px) {
     .hero { min-height: max(520px, calc(100svh - var(--bar-h))); }
     .hero-velo { background: var(--velo-hero-movil); }
   }
   @media (max-width: 759.98px), (max-height: 500px) {
-    .hero-txt { grid-template-columns: 1fr; row-gap: var(--s4); padding-bottom: var(--s5); }
-    .hero-cota { display: none; }
-    .hero-der { padding: var(--s3) 0 0; border-left: 0; border-top: var(--border) solid color-mix(in srgb, var(--hl-blanco) 22%, transparent); }
+    .hero-txt { padding-bottom: var(--s5); }
   }
   @media (max-height: 500px) {
     .hero { min-height: 0; }
+    .sub { max-width: 44ch; } /* no choca con "Hablar con HL", fijo abajo a la derecha */
     .hero-velo { background: var(--velo-hero-movil); }
     .hero-txt { padding-top: calc(var(--top-h) + var(--bar-h) + var(--s6)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero :global(.hero-poster) { animation: none; }
-    :global(html.js) .lema .l > span, :global(html.js) .hero-der, :global(html.js) .hero-cota::before { animation: none; }
+    :global(html.js) .lema .l > span, :global(html.js) .hero-der { animation: none; }
     .btn svg { transition: none; }
   }
 </style>

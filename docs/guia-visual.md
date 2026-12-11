@@ -1,6 +1,6 @@
 # Guía visual · Grupo HL
 
-Versión 3.2 · 2026-12-03 (Cómo lo hacemos como plano navegable; la identidad es la de la v2.0)
+Versión 3.3 · 2026-12-11 (hero del Inicio centrado, sin líneas ni naranja; la identidad es la de la v2.0)
 
 Cómo se ve y cómo se mueve el sitio del Grupo HL. Es la referencia obligatoria durante el desarrollo:
 si un componente nuevo no encaja en estas reglas, primero se ajusta la guía y luego el código.
@@ -202,8 +202,8 @@ Nunca sobre el video del Home.
   hover se marcan con una línea naranja de 2 px que se mide de izquierda a derecha. Sin botón de cotizar.
   Menú completo desde 1200 px; por debajo, logo + botón "Menú" (`popover` con barrido).
 - **Botones:** primario `--accent` con texto `--accent-ink`; sobre azul noche, relleno naranja con
-  `--hl-tinta` o borde blanco. En el hero del Inicio, borde blanco que se llena de naranja al pasar (3-dic, maqueta
-  `hero-boton`): el naranja del hero queda en la última frase del lema. Poppins 600, radio 4 px, flecha que avanza 5 px al pasar el cursor.
+  `--hl-tinta` o borde blanco. En el hero del Inicio (11-dic, maqueta `hero-estructura`), principal lleno de `--azul-600`
+  (`--azul-500` al pasar) y secundario como texto blanco con flecha, sin subrayado; el hero no lleva naranja. Poppins 600, radio 4 px, flecha que avanza 5 px al pasar el cursor.
 - **Chips y filtros:** radio 22 px, fondo `--paper`; activo en `--accent` con `--accent-ink`.
 - **Tarjeta de proyecto:** foto 3:2 a color con código en una placa azul noche, título, cliente y la
   cifra destacada; sube 4 px y gana `--sombra-card` al pasar el cursor; la foto se acerca un 5 %.
@@ -258,7 +258,7 @@ pestaña oculta.
 ## 9. Video, fotografía e iconos
 
 - **Video del Home:** 20–30 s en bucle, sin sonido, 1920 × 1080, MP4 H.264 + WebM, máx. 6 MB, con
-  póster AVIF (que es el LCP). Capa `--velo-hero` (azul casi negro, densa abajo y con una franja arriba para el menú; el centro queda limpio) para
+  póster AVIF (que es el LCP). Capa `--velo-hero` (azul casi negro, más densa al centro, donde va el texto, y con una franja arriba para el menú) para
   que el texto se lea. Botón visible de pausa. En móvil y con movimiento reducido se muestra el póster.
   Se carga después del evento `load`. Mientras no haya video, el póster con un acercamiento lento.
 - **Fotografía de obra:** real y reciente (2020 en adelante), personas con EPP, escala de los equipos.
@@ -324,6 +324,9 @@ cambio de fuente); el Home no, porque le quitaban ancho de banda al póster (2-d
   rombo y transversal punteada; filtro por óptica (chip naranja) y por etapa; panel con cabecera azul noche, Anterior/Siguiente
   dentro de la óptica y, sin JS, los detalles como lista. Solo roles de color: claro y oscuro salen de los tokens. Con quién lo
   hacemos queda en gente y noticias.
+- **3.3 (2026-12-11):** hero del Home centrado (maqueta `design/maquetas/hero-estructura.html`, opción B): lema, subtítulo
+  y botones en una columna al centro; sin cota ni divisor; la última frase en `--azul-400` y el botón principal en `--azul-600`
+  (el hero ya no lleva naranja). `--velo-hero` pasa a radial, más denso al centro; en el móvil, parejo.
 - **3.1 (2026-12-02):** hero del Home anclado abajo (maqueta `design/maquetas/hero-proporciones.html`, opción B): cota a lo
   ancho, lema a la izquierda (7/12, Poppins 600, 76 → 52 px, última frase en naranja) y, tras una línea fina, subtítulo en
   Open Sans (30 → 18 px) y los dos botones (el segundo como enlace subrayado); pausa arriba a la derecha. En el móvil y en
