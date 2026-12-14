@@ -52,23 +52,36 @@
   --grid: rgba(0, 51, 153, .07); /* retícula de fondo */
   --trazo-foto: #FFFFFF;   /* trazo sobre foto (igual en claro y oscuro) */
   --velo-video: linear-gradient(90deg, rgba(4, 15, 38, .88) 0%, rgba(4, 15, 38, .78) 50%, rgba(4, 15, 38, .62) 100%); /* foto de la entrada de noticia */
-  /* Capa del video del Home (foco a la izquierda, 11-dic): oscura hasta donde termina el texto (--velo-fin: borde de la
-     columna + 13,5 em del lema; quien la usa fija font-size: var(--fs-lema)) y se disuelve en curva suave (smoothstep en 14 em) hasta quedar transparente a la derecha; franja arriba para el menú. Medida sobre el video: frase azul >= 3:1. */
+  /* Capa del video del Home (foco abajo a la izquierda, 14-dic). Quien la usa fija font-size: var(--fs-lema). Sube desde abajo,
+     oscura hasta el alto del texto (--velo-alto: relleno + tres frases + subtítulo + botones) y se disuelve en curva suave
+     (smoothstep en 6,4 em); la máscara la apaga hacia la derecha desde donde termina el texto (--velo-fin: borde de la columna
+     + 13,5 em del lema; smoothstep en 14 em). Arriba y a la derecha el video queda limpio; la franja del menú va aparte. */
+  --velo-alto: calc(3.6em + 270px);
   --velo-fin: calc(max(0px, 50% - var(--wrap) / 2) + var(--gutter) + 13.5em);
-  --velo-hero: linear-gradient(90deg,
+  --velo-hero: linear-gradient(0deg,
       rgba(4, 15, 38, .88) 0,
-      rgba(4, 15, 38, .860) calc(var(--velo-fin) - 2em),
-      rgba(4, 15, 38, .836) calc(var(--velo-fin) - .6em),
-      rgba(4, 15, 38, .771) calc(var(--velo-fin) + .8em),
-      rgba(4, 15, 38, .674) calc(var(--velo-fin) + 2.2em),
-      rgba(4, 15, 38, .557) calc(var(--velo-fin) + 3.6em),
-      rgba(4, 15, 38, .430) calc(var(--velo-fin) + 5em),
-      rgba(4, 15, 38, .303) calc(var(--velo-fin) + 6.4em),
-      rgba(4, 15, 38, .186) calc(var(--velo-fin) + 7.8em),
-      rgba(4, 15, 38, .089) calc(var(--velo-fin) + 9.2em),
-      rgba(4, 15, 38, .024) calc(var(--velo-fin) + 10.6em),
-      rgba(4, 15, 38, .000) calc(var(--velo-fin) + 12em)),
-    linear-gradient(180deg, rgba(4, 15, 38, .5) 0%, rgba(4, 15, 38, .32) 6%, rgba(4, 15, 38, .14) 12%, rgba(4, 15, 38, .04) 17%, rgba(4, 15, 38, 0) 22%);
+      rgba(4, 15, 38, .860) calc(var(--velo-alto) - 1.2em),
+      rgba(4, 15, 38, .823) calc(var(--velo-alto) - .4em),
+      rgba(4, 15, 38, .726) calc(var(--velo-alto) + .4em),
+      rgba(4, 15, 38, .588) calc(var(--velo-alto) + 1.2em),
+      rgba(4, 15, 38, .430) calc(var(--velo-alto) + 2em),
+      rgba(4, 15, 38, .272) calc(var(--velo-alto) + 2.8em),
+      rgba(4, 15, 38, .134) calc(var(--velo-alto) + 3.6em),
+      rgba(4, 15, 38, .037) calc(var(--velo-alto) + 4.4em),
+      rgba(4, 15, 38, .000) calc(var(--velo-alto) + 5.2em));
+  --velo-hero-mascara: linear-gradient(90deg,
+      #000 calc(var(--velo-fin) - 2em),
+      rgba(0, 0, 0, .95) calc(var(--velo-fin) - .6em),
+      rgba(0, 0, 0, .876) calc(var(--velo-fin) + .8em),
+      rgba(0, 0, 0, .766) calc(var(--velo-fin) + 2.2em),
+      rgba(0, 0, 0, .633) calc(var(--velo-fin) + 3.6em),
+      rgba(0, 0, 0, .489) calc(var(--velo-fin) + 5em),
+      rgba(0, 0, 0, .344) calc(var(--velo-fin) + 6.4em),
+      rgba(0, 0, 0, .211) calc(var(--velo-fin) + 7.8em),
+      rgba(0, 0, 0, .101) calc(var(--velo-fin) + 9.2em),
+      rgba(0, 0, 0, .027) calc(var(--velo-fin) + 10.6em),
+      transparent calc(var(--velo-fin) + 12em));
+  --velo-hero-menu: linear-gradient(180deg, rgba(4, 15, 38, .5) 0%, rgba(4, 15, 38, .32) 6%, rgba(4, 15, 38, .14) 12%, rgba(4, 15, 38, .04) 17%, rgba(4, 15, 38, 0) 22%);
   --velo-hero-movil: linear-gradient(0deg, rgba(4, 15, 38, .9) 0%, rgba(4, 15, 38, .76) 52%, rgba(4, 15, 38, .2) 80%),
     linear-gradient(180deg, rgba(4, 15, 38, .5) 0%, rgba(4, 15, 38, 0) 16%);
   --sombra-card: 0 14px 32px -12px rgba(0, 0, 0, .22); /* tarjeta al pasar el cursor */

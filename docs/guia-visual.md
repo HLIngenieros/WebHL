@@ -1,6 +1,6 @@
 # Guía visual · Grupo HL
 
-Versión 3.3 · 2026-12-11 (hero del Inicio con foco a la izquierda, sin líneas ni naranja; la identidad es la de la v2.0)
+Versión 3.4 · 2026-12-14 (hero del Inicio con el texto abajo a la izquierda, sin líneas ni naranja; la identidad es la de la v2.0)
 
 Cómo se ve y cómo se mueve el sitio del Grupo HL. Es la referencia obligatoria durante el desarrollo:
 si un componente nuevo no encaja en estas reglas, primero se ajusta la guía y luego el código.
@@ -324,6 +324,11 @@ cambio de fuente); el Home no, porque le quitaban ancho de banda al póster (2-d
   rombo y transversal punteada; filtro por óptica (chip naranja) y por etapa; panel con cabecera azul noche, Anterior/Siguiente
   dentro de la óptica y, sin JS, los detalles como lista. Solo roles de color: claro y oscuro salen de los tokens. Con quién lo
   hacemos queda en gente y noticias.
+- **3.4 (2026-12-14):** hero del Home con el texto abajo a la izquierda, para que el video se vea arriba y a la derecha: la
+  columna de la 3.3 se ancla al pie (relleno inferior `--s7`). `--velo-hero` sube desde abajo, oscuro hasta el alto del texto
+  (`--velo-alto`) y se disuelve en smoothstep de 6,4 em; `--velo-hero-mascara` lo apaga hacia la derecha desde `--velo-fin`
+  (smoothstep en 14 em), y la franja del menú va aparte (`--velo-hero-menu`). Se probó una banda de dos columnas (lema a la
+  izquierda, subtítulo y botones a la derecha): a 1440 px los botones no caben en una fila y el bloque derecho supera al lema.
 - **3.3 (2026-12-11):** hero del Home con foco a la izquierda (maqueta `design/maquetas/hero-estructura.html`, opción A,
   tras probar la B centrada): lema, subtítulo y botones en una columna a la izquierda, centrada en el alto; sin cota ni
   divisor; la última frase en `--azul-300` y el botón principal en `--azul-600` (el hero ya no lleva naranja). `--velo-hero`

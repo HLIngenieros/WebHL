@@ -454,6 +454,9 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     disuelve en curva suave (smoothstep en 14 em, sin corte visible) hasta quedar transparente a la derecha, más una sombra suave en el texto; contraste medido sobre 4 cuadros del video en 1024-1920 px:
     frase azul ≥ 4,9:1, blanco ≥ 13:1. Guía visual 3.3. Se descartó la letra parecida a «ingenieros» (`hero-azul.html`). Demo
     actualizada.
+  - **Hero abajo (14-dic):** a pedido de Juan David, el texto del hero (misma columna de la opción A) se ancla abajo a la izquierda
+    para que el video se vea arriba y a la derecha; velo desde abajo hasta el alto del texto, apagado hacia la derecha con máscara
+    (`--velo-hero-mascara`) y franja del menú aparte. Se descartó la banda de dos columnas (no cabe a 1440 px). Guía visual 3.4.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba
