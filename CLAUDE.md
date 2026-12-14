@@ -458,7 +458,7 @@ clave de API para desarrollo, `widgetcode` de SalesIQ y certificados ISO en PDF.
     para que el video se vea arriba y a la derecha; velo desde abajo hasta el alto del texto, apagado hacia la derecha con máscara
     (`--velo-hero-mascara`) y franja del menú aparte. Guía visual 3.4. Luego, a pedido suyo, **banda desde 1024 px**: lema a la
     izquierda y subtítulo con botones a la derecha; para que quepan, el lema baja a 46 px (60 desde 1600) y el velo cubre la banda
-    sin máscara. Guía visual 3.5. Demo actualizada.
+    sin máscara. Guía visual 3.5. Después, hero más alto (tope 860 → 960 px). Demo actualizada.
   - **Siguiente paso:** **Plan V completo.** Queda la hoja de decisión de textos del comité (cambiar A por B o C es
     editar el contenido) y, luego, F6 · Lanzamiento (en espera de la aprobación oficial y de los insumos de `/pendientes/`). Nosotros
     ya da 100/100/100/100 tras R3 (13-nov, Lighthouse 13: LCP 1,1 s; `/en/about/` 100, `/en/` 99). El `.htaccess` se prueba

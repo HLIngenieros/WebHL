@@ -327,7 +327,7 @@ cambio de fuente); el Home no, porque le quitaban ancho de banda al póster (2-d
 - **3.5 (2026-12-14):** hero en banda baja desde 1024 px (y más de 500 px de alto): lema a la izquierda a su ancho natural,
   subtítulo y botones a la derecha (hasta 32rem), alineados por abajo, para que el texto ocupe menos alto. `--fs-lema` baja a
   46 px (60 px desde 1600) para que los botones quepan en una fila; el velo cubre la banda a lo ancho, sin máscara
-  (`--velo-alto` = `--s7` + máx(3,6 em, 210 px)). Por debajo de 1024 px sigue la columna de la 3.4. Contraste sobre 4 cuadros
+  (`--velo-alto` = `--s7` + máx(3,6 em, 210 px)). Alto máximo del hero: 860 → 960 px. Por debajo de 1024 px sigue la columna de la 3.4. Contraste sobre 4 cuadros
   del video en 1024-1920 px: blanco ≥ 12,3:1, frase azul ≥ 5,5:1, subtítulo ≥ 9,7:1.
 - **3.4 (2026-12-14):** hero del Home con el texto abajo a la izquierda, para que el video se vea arriba y a la derecha: la
   columna de la 3.3 se ancla al pie (relleno inferior `--s7`). `--velo-hero` sube desde abajo, oscuro hasta el alto del texto
