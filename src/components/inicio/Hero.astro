@@ -140,6 +140,15 @@ const jpg = await getImage({ src: poster, widths: [640, 960, 1200], sizes: '100v
   :global(html.js) .hero-der { animation: aparece var(--t-izaje) var(--ease-izaje) .45s both; }
   @keyframes lema-iza { from { transform: translateY(105%); } }
 
+  /* Banda baja (14-dic, pedido de Juan David): desde 1024 px, lema a la izquierda y subtítulo con botones a la derecha,
+     alineados por abajo; el texto ocupa menos alto y el video manda. El velo cubre la banda a lo ancho (sin máscara). */
+  @media (min-width: 1024px) and (min-height: 501px) {
+    .hero-txt { display: grid; grid-template-columns: max-content minmax(0, 32rem); justify-content: space-between; align-items: end; column-gap: var(--s6); }
+    .lema { max-width: none; }
+    .hero-der { margin-top: 0; padding-bottom: .15em; }
+    .hero-velo { mask-image: none; }
+  }
+
   .hero-pausa {
     position: absolute; right: var(--gutter); top: calc(var(--top-h) + var(--bar-h) + var(--s3)); width: 44px; height: 44px; border-radius: 50%;
     display: grid; place-items: center; cursor: pointer; color: var(--hl-blanco);
